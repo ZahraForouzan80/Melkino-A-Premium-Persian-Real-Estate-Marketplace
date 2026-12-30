@@ -1300,3 +1300,15 @@ body.filter-open {
     bottom: 92px;
   }
 }
+/* Whole-card click opens the property page (see search.js) */
+#grid-view-panel .property-card,
+#list-view-panel .property-card {
+  cursor: pointer;
+}
+
+#grid-view-panel .property-card a,
+#list-view-panel .property-card a,
+#grid-view-panel .property-card button,
+#list-view-panel .property-card button {
+  cursor: pointer;
+}

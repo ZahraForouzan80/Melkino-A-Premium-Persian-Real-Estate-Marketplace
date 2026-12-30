@@ -1,6 +1,7 @@
 /* ==========================================================================
    MELKINO — data.js
-   Local property dataset used by the search results page (/properties/search/).
+   Local property dataset used by the search results page (/properties/search/)
+   and the property details pages (/properties/<id>/).
    --------------------------------------------------------------------------
    Single local source of truth for the search page: filtering, sorting,
    pagination, counts, chips and the map markers are all computed from this
@@ -24,7 +25,8 @@
     { id: "karaj", label: "کرج" },
     { id: "mashhad", label: "مشهد" },
     { id: "isfahan", label: "اصفهان" },
-    { id: "shiraz", label: "شیراز" }
+    { id: "shiraz", label: "شیراز" },
+    { id: "north", label: "شمال کشور" }
   ];
 
   var TYPES = [
@@ -115,7 +117,206 @@
     return toPersian(days) + " روز پیش";
   }
 
-  function makeListing(raw) {
+  /* ------------------------------------------------------------------------
+     Property detail fields — consumed by /properties/<id>/
+     Every listing gets its own gallery, description, building specification
+     and advertiser record; nothing is shared between two listings.
+     ------------------------------------------------------------------------ */
+
+  /* Sample photo pool for the property gallery. Six photographs come with the
+     Property Details design, the rest are the site's existing property photos. */
+  var GALLERY = [
+    { src: "detail_1.webp", caption: "پذیرایی دلباز با پنجره‌های قدی" },
+    { src: "detail_2.webp", caption: "آشپزخانه مدرن با جزیره سنگ تراورتن" },
+    { src: "detail_3.webp", caption: "اتاق خواب مستر با نور طبیعی" },
+    { src: "detail_4.webp", caption: "سرویس بهداشتی با متریال سنگ طبیعی" },
+    { src: "detail_5.webp", caption: "تراس و بالکن با چشم‌انداز شهر و کوهستان" },
+    { src: "detail_6.webp", caption: "تراس پشت‌بام با آتش‌کده در غروب" },
+    { src: "image_1.webp", caption: "نمای بیرونی ملک" },
+    { src: "image_2.webp", caption: "نمای بیرونی ساختمان" },
+    { src: "image_3.webp", caption: "ویلای لوکس با محوطه‌سازی" },
+    { src: "image_4.webp", caption: "نشیمن دلباز با چشم‌انداز شهری" },
+    { src: "image_5.webp", caption: "فضای داخلی ملک" },
+    { src: "image_6.webp", caption: "ویلای دوبلکس در نوشهر" },
+    { src: "image_7.webp", caption: "نمای ساختمان و محوطه" },
+    { src: "image_8.webp", caption: "فضای داخلی با نور طبیعی" },
+    { src: "image_9.webp", caption: "نمای بیرونی ساختمان" },
+    { src: "image_10.webp", caption: "فضای داخلی ساختمان" },
+    { src: "image_11.webp", caption: "ناهارخوری و نشیمن با بالکن" },
+    { src: "image_12.webp", caption: "مغازه تجاری با ویترین" }
+  ];
+
+  var NEARBY = [
+    { icon: "storefront", label: "مراکز خرید" },
+    { icon: "local-hospital", label: "مراکز درمانی" },
+    { icon: "school", label: "مدارس" },
+    { icon: "directions-bus", label: "حمل‌ونقل عمومی" },
+    { icon: "park", label: "پارک‌ها" }
+  ];
+
+  var CITY_LABELS = {};
+  CITIES.forEach(function (city) {
+    CITY_LABELS[city.id] = city.label;
+  });
+
+  function cityLabel(cityId) {
+    return CITY_LABELS[cityId] || cityId;
+  }
+
+  /* Five photos per listing, rotated through the pool by listing index and a
+     per-listing stride so every property opens its own gallery. The first
+     listing (index 0) reproduces the Stitch design's five coordinated photos. */
+  function galleryFor(index) {
+    var count = 4 + ((index + 1) % 2); /* 5 photos for listing 0, 4 for the next one */
+    var offset = (index * 5) % GALLERY.length;
+    var stride = 1 + (index % 5);
+    var out = [];
+    for (var i = 0; i < count; i++) {
+      var item = GALLERY[(offset + i * stride) % GALLERY.length];
+      if (out.indexOf(item) === -1) out.push(item);
+    }
+    return out;
+  }
+
+  function bathroomsFor(raw) {
+    if (raw.type === "land" || raw.type === "warehouse" || raw.type === "other") return 0;
+    if (raw.type === "shop" || raw.type === "commercial" || raw.type === "office") return 1;
+    var bedrooms = raw.bedrooms || 0;
+    if (bedrooms <= 2) return 1;
+    if (bedrooms === 3) return 2;
+    return 3;
+  }
+
+  function buildingFloorsFor(raw, index) {
+    switch (raw.type) {
+      case "apartment":
+        return 8 + (index % 5);
+      case "office":
+        return 4 + (index % 8);
+      case "commercial":
+        return 2 + (index % 4);
+      case "shop":
+        return 1 + (index % 3);
+      case "villa":
+        return index % 2 === 0 ? 2 : 3;
+      default:
+        return 1;
+    }
+  }
+
+  function floorFor(raw, index, total) {
+    if (raw.type === "land" || raw.type === "warehouse" || raw.type === "other") return 1;
+    if (raw.type === "villa") return index % 2 === 0 ? 1 : 2;
+    return ((index * 3 + 4) % total) + 1;
+  }
+
+  function descriptionFor(raw) {
+    var city = cityLabel(raw.city);
+    var area = toPersian(raw.area) + " متر";
+    if (raw.type === "apartment") {
+      return {
+        text:
+          "این واحد در یکی از موقعیت‌های مطلوب " + raw.neighborhood + " قرار گرفته و با طراحی مدرن، نورگیری مناسب و متریال باکیفیت، گزینه‌ای مناسب برای افرادی است که به دنبال فضایی آرام و خوش‌ساخت هستند. طراحی داخلی منظم، آشپزخانه مجهز و دسترسی مناسب به امکانات شهری از ویژگی‌های این ملک است.",
+        more:
+          "پذیرایی دلباز با پنجره‌های قدی رو به جنوب، بالکن قابل چیدمان با چشم‌انداز شهری، خواب مستر مجزا با کلوزت استاندارد و دو پارکینگ سندی کنار هم از دیگر مزایای این واحد مسکونی است. ساختمان دارای لابی مبله و نگهبانی مقیم بوده و مشاعات آن با سنگ طبیعی اجرا شده است."
+      };
+    }
+    if (raw.type === "villa") {
+      return {
+        text:
+          "این ویلا در محله " + raw.neighborhood + " شهر " + city + " با متراژ " + area + " قرار دارد و برای زندگی آرام در دل طبیعت یا سکونت خانوادگی مناسب است. پلان باز، نورگیری مناسب و دسترسی آسان به امکانات شهری از ویژگی‌های این ملک است.",
+        more:
+          "ویلا دارای حیاط مستقل، نشیمن دلباز، آشپزخانه مجهز و اتاق‌خواب‌های متعدد است. محوطه‌سازی و نورپردازی بیرونی، این ملک را برای استفاده خانوادگی و سرمایه‌گذاری مناسب کرده است."
+      };
+    }
+    if (raw.type === "land") {
+      return {
+        text:
+          "این زمین در محله " + raw.neighborhood + " شهر " + city + " با مساحت " + area + " قرار دارد و برای ساخت‌وساز یا سرمایه‌گذاری بلندمدت مناسب است. دسترسی مناسب به خیابان‌های اصلی و امکانات شهری از مزایای آن است.",
+        more:
+          "زمین مورد نظر در بافت شهری قرار گرفته و با توجه به موقعیت قرارگیری، گزینه‌ای مناسب برای احداث ساختمان مسکونی یا تجاری محسوب می‌شود."
+      };
+    }
+    if (raw.type === "office") {
+      return {
+        text:
+          "این واحد اداری در محله " + raw.neighborhood + " شهر " + city + " با متراژ " + area + " قرار دارد و برای دفتر کار، شرکت‌های نوپا یا شعبه سازمانی مناسب است. دسترسی آسان به معابر اصلی و امکانات اداری ساختمان از ویژگی‌های این ملک است.",
+        more:
+          "واحد دارای پلان باز، اتاق مدیریت، سالن جلسات و سرویس‌های بهداشتی مستقل است و با امکان تجهیز سریع برای استقرار تیم‌های کاری مناسب خواهد بود."
+      };
+    }
+    if (raw.type === "shop" || raw.type === "commercial") {
+      return {
+        text:
+          "این واحد تجاری در محله " + raw.neighborhood + " شهر " + city + " با مساحت " + area + " قرار دارد و برای کسب‌وکارهای خرده‌فروشی، فروشگاهی یا خدماتی مناسب است. تردد مناسب و دسترسی آسان به مشتری از مزایای آن است.",
+        more:
+          "ملک دارای ویترین بزرگ، برق و گاز مستقل و امکان نورپردازی داخلی بوده و برای انواع فعالیت‌های تجاری قابل استفاده است."
+      };
+    }
+    if (raw.type === "warehouse") {
+      return {
+        text:
+          "این انبار در محله " + raw.neighborhood + " شهر " + city + " با مساحت " + area + " قرار دارد و برای نگهداری کالا و تجهیزات مناسب است. دسترسی آسان به جاده‌های اصلی و امکان بارگیری سریع از مزایای آن است.",
+        more:
+          "فضای داخلی به صورت سالن باز طراحی شده و امکان چیدمان قفسه و تجهیزات انبار در آن وجود دارد."
+      };
+    }
+    return {
+      text:
+        "این ملک در محله " + raw.neighborhood + " شهر " + city + " با متراژ " + area + " قرار دارد و برای کاربردهای متنوع قابل استفاده است. موقعیت مکانی مناسب و دسترسی آسان به امکانات شهری از ویژگی‌های این ملک است.",
+      more:
+        "توضیحات تکمیلی درباره نوع کاربری، شرایط تحویل و مدارک ملک در جلسه بازدید حضوری ارائه می‌شود."
+    };
+  }
+
+  function buildingFor(raw, index) {
+    var total = buildingFloorsFor(raw, index);
+    var rows = [];
+    if (raw.type === "apartment" || raw.type === "office" || raw.type === "commercial" || raw.type === "shop") {
+      rows.push(["تعداد طبقات", toPersian(total) + " طبقه"]);
+      rows.push(["تعداد واحدها", toPersian(total * 2) + " واحد (" + toPersian(2) + " واحدی)"]);
+      rows.push(["نوع سازه", "بتنی مدرن"]);
+      rows.push(["نمای ساختمان", "سنگ تراورتن و چوب"]);
+      rows.push(["سیستم گرمایش", "داکت اسپلیت و پکیج"]);
+      rows.push(["سیستم سرمایش", "داکت اسپلیت"]);
+      rows.push(["وضعیت مشاعات", "تمیز و نوساز"]);
+      rows.push(["وضعیت پارکینگ", toPersian(2) + " پارکینگ سندی"]);
+    } else if (raw.type === "villa") {
+      rows.push(["تعداد طبقات", toPersian(total) + " طبقه"]);
+      rows.push(["تعداد واحدها", "ویلای مستقل"]);
+      rows.push(["نوع سازه", "اسکلت بتنی"]);
+      rows.push(["نمای ساختمان", "سنگ و چوب"]);
+      rows.push(["سیستم گرمایش", "پکیج و رادیاتور"]);
+      rows.push(["سیستم سرمایش", "اسپلیت"]);
+      rows.push(["وضعیت مشاعات", "حیاط و محوطه اختصاصی"]);
+      rows.push(["وضعیت پارکینگ", "پارکینگ سرپوشیده"]);
+    } else if (raw.type === "land") {
+      rows.push(["کاربری", "مسکونی و تجاری"]);
+      rows.push(["نوع سازه", "ساخت‌وساز جدید"]);
+      rows.push(["دسترسی", "خیابان اصلی"]);
+      rows.push(["حداکثر طبقات مجاز", "۴ طبقه"]);
+      rows.push(["وضعیت مشاعات", "زمین خالی"]);
+      rows.push(["وضعیت پارکینگ", "بر اساس طرح ساختمان"]);
+    } else {
+      rows.push(["تعداد طبقات", "۱ طبقه"]);
+      rows.push(["نوع سازه", "فلزی"]);
+      rows.push(["دسترسی", "دسترسی مناسب برای بارگیری"]);
+      rows.push(["وضعیت مشاعات", "فضای اختصاصی"]);
+      rows.push(["وضعیت پارکینگ", "بدون پارکینگ"]);
+    }
+    return rows;
+  }
+
+  function advertiserFor(index) {
+    if (index % 3 === 2) {
+      return { name: "مالک ملک", role: "مالک", online: false, phone: "۰۲۱-۰۰۰۰۰۰۰۰" };
+    }
+    return { name: "مشاور املاک ملکینو", role: "مشاور املاک", online: true, phone: "۰۲۱-۰۰۰۰۰۰۰۰" };
+  }
+
+  function makeListing(raw, index) {
+    var total = buildingFloorsFor(raw, index);
+    var description = descriptionFor(raw);
     return {
       id: raw.id,
       title: raw.title,
@@ -140,7 +341,19 @@
       score: raw.score,
       map: raw.map || [50, 50],
       date: buildDate(raw.days),
-      dateLabel: buildDateLabel(raw.days)
+      dateLabel: buildDateLabel(raw.days),
+      /* --- property details --- */
+      listingCode: "MLK-" + toPersian(String(140382 + index * 11)),
+      bathrooms: bathroomsFor(raw),
+      floor: floorFor(raw, index, total),
+      buildingFloors: total,
+      description: description.text,
+      descriptionMore: description.more,
+      advertiser: advertiserFor(index),
+      locationText: cityLabel(raw.city) + " • " + raw.neighborhood + " (موقعیت تقریبی)",
+      gallery: galleryFor(index),
+      building: buildingFor(raw, index),
+      nearby: NEARBY
     };
   }
 
@@ -455,8 +668,23 @@
       type: "other", deal: "buy", price: 7, area: 320, bedrooms: 0, year: 1395, status: "ready",
       amenities: ["parking"], photos: 4, video: false, complete: false,
       badge: "", badgeStyle: "neutral", image: "image_8.webp", days: 24, score: 3, map: [10, 84]
+    },
+    /* ------------------------------ شمال کشور ------------------------------ */
+    {
+      id: "p50", title: "ویلای دوبلکس در نوشهر", city: "north", neighborhood: "نوشهر",
+      type: "villa", deal: "buy", price: 14.5, area: 280, bedrooms: 4, year: 1403, status: "ready",
+      amenities: ["parking", "balcony", "pool"], photos: 7, video: false, complete: true,
+      badge: "ویلا • نوساز", badgeStyle: "neutral", image: "image_6.webp", days: 2, score: 7, map: [50, 50]
     }
   ].map(makeListing);
+
+  function findListing(id) {
+    if (!id) return null;
+    for (var i = 0; i < LISTINGS.length; i++) {
+      if (LISTINGS[i].id === id) return LISTINGS[i];
+    }
+    return null;
+  }
 
   global.MelkinoData = {
     cities: CITIES,
@@ -467,6 +695,10 @@
     features: FEATURES,
     yearBuckets: YEAR_BUCKETS,
     bedroomOptions: BEDROOM_OPTIONS,
+    galleryPool: GALLERY,
+    nearby: NEARBY,
+    cityLabel: cityLabel,
+    findListing: findListing,
     listings: LISTINGS
   };
 })(window);

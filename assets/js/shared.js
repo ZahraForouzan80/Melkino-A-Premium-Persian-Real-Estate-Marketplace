@@ -258,7 +258,7 @@
   function favoriteKey(button) {
     var card = button.closest("[data-listing]");
     if (!card) return "";
-    var titleEl = card.querySelector(".property-title, .latest-title");
+    var titleEl = card.querySelector(".property-title, .latest-title, .details-title");
     return (card.dataset.city || "") + "|" + (titleEl ? titleEl.textContent.trim() : "");
   }
 
@@ -279,7 +279,7 @@
     var favorites = readFavorites();
     $$("[data-favorite]", scope).forEach(function (button) {
       var card = button.closest("[data-listing]");
-      var titleEl = card ? card.querySelector(".property-title, .latest-title") : null;
+      var titleEl = card ? card.querySelector(".property-title, .latest-title, .details-title") : null;
       button.dataset.subject = titleEl ? titleEl.textContent.trim() : "ملک";
       button.dataset.favKey = favoriteKey(button);
       applyFavoriteState(button, favorites.indexOf(button.dataset.favKey) !== -1);
@@ -313,79 +313,12 @@
   }
 
   /* ------------------------------------------------------------------------
-     Dialogs — login, property details, toasts
+     Dialogs — login, toasts
      ------------------------------------------------------------------------ */
-
-  function fillDetailModal(data) {
-    var detailModal = $("#detail-modal");
-    if (!detailModal || !data) return;
-
-    var titleNode = $("#detail-title");
-    var imageNode = $("#detail-image");
-    var locationNode = $("#detail-location");
-    var priceNode = $("#detail-price");
-    var specsNode = $("#detail-specs");
-
-    var title = data.title || "جزئیات ملک";
-    if (titleNode) titleNode.textContent = title;
-    if (imageNode) {
-      imageNode.src = data.image || "";
-      imageNode.alt = data.alt || title;
-    }
-    if (locationNode) locationNode.textContent = data.location || "";
-    if (priceNode) priceNode.textContent = data.price || "";
-    if (specsNode) {
-      specsNode.innerHTML = (data.specs || [])
-        .map(function (item) {
-          return "<li>" + item + "</li>";
-        })
-        .join("");
-    }
-
-    openDialog(detailModal);
-  }
-
-  function openDetailFromCard(card) {
-    if (!card) return;
-
-    var image = card.querySelector("img");
-    var titleEl = card.querySelector(".property-title, .latest-title");
-    var metaEl = card.querySelector(".property-meta") || card.querySelector(".latest-sub");
-    var priceEl = card.querySelector(".property-price, .latest-price");
-    var specEls = $$(".property-specs li", card).filter(function (item) {
-      return item.textContent.trim() !== "•";
-    });
-
-    /* List view cards describe their specs in a single sentence. */
-    var specs = specEls.map(function (item) {
-      return item.textContent.trim();
-    });
-    if (!specs.length) {
-      var inlineSpecs = card.querySelector(".property-list-specs");
-      if (inlineSpecs) {
-        specs = inlineSpecs.textContent
-          .split("•")
-          .map(function (item) {
-            return item.trim();
-          })
-          .filter(Boolean);
-      }
-    }
-
-    fillDetailModal({
-      title: titleEl ? titleEl.textContent.trim() : "جزئیات ملک",
-      image: image ? image.getAttribute("src") : "",
-      alt: image ? image.getAttribute("alt") : "",
-      location: metaEl ? metaEl.textContent.trim().replace(/\s+/g, " ") : "",
-      price: priceEl ? priceEl.textContent.trim() : "",
-      specs: specs
-    });
-  }
 
   function initDialogs() {
     var loginModal = $("#login-modal");
     var loginForm = $("#login-form");
-    var detailModal = $("#detail-modal");
 
     var loginOpeners = [$("#login-open")].concat($$("[data-open-login]")).filter(Boolean);
     loginOpeners.forEach(function (opener) {
@@ -417,21 +350,6 @@
       });
     });
 
-    /* Detail links are delegated: search result cards are rendered by JS. */
-    document.addEventListener("click", function (event) {
-      var detailLink = event.target.closest("[data-detail]");
-      if (!detailLink) return;
-      event.preventDefault();
-      openDetailFromCard(detailLink.closest("[data-listing]"));
-    });
-
-    var contactButton = $("#detail-contact");
-    if (contactButton) {
-      contactButton.addEventListener("click", function () {
-        closeDialog(detailModal);
-        showToast("درخواست تماس شما ثبت شد (نسخه نمایشی)", "call");
-      });
-    }
   }
 
   var UI = {
@@ -457,8 +375,6 @@
     applyFavoriteState: applyFavoriteState,
     refreshFavorites: refreshFavorites,
     initFavorites: initFavorites,
-    fillDetailModal: fillDetailModal,
-    openDetailFromCard: openDetailFromCard,
     initDialogs: initDialogs
   };
 

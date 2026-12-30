@@ -1,12 +1,13 @@
 # MELKINO — Persian Real Estate Marketplace
 
 A clean, dependency-free, responsive implementation of the **MELKINO** Google Stitch designs:
-a premium Persian (RTL) real-estate marketplace homepage **and** its Property Search Results page.
+a premium Persian (RTL) real-estate marketplace homepage, its Property Search Results page
+**and** a full Property Details page — one dedicated, statically generated URL per listing.
 
-The original Stitch exports (`design/stitch-export.html` and `design/stitch-export-search.html`,
-kept for reference) were single Tailwind-CDN documents. This repository is a production-minded
-rebuild of those designs in hand-written **HTML5 + CSS + vanilla JavaScript** — no frameworks,
-no build step, no runtime CDN requests.
+The original Stitch exports (`design/stitch-export.html`, `design/stitch-export-search.html` and
+`design/stitch-export-details.html`, kept for reference) were single Tailwind-CDN documents. This
+repository is a production-minded rebuild of those designs in hand-written **HTML5 + CSS + vanilla
+JavaScript** — no frameworks, no build step, no runtime CDN requests.
 
 ---
 
@@ -26,10 +27,14 @@ Then open:
 
 * Homepage — <http://localhost:8000/>
 * Search results — <http://localhost:8000/properties/search/>
+* Property details — <http://localhost:8000/properties/p01/>
 
-The search page is a real URL path (`properties/search/index.html`), so it works from any static
-host and can be opened directly, shared or bookmarked. The homepage form «جستجوی ملک» submits a
-plain `GET` to `properties/search/` and passes its filters as query parameters.
+Both the search page and every details page are real URL paths
+(`properties/search/index.html`, `properties/<id>/index.html`), so they work from any static host
+and can be opened directly, shared, bookmarked, refreshed or reached with Back/Forward. The
+homepage form «جستجوی ملک» submits a plain `GET` to `properties/search/` and passes its filters as
+query parameters; every result card, search card and similar-property card links to the details URL
+of that listing (`/properties/p01/`, `/properties/p36/`, …).
 
 The site is fully static — deploy it as-is to GitHub Pages, Netlify, Vercel, Cloudflare Pages,
 or any web server.
@@ -42,11 +47,11 @@ or any web server.
 | --- | --- | --- |
 | Markup | Semantic HTML5 | RTL (`<html lang="fa" dir="rtl">`), landmark regions, accessible dialogs |
 | Styling | Hand-written CSS with custom properties | Design tokens mirrored 1:1 from the Stitch config; no utility-class build step |
-| Scripting | Vanilla ES5-compatible JS (`shared.js`, `main.js`, `search.js`, `data.js`) | Progressive enhancement; every feature degrades gracefully |
+| Scripting | Vanilla ES5-compatible JS (`shared.js`, `main.js`, `search.js`, `property.js`, `data.js`) | Progressive enhancement; every feature degrades gracefully |
 | Fonts | Self-hosted **Vazirmatn** variable font (woff2) | Exact typography from the design, zero external requests |
 | Icons | Inline SVG sprite extracted from **Material Symbols Outlined** | Same icon family as the design, ~21 KB instead of a 4 MB icon font |
 | Images | Optimized WebP (`assets/img/`) | Same pixels as the supplied PNGs, ~90 % smaller |
-| Data | Local dataset (`assets/js/data.js`) | The search page filters/sorts/paginates real records in the browser — no API needed |
+| Data | Local dataset (`assets/js/data.js`, 50 listings) | The search page filters/sorts/paginates real records in the browser; the details pages are rendered from the same records — no API needed |
 
 No frameworks, no bundlers, no dependencies, no `node_modules`.
 
@@ -58,31 +63,37 @@ No frameworks, no bundlers, no dependencies, no `node_modules`.
 .
 ├── index.html                        # Homepage (RTL) with inline SVG icon sprite
 ├── properties/
-│   └── search/
-│       └── index.html                # Property search results page (/properties/search/)
+│   ├── search/
+│   │   └── index.html                # Property search results page (/properties/search/)
+│   └── p01…p50/
+│       └── index.html                # One Property Details page per listing (/properties/<id>/)
 ├── assets
 │   ├── css
 │   │   ├── styles.css                # Design tokens + shared components (header, footer, cards…)
-│   │   └── search.css                # Search-page components (hero, filters, grid/list/map, pagination)
+│   │   ├── search.css                # Search-page components (hero, filters, grid/list/map, pagination)
+│   │   └── details.css               # Details-page components (gallery, specs, map, sidebar, lightbox…)
 │   ├── js
 │   │   ├── shared.js                 # Shared UI: header, mobile nav, account menu, tabs, favourites, dialogs, toast
 │   │   ├── main.js                   # Homepage layer: scroll-spy + search form navigation
 │   │   ├── search.js                 # Search page layer: URL state, filters, sorting, views, map, pagination
-│   │   └── data.js                   # Local property dataset (49 listings, 5 cities, 8 property types)
+│   │   ├── property.js               # Details page layer: lightbox, toggles, share, contact panel, report dialog
+│   │   └── data.js                   # Local property dataset (50 listings, 6 cities, 8 property types, gallery pool)
 │   ├── img/image_1…12.webp           # Property, hero and city imagery (optimized from PNG)
+│   ├── img/detail_1…6.webp           # Interior photography for the details-page gallery
 │   ├── fonts
 │   │   ├── Vazirmatn-Variable.woff2
 │   │   └── OFL-Vazirmatn.txt
 │   └── favicon.svg                   # Brand monogram
 ├── design
 │   ├── stitch-export.html            # Original homepage Stitch export (reference only)
-│   └── stitch-export-search.html     # Original search-results Stitch export (reference only)
+│   ├── stitch-export-search.html     # Original search-results Stitch export (reference only)
+│   └── stitch-export-details.html    # Original details-page Stitch export (reference only)
 └── README.md
 ```
 
-Both pages share the same design tokens, header, footer, buttons, fields, property cards, dialogs
-and toast. Because this is a no-build static site, the header/footer **markup** is duplicated in
-the two HTML files; all behaviour and styling that make them components is shared.
+Every page shares the same design tokens, header, footer, buttons, fields, property cards,
+dialogs and toast. Because this is a no-build static site, the header/footer **markup** is
+duplicated in each HTML file; all behaviour and styling that make them components is shared.
 
 ---
 
@@ -143,6 +154,72 @@ The palette and tokens are preserved exactly from the Stitch exports:
 11. Mobile sticky bar («فیلترها (N)» + «نقشه») and a full-screen filter drawer below 1024 px
 12. Shared footer, login dialog, property detail dialog and toast
 
+### Property details page (`/properties/<id>/`)
+
+One static page per listing — `/properties/p01/`, `/properties/p02/`, … `/properties/p50/` — built
+from the same `data.js` records the search page filters. Nothing is hardcoded: change a record and
+re-run the generator (see “Regenerating the details pages”) and every field, gallery, map pin and
+similar-card list follows.
+
+1. Shared header — the active transaction is highlighted with `aria-current="true"` and every nav
+   item jumps to the search page with its filter (`../../properties/search/?transaction=buy`)
+2. Breadcrumb — «صفحه اصلی ← خرید ملک ← تهران ← زعفرانیه ← آگهی», each step a real search URL
+3. Title block — transaction + property-type badges, «کد آگهی: MLK-…», «انتشار: …», `<h1>` title,
+   city • neighbourhood, share button (copies the URL) and the favourite toggle (same
+   `city|title` key as the cards, so state is shared across pages)
+4. Gallery — five photos for the first listing (four for the next one, always unique per listing):
+   main photo with the listing badge, «N تصویر» overlay, «نمایش تمام‌صفحه» button; clicking any
+   cell opens the fullscreen lightbox
+5. Price card — «قیمت کل» (or «ودیعه» + «اجاره ماهانه» for rent), price per m², and a seven-item
+   specification grid: مساحت، اتاق خواب، سرویس بهداشتی، طبقه، کل طبقات، سال ساخت، وضعیت
+6. Description — first paragraph from `descriptionFor()` plus a «مشاهده بیشتر» toggle for the
+   second paragraph
+7. «امکانات ملک» (`<details>`, open) — every amenity recorded for the listing, plus the core
+   amenities that were not reported, shown dashed
+8. «مشخصات ساختمان» (`<details>`, open) — eight rows per property type (floors, units, structure,
+   façade, heating, cooling, common areas, parking)
+9. «موقعیت مکانی ملک» — a **sample** SVG map with a pin at the listing's `map` coordinates, the
+   «نقشه نمونه» badge, «موقعیت تقریبی ملک» label and «دسترسی‌های نزدیک» chips. No map provider,
+   no API key, no exact address.
+10. Report bar — «مغایرتی در اطلاعات این آگهی مشاهده کردید؟» + «گزارش این آگهی» (dialog with five
+    reasons; demo only)
+11. Advertiser sidebar — name/role from `advertiserFor()`, online/offline status, «نمایش شماره
+    تماس» (reveals the documented placeholder `۰۲۱-۰۰۰۰۰۰۰۰`), «ارسال پیام» (demo form),
+    «درخواست بازدید» and the disclaimer «پیش از انجام هرگونه معامله، ملک را به صورت حضوری بازدید و
+    مدارک مالکیت را بررسی کنید.»
+12. «ملک‌های مشابه» — four cards, each linking to its own `/properties/<id>/` page: same city first,
+    then the same property type, ordered by price/area proximity
+13. Fixed mobile contact bar (below 768 px) — «تماس با آگهی‌دهنده» and «ارسال پیام» drive the same
+    sidebar panel
+14. Lightbox (`#lightbox-modal`) — counter «۱ از ۵», captions, prev/next, `Esc`/arrow keys, focus
+    restore; report dialog (`#report-modal`); shared footer, login dialog and toast
+
+Route pattern: `/properties/<property_id>/` → `properties/<property_id>/index.html`, where
+`<property_id>` is the listing `id` from `data.js` (`p01` … `p50`). The page also carries
+`data-listing-id` on `<body>`, a unique `<title>` (title + city + neighbourhood + listing code), a
+meta description, `og:` tags and a relative `canonical` link.
+
+**No modal.** The old `#detail-modal` dialog was removed from the homepage and the search page, and
+every card now navigates to the details URL instead:
+
+* search grid cards — image, title and «مشاهده جزئیات» button all point at `/properties/<id>/`, plus
+  a whole-card click handler that ignores links, buttons and the favourite button
+* search list cards — image, title and primary button
+* map preview card — `#map-preview-link` is a real link to the selected listing
+* homepage cards — featured cards → `p01`, `p36`, `p02`, `p19`; latest cards → `p06`, `p50`, `p21`
+
+**Regenerating the details pages.** The pages are generated by a one-off script that reads
+`assets/js/data.js` through Node and writes one HTML file per listing:
+
+```bash
+node -e 'global.window={};require("./assets/js/data.js");
+  require("fs").writeFileSync("/tmp/build/listings.json", JSON.stringify({listings: window.MelkinoData.listings, cities: window.MelkinoData.cities, types: window.MelkinoData.types, deals: window.MelkinoData.deals, statuses: window.MelkinoData.statuses, amenities: window.MelkinoData.amenities, nearby: window.MelkinoData.nearby, galleryPool: window.MelkinoData.galleryPool}))'
+python3 /tmp/build/gen_details.py     # writes properties/p01…p50/index.html
+```
+
+The generator lives outside the repository (it is a build helper, not shipped code); the output is
+committed, so the site itself stays 100 % static with no build step.
+
 ---
 
 ## Search URL parameters
@@ -196,8 +273,10 @@ Shared behaviour (`assets/js/shared.js`):
 * **Favourites** — heart buttons toggle a filled icon, update `aria-pressed`/`aria-label`, and
   persist to `localStorage` under the shared key `melkino:favorites` (`<city>|<title>`), so the
   same property keeps its state on the homepage and the search page.
-* **Property detail dialog** — “مشاهده جزئیات” / “جزئیات” opens a native `<dialog>` populated from
-  the selected card (image, location, specs, price) with a demo contact action and toast.
+* **Details navigation** — there is no detail modal any more. “مشاهده جزئیات” / “جزئیات”, card
+  images and card titles are plain links to the listing's own `/properties/<id>/` page, so a click
+  is a real navigation (Back works, the URL is shareable, the favourite button keeps its own
+  handler and never navigates).
 * **Login dialog** — “ورود / ثبت‌نام” opens a native `<dialog>` with a demo submit and toast.
 * **Toast**, **sticky header elevation**, **smooth anchor scrolling**, and full
   `prefers-reduced-motion` support.
@@ -234,8 +313,8 @@ Search page (`assets/js/search.js`):
 * **Sorting** — six options, applied to the filtered dataset; filters are preserved.
 * **Display modes** — grid, list and map render the same paginated result set; switching modes
   never drops filters.
-* **Map** — clicking a marker or a list item highlights both, updates the preview card and offers a
-  «جزئیات» link into the detail dialog. The map is a **labelled sample map** (“نقشه نمونه” badge):
+* **Map** — clicking a marker or a list item highlights both, updates the preview card and points
+  its «جزئیات» link at that listing's details page. The map is a **labelled sample map** (“نقشه نمونه” badge):
   it draws a stylised SVG street layout and plots each result's approximate position. There is no
   map provider, no network request and no API key. District labels are shown for Tehran and hidden
   for other cities or when all cities are selected.
@@ -245,18 +324,43 @@ Search page (`assets/js/search.js`):
   the sticky bottom bar shows the active filter count and a map shortcut.
 * **Demo toggle** — «نمایش وضعیت بدون نتیجه» previews the empty state without changing the real
   results or the URL.
+* **Whole-card click** — clicking anywhere on a result card that is not a link, button or field
+  navigates to the details page (`window.location.assign`); the favourite button is exempt, so
+  favouriting never leaves the results.
+
+Property details page (`assets/js/property.js`):
+
+* **Gallery lightbox** — any gallery cell, or the «نمایش تمام‌صفحه» button, opens a fixed overlay
+  with the photo, its caption, a «N از M» counter, prev/next buttons, `Esc` to close, arrow keys
+  (RTL-aware: `ArrowLeft` = next) and focus restore. The counter uses Persian digits.
+* **Description toggle** — «مشاهده بیشتر / مشاهده کمتر» reveals or hides the second paragraph and
+  keeps `aria-expanded` in sync.
+* **Share** — copies the current URL (Clipboard API with an `execCommand` fallback) and shows
+  «لینک کپی شد» for two seconds.
+* **Favourite** — the header toggle and the similar-card hearts use the same `city|title` key and
+  `localStorage` entry as the homepage/search cards, so favouriting a listing anywhere is reflected
+  everywhere; the button label follows `aria-pressed`.
+* **Advertiser panel** — «نمایش شماره تماس» reveals the documented placeholder
+  `۰۲۱-۰۰۰۰۰۰۰۰` (demo only, no real number), «ارسال پیام» opens the demo form and confirms
+  locally, «درخواست بازدید» flips to «درخواست ثبت شد». Nothing is sent anywhere.
+* **Report dialog** — `.open-report-btn` opens the native `<dialog>`; submitting shows
+  «گزارش شما ثبت شد و بررسی خواهد شد.»; cancel/close/Esc dismiss it.
+* **Mobile contact bar** — fixed at the bottom below 768 px; both buttons scroll to the sidebar and
+  trigger the same phone/message actions.
+* **No routing** — the page never calls `history.pushState`/`replaceState`, so Back from a details
+  page returns to the exact search URL (query string included).
 
 ---
 
 ## Responsive behaviour
 
-| Breakpoint | Homepage | Search page |
-| --- | --- | --- |
-| < 640 px | Single column; search form stacked; hamburger menu | Hero stacked; search bar 1 column; filter sidebar becomes a full-screen drawer behind the sticky bottom bar; cards 1 column; map stacked (canvas above list) |
-| ≥ 640 px | 2-column search form, category, property, benefit and footer grids; latest cards become horizontal | Search bar 2 columns; results grid 2 columns; list cards horizontal; map preview card floats bottom-right |
-| ≥ 768 px | Desktop typography (48 px display / 36 px headline), inline auth button | Hero heading 36 px; intro and tabs on one row |
-| ≥ 1024 px | Desktop navigation, 6-column categories, 4-column property/benefit/deal grids, 12-column editorial location grid, 3-column latest cards, 12-column footer | Search bar 12-column grid; 3fr/9fr filter sidebar + results layout; sidebar always visible; mobile bottom bar hidden; map 7fr/5fr split |
-| ≥ 1280 px | Latest cards return to horizontal media + content layout | — |
+| Breakpoint | Homepage | Search page | Details page |
+| --- | --- | --- | --- |
+| < 640 px | Single column; search form stacked; hamburger menu | Hero stacked; search bar 1 column; filter sidebar becomes a full-screen drawer behind the sticky bottom bar; cards 1 column; map stacked (canvas above list) | Gallery 2 columns (main photo spans both); specs 2 columns; amenities 2 columns; similar cards 1 column; contact actions stacked; **fixed bottom contact bar** |
+| ≥ 640 px | 2-column search form, category, property, benefit and footer grids; latest cards become horizontal | Search bar 2 columns; results grid 2 columns; list cards horizontal; map preview card floats bottom-right | Gallery 4 columns (main 2×2); specs 2 columns; amenities 2 columns; similar cards 2 columns; mobile bar visible below 768 px |
+| ≥ 768 px | Desktop typography (48 px display / 36 px headline), inline auth button | Hero heading 36 px; intro and tabs on one row | Gallery 4 columns; specs 4 columns; amenities 3 columns; sidebar below the main column; mobile bar hidden |
+| ≥ 1024 px | Desktop navigation, 6-column categories, 4-column property/benefit/deal grids, 12-column editorial location grid, 3-column latest cards, 12-column footer | Search bar 12-column grid; 3fr/9fr filter sidebar + results layout; sidebar always visible; mobile bottom bar hidden; map 7fr/5fr split | 8fr/4fr grid with a **sticky advertiser sidebar**; specs 7 columns in one row; similar cards 4 columns; mobile bar hidden |
+| ≥ 1280 px | Latest cards return to horizontal media + content layout | — | — |
 
 The design is RTL throughout; `scroll-margin-top` keeps anchor targets clear of the sticky header.
 
@@ -270,11 +374,13 @@ Run the checks that were used while building (Node + `jsdom` + `html-validate` i
 ```bash
 python3 -m http.server 8000          # serve the repo
 # HTML validity
-html-validate index.html properties/search/index.html
+html-validate index.html properties/search/index.html properties/*/index.html
 # Behavioural tests (jsdom)
-node test.js                         # homepage: 37 assertions
-node test_search.js                  # search page: 170 assertions
-node e2e.js                          # homepage → /properties/search/ integration: 95 assertions
+node test.js                         # homepage: 40 assertions
+node test_search.js                  # search page: 175 assertions
+node e2e.js                          # homepage → /properties/search/ integration: 56 assertions
+node test_details.js                 # details pages: 5620 assertions (50 pages + behaviour + CSS)
+node e2e_details.js                  # details page TEST 1–8 over HTTP: 73 assertions
 ```
 
 Covered behaviours:
@@ -295,29 +401,66 @@ Covered behaviours:
 * Mobile: the filter sidebar opens as a full-screen drawer (`is-open` + body scroll lock), closes
   with the close button or `Esc`, and the sticky bottom bar is present; CSS media queries at
   640/768/1024 px cover the responsive layouts.
+* **TEST 1** — homepage intact: native `GET` search form, cards link at `properties/p01/`,
+  `p36`, `p02`, `p19` (featured) and `p06`, `p50`, `p21` (latest), no detail modal.
+* **TEST 2** — search filters still work: `?transaction=buy&city=tehran&type=apartment` → ۱۶ matches,
+  every card's image/title/detail button points at `../../properties/<id>/`, the favourite button
+  toggles in place and does not navigate, the card link click is never cancelled.
+* **TEST 3** — first card → `/properties/p01/` (HTTP 200) with that listing's title, price, code,
+  gallery photo and no modal.
+* **TEST 4** — a second listing (`p02`) opens its own URL with its own h1, price, address, advertiser
+  and a different document.
+* **TEST 5** — refresh and direct navigation return the identical document; the page never touches
+  `history`; lightbox, favourite and keyboard controls work over HTTP.
+* **TEST 6** — a similar-property card leads to its own `/properties/<id>/` page with the same
+  title/price and its own similar section (never linking back to itself).
+* **TEST 7** — Back: the details page adds no history entry, the breadcrumb links back into the
+  search page with the transaction filter, and the search URL still carries the query string.
+* **TEST 8** — responsive: viewport meta, fixed mobile bar hidden on desktop and shown below
+  768 px, gallery/specs/sidebar breakpoints, ≥ 44 px touch targets, mobile call button reveals the
+  phone.
 
 ---
 
 ## Assets & credits
 
 * **Photography** — the 12 images supplied with the designs, converted from PNG to WebP
-  (quality 86) at their original pixel dimensions. No visual changes were made.
+  (quality 86) at their original pixel dimensions, plus six further images from the details export
+  (`assets/img/detail_1…6.webp`, resized to 1200×896, quality 86) used by the details-page gallery.
+  No visual changes were made.
 * **Vazirmatn** — © Saber Rastikerdar and contributors, SIL Open Font License 1.1
   (`assets/fonts/OFL-Vazirmatn.txt`).
-* **Material Symbols Outlined** — Google, Apache License 2.0. The 39 icons used by both pages were
-  extracted from the official variable font at 24 px and inlined as an SVG sprite (29 in the
-  homepage, plus 10 search-page glyphs) so the site ships no icon font.
-* **Design sources** — Google Stitch exports (`design/stitch-export.html` and
-  `design/stitch-export-search.html`), kept unmodified for provenance. They are not loaded by the
-  site (they expect their own Tailwind CDN and `images/*.png` assets).
+* **Material Symbols Outlined** — Google, Apache License 2.0. The icons used by the site were
+  extracted from the official variable font at 24 px (`wght 400`, `FILL 0`, `GRAD 0`, `opsz 24`,
+  y-flipped into the project's `viewBox="0 -960 960 960"` convention) and inlined as an SVG sprite
+  (39 base glyphs plus 30 details-page glyphs — 69 in total) so the site ships no icon font.
+* **Design sources** — Google Stitch exports (`design/stitch-export.html`,
+  `design/stitch-export-search.html` and `design/stitch-export-details.html`), kept unmodified for
+  provenance. They are not loaded by the site (they expect their own Tailwind CDN and
+  `images/*.png` assets).
 
 ---
 
 ## Known limitations & configuration notes
 
 * **Static, no backend.** Listings, cities and amenities come from the local dataset in
-  `assets/js/data.js` (49 sample listings). To connect a real API, replace the dataset or adapt
-  `filterListings`/`sortListings` in `search.js`; the URL contract stays the same.
+  `assets/js/data.js` (50 sample listings — the 49 from the search build plus `p50` «ویلای دوبلکس در
+  نوشهر» for the «شمال کشور» city shown on the homepage). To connect a real API, replace the dataset
+  or adapt `filterListings`/`sortListings` in `search.js`; the URL contract stays the same.
+* **Details pages are generated, not served by an app.** Each `properties/<id>/index.html` is
+  written by a one-off generator from `data.js`; the generator is not part of the site. Adding or
+  editing a listing means re-running it (see “Regenerating the details pages”) — otherwise the new
+  record simply has no details URL and the card links will 404 until it is generated.
+* **Missing fields are derived, never invented as facts.** Floors, bathrooms, building rows, the
+  advertiser name/role and the listing code come from deterministic helpers in `data.js`
+  (`buildingFloorsFor`, `floorFor`, `bathroomsFor`, `buildingFor`, `advertiserFor`); the phone
+  number is the documented placeholder `۰۲۱-۰۰۰۰۰۰۰۰` and the map is a labelled sample. No
+  verification, licence or trust claims are shown anywhere.
+* **Gallery photos are shared stock imagery.** Every listing gets its own combination of the 18
+  gallery images (50 unique sets), but the photos are the supplied stock set — they are not photos
+  of that specific property.
+* **Similar properties fall back to the same property type** when the listing's city has fewer
+  than four other listings (only «شمال کشور» currently has a single listing).
 * **Map is a placeholder.** The map view is an intentionally labelled sample map (SVG street layout
   + percentage-positioned markers). It makes no network requests and needs no API key. To use a
   real map provider, replace the `.map-canvas` contents in `properties/search/index.html` and keep

@@ -1004,6 +1004,12 @@ select.field-control {
   background: var(--surface-container);
 }
 
+.property-media-link {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
 .property-media img {
   width: 100%;
   height: 100%;
@@ -1080,6 +1086,15 @@ select.field-control {
 
 .property-body {
   padding: var(--gutter-md) var(--gutter-md) var(--gutter-xs);
+}
+
+.property-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.property-title a:hover {
+  color: var(--primary);
 }
 
 .property-title {
@@ -1886,48 +1901,6 @@ dialog.modal::backdrop {
   color: var(--accent);
 }
 
-
-/* Property detail dialog */
-dialog.modal--detail {
-  width: min(560px, calc(100% - 32px));
-}
-
-.detail-media {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: var(--radius);
-  background: var(--surface-container);
-}
-
-.detail-specs {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--gutter-sm);
-  color: var(--on-surface-muted);
-  font-size: var(--text-body-md);
-  line-height: var(--leading-body-md);
-  font-variant-numeric: tabular-nums;
-}
-
-.detail-price {
-  color: var(--primary);
-  font-size: var(--text-title-lg);
-  line-height: var(--leading-title-lg);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-.detail-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--gutter-sm);
-}
-
-.detail-actions .btn {
-  flex: 1 1 180px;
-}
 
 /* --------------------------------------------------------------------------
    18. Responsive — tablet (640px+)
