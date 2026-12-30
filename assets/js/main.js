@@ -4,10 +4,13 @@
    --------------------------------------------------------------------------
    * Scroll-spy keeps the navigation in sync with the section in view.
    * The transaction tabs drive the hidden `transaction` field of the search
-     form, so submitting «جستجوی ملک» navigates to the search results page
-     (/properties/search/) with the chosen filters in the query string.
-   * The form also works without JavaScript: it is a plain GET form whose
-     action is properties/search/.
+     form, so the chosen deal type is submitted with the form.
+   * Searching is a plain, native HTML GET form submission: the form's action
+     is `properties/search/`, so the browser performs a real page navigation
+     to /properties/search/?<filters>. This file does NOT listen for the
+     submit event, does NOT call preventDefault() and does NOT render any
+     search results on the homepage — there is no inline results section,
+     no modal and no AJAX anywhere in the homepage layer.
    ========================================================================== */
 (function () {
   "use strict";
@@ -77,10 +80,15 @@
   syncScrollSpy();
 
   /* ------------------------------------------------------------------------
-     Search form — navigate to /properties/search/ with query parameters
+     Search form — native GET submission to /properties/search/
+     ------------------------------------------------------------------------
+     The transaction tabs only fill the hidden `transaction` input; the form
+     itself is submitted by the browser (method="get", action="properties/
+     search/"). Every named field — transaction, city, neighborhood, type,
+     bedrooms, min_price, max_price, min_area, max_area — travels in the URL
+     query string to the dedicated search results page.
      ------------------------------------------------------------------------ */
 
-  var searchForm = $("#search-form");
   var transactionInput = $("#search-transaction");
 
   UI.initTabs($(".search-tabs"), function (tab) {
@@ -88,66 +96,4 @@
     if (!transaction) return;
     if (transactionInput) transactionInput.value = transaction;
   });
-
-  /* Fields sent to the search results page, in a stable order. */
-  var SEARCH_FIELDS = [
-    "transaction",
-    "city",
-    "neighborhood",
-    "type",
-    "bedrooms",
-    "min_price",
-    "max_price",
-    "min_area",
-    "max_area"
-  ];
-
-  /* City and type are always sent — an empty value means "all". */
-  var ALWAYS_SENT = ["transaction", "city", "type"];
-
-  function buildSearchUrl(form) {
-    var data = new FormData(form);
-    var params = new URLSearchParams();
-
-    SEARCH_FIELDS.forEach(function (name) {
-      var value = data.get(name);
-      if (value === null) return;
-      value = String(value).trim();
-      if (value === "" && ALWAYS_SENT.indexOf(name) === -1) return;
-      params.set(name, value);
-    });
-
-    var action = form.getAttribute("action") || "properties/search/";
-    var query = params.toString();
-    return action + (query ? "?" + query : "");
-  }
-
-  function hasReversedRange(minValue, maxValue) {
-    var min = UI.parseNumber(minValue);
-    var max = UI.parseNumber(maxValue);
-    return min !== null && max !== null && min > max;
-  }
-
-  if (searchForm) {
-    searchForm.addEventListener("submit", function (event) {
-      /* Without URLSearchParams let the native GET form submit instead. */
-      if (typeof URLSearchParams === "undefined") return;
-
-      event.preventDefault();
-
-      var data = new FormData(searchForm);
-
-      if (hasReversedRange(data.get("min_price"), data.get("max_price"))) {
-        UI.showToast("حداقل قیمت نمی‌تواند بیشتر از حداکثر قیمت باشد");
-        return;
-      }
-
-      if (hasReversedRange(data.get("min_area"), data.get("max_area"))) {
-        UI.showToast("حداقل متراژ نمی‌تواند بیشتر از حداکثر متراژ باشد");
-        return;
-      }
-
-      UI.navigate(buildSearchUrl(searchForm));
-    });
-  }
 })();

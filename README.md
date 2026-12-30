@@ -205,15 +205,25 @@ Shared behaviour (`assets/js/shared.js`):
 Homepage (`assets/js/main.js`):
 
 * **Scroll-spy** — the navigation underline follows the section in view.
-* **Search form** — the form is a plain `GET` form targeting `properties/search/`; the active
-  transaction tab is written into a hidden `transaction` field, and the submit handler builds a
-  clean query string (empty optional fields are omitted, reversed min/max ranges are blocked with a
-  toast) before navigating. Without JavaScript the native form submission still works.
+* **Search form** — the form is a plain `GET` form with `action="properties/search/"`. The
+  homepage script only fills the hidden `transaction` field from the transaction tabs; it never
+  listens for the submit event, never calls `preventDefault()` and never renders results on the
+  homepage. The browser itself submits the form and performs a **full-page navigation** to
+  `/properties/search/?transaction=…&city=…&neighborhood=…&type=…&bedrooms=…&min_price=…&max_price=…&min_area=…&max_area=…`.
+  Because submission is native, it works with or without JavaScript, and the Back button returns
+  to the homepage. Empty optional fields are dropped from the address bar by the results page
+  (see below), so the final URL is the canonical
+  `/properties/search/?transaction=buy&city=tehran&type=apartment`.
 
 Search page (`assets/js/search.js`):
 
 * **URL → state hydration** on load and on `popstate`; **state → URL** on every change
   (`pushState` for filter changes, `replaceState` for sort/view/page).
+* **URL normalisation on load** — a native form submission can carry empty query values
+  (`neighborhood=&bedrooms=&min_price=`). Once the state is parsed, the page rewrites the address
+  bar to the canonical query string with `history.replaceState` — no history entry is added, so
+  Back still goes to the homepage and a refresh keeps every filter. A bare `/properties/search/`
+  (no query string at all) is left untouched and keeps the design's default state.
 * **Filter sidebar** with collapsible groups, toggle chips for bedrooms and construction year,
   checkboxes for type/amenities/status/features, and price fields that switch between sale price
   and deposit + monthly rent for rentals. Inputs accept Persian or Latin digits and optional
@@ -264,12 +274,20 @@ html-validate index.html properties/search/index.html
 # Behavioural tests (jsdom)
 node test.js                         # homepage: 37 assertions
 node test_search.js                  # search page: 170 assertions
+node e2e.js                          # homepage → /properties/search/ integration: 95 assertions
 ```
 
 Covered behaviours:
 
+* Homepage → search is a **native form submission**: no `submit` listener calls `preventDefault()`,
+  the browser navigates to `/properties/search/` and the results page opens as a new document
+  (different `<title>`, `main#search-results`, no homepage `#search-form`).
 * Homepage Buy + Tehran + Apartment → «جستجوی ملک» → `/properties/search/?transaction=buy&city=tehran&type=apartment`
-  → the page hydrates the buy tab, Tehran, Apartment, and shows only matching listings.
+  (empty optional fields are normalised away with `replaceState`) → the page hydrates the buy tab,
+  Tehran, Apartment, and shows only matching listings.
+* Refreshing the results URL returns identical state (tabs, fields, sidebar, chips, count, cards).
+* Because the results page only uses `replaceState` on load (never `pushState`), the browser Back
+  button returns to the homepage.
 * Direct `/properties/search/` → design default state, 11 matches, 4 chips, 2 pages.
 * Min/max price applied in the sidebar → URL contains `min_price`/`max_price`, count and cards change.
 * Removing a chip → only that filter is dropped, URL/results/controls update.

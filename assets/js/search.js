@@ -236,6 +236,25 @@
   }
 
   /* ------------------------------------------------------------------------
+     URL normalisation
+     ------------------------------------------------------------------------
+     The homepage form is a native GET form, so the browser can hand us a
+     query string with empty values (e.g. neighborhood=&bedrooms=&min_price=).
+     Once the state is known, rewrite the address bar to the canonical query
+     string. replaceState adds no history entry, so the Back button still
+     returns to the homepage, and the page stays 100% URL-driven on reload.
+     A bare /properties/search/ (no query at all) keeps the design's default
+     state and is left untouched.
+     ------------------------------------------------------------------------ */
+
+  function canonicalizeUrl() {
+    if (!window.location.search) return;
+    var canonical = buildQuery(state);
+    if (canonical === window.location.search.replace(/^\?/, "")) return;
+    writeUrl(state, "replace");
+  }
+
+  /* ------------------------------------------------------------------------
      Filtering & sorting
      ------------------------------------------------------------------------ */
 
@@ -1340,4 +1359,5 @@
 
   syncControls();
   render();
+  canonicalizeUrl();
 })();
