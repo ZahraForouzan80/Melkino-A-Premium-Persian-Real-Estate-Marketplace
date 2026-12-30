@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MELKINO | جستجوی ملک — ملکینو</title>
+  <meta name="description" content="جستجوی ملک در ملکینو؛ فیلتر دقیق شهر، محله، نوع ملک، قیمت، متراژ، اتاق خواب، سال ساخت و امکانات با نتایج واقعی.">
+  <meta name="theme-color" content="#173A35">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="preload" href="../../assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/img/image_2.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+  <link rel="stylesheet" href="../../assets/css/search.css">
+  <script src="../../assets/js/shared.js" defer></script>
+  <script src="../../assets/js/data.js" defer></script>
+  <script src="../../assets/js/search.js" defer></script>
+</head>
+<body class="search-page">
+  <a class="skip-link" href="#search-results">پرش به محتوای اصلی</a>
+
+  <!-- Inline SVG icon sprite (Material Symbols Outlined, instanced at 24px) -->
+  <!-- Inline SVG icon sprite (Material Symbols Outlined, instanced at 24px) -->
+<svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true" focusable="false">
+<symbol id="i-person" viewBox="0 -960 960 960"><path d="M480 -480Q414 -480 367 -527Q320 -574 320 -640Q320 -706 367 -753Q414 -800 480 -800Q546 -800 593 -753Q640 -706 640 -640Q640 -574 593 -527Q546 -480 480 -480ZM160 -160V-272Q160 -306 178 -334Q195 -363 224 -378Q286 -409 350 -424Q414 -440 480 -440Q546 -440 610 -424Q674 -409 736 -378Q765 -363 782 -334Q800 -306 800 -272V-160ZM240 -240H720V-272Q720 -283 714 -292Q709 -301 700 -306Q646 -333 591 -346Q536 -360 480 -360Q424 -360 369 -346Q314 -333 260 -306Q251 -301 246 -292Q240 -283 240 -272ZM480 -560Q513 -560 536 -584Q560 -607 560 -640Q560 -673 536 -696Q513 -720 480 -720Q447 -720 424 -696Q400 -673 400 -640Q400 -607 424 -584Q447 -560 480 -560ZM480 -640Q480 -640 480 -640Q480 -640 480 -640Q480 -640 480 -640Q480 -640 480 -640Q480 -640 480 -640Q480 -640 480 -640Q480 -640 480 -640Q480 -640 480 -640ZM480 -240Q480 -240 480 -240Q480 -240 480 -240Q480 -240 480 -240Q480 -240 480 -240Q480 -240 480 -240Q480 -240 480 -240Q480 -240 480 -240Q480 -240 480 -240Z"/></symbol>
+<symbol id="i-menu" viewBox="0 -960 960 960"><path d="M120 -240V-320H840V-240ZM120 -440V-520H840V-440ZM120 -640V-720H840V-640Z"/></symbol>
+<symbol id="i-close" viewBox="0 -960 960 960"><path d="M256 -200 200 -256 424 -480 200 -704 256 -760 480 -536 704 -760 760 -704 536 -480 760 -256 704 -200 480 -424Z"/></symbol>
+<symbol id="i-add-home" viewBox="0 -960 960 960"><path d="M700 -200H740V-300H840V-340H740V-440H700V-340H600V-300H700ZM720 -120Q637 -120 578 -178Q520 -237 520 -320Q520 -403 578 -462Q637 -520 720 -520Q803 -520 862 -462Q920 -403 920 -320Q920 -237 862 -178Q803 -120 720 -120ZM160 -200V-680L480 -920L800 -680V-588Q781 -594 761 -597Q741 -600 720 -600V-640L480 -820L240 -640V-280H443Q446 -259 452 -239Q458 -219 467 -200ZM480 -550Q480 -550 480 -550Q480 -550 480 -550Q480 -550 480 -550Q480 -550 480 -550Z"/></symbol>
+<symbol id="i-tune" viewBox="0 -960 960 960"><path d="M440 -120V-360H520V-280H840V-200H520V-120ZM120 -200V-280H360V-200ZM280 -360V-440H120V-520H280V-600H360V-360ZM440 -440V-520H840V-440ZM600 -600V-840H680V-760H840V-680H680V-600ZM120 -680V-760H520V-680Z"/></symbol>
+<symbol id="i-search" viewBox="0 -960 960 960"><path d="M784 -120 532 -372Q502 -348 463 -334Q424 -320 380 -320Q271 -320 196 -396Q120 -471 120 -580Q120 -689 196 -764Q271 -840 380 -840Q489 -840 564 -764Q640 -689 640 -580Q640 -536 626 -497Q612 -458 588 -428L840 -176ZM380 -400Q455 -400 508 -452Q560 -505 560 -580Q560 -655 508 -708Q455 -760 380 -760Q305 -760 252 -708Q200 -655 200 -580Q200 -505 252 -452Q305 -400 380 -400Z"/></symbol>
+<symbol id="i-apartment" viewBox="0 -960 960 960"><path d="M120 -120V-680H280V-840H680V-520H840V-120H520V-280H440V-120ZM200 -200H280V-280H200ZM200 -360H280V-440H200ZM200 -520H280V-600H200ZM360 -360H440V-440H360ZM360 -520H440V-600H360ZM360 -680H440V-760H360ZM520 -360H600V-440H520ZM520 -520H600V-600H520ZM520 -680H600V-760H520ZM680 -200H760V-280H680ZM680 -360H760V-440H680Z"/></symbol>
+<symbol id="i-villa" viewBox="0 -960 960 960"><path d="M120 -120V-640L640 -840V-480H680Q680 -513 704 -536Q727 -560 760 -560Q793 -560 816 -536Q840 -513 840 -480V-120ZM200 -200H280H360V-480H560V-560V-724L200 -585ZM440 -200H560V-320H640V-200H760V-400H440ZM280 -560ZM600 -200ZM600 -220Z"/></symbol>
+<symbol id="i-landscape" viewBox="0 -960 960 960"><path d="M40 -240 280 -560 460 -320H760L560 -586L460 -454L410 -520L560 -720L920 -240ZM561 -320ZM200 -320H360L280 -427ZM200 -320H280H360Z"/></symbol>
+<symbol id="i-business-center" viewBox="0 -960 960 960"><path d="M160 -120Q127 -120 104 -144Q80 -167 80 -200V-640Q80 -673 104 -696Q127 -720 160 -720H320V-800Q320 -833 344 -856Q367 -880 400 -880H560Q593 -880 616 -856Q640 -833 640 -800V-720H800Q833 -720 856 -696Q880 -673 880 -640V-200Q880 -167 856 -144Q833 -120 800 -120ZM400 -720H560V-800Q560 -800 560 -800Q560 -800 560 -800H400Q400 -800 400 -800Q400 -800 400 -800ZM800 -360H600V-280H360V-360H160V-200Q160 -200 160 -200Q160 -200 160 -200H800Q800 -200 800 -200Q800 -200 800 -200ZM440 -360H520V-440H440ZM160 -440H360V-520H600V-440H800V-640Q800 -640 800 -640Q800 -640 800 -640H160Q160 -640 160 -640Q160 -640 160 -640ZM480 -400Q480 -400 480 -400Q480 -400 480 -400Q480 -400 480 -400Q480 -400 480 -400Q480 -400 480 -400Q480 -400 480 -400Q480 -400 480 -400Q480 -400 480 -400Z"/></symbol>
+<symbol id="i-storefront" viewBox="0 -960 960 960"><path d="M841 -518V-200Q841 -167 818 -144Q794 -120 761 -120H201Q168 -120 144 -144Q121 -167 121 -200V-518Q98 -539 86 -572Q73 -605 85 -644L127 -780Q135 -806 156 -823Q176 -840 203 -840H759Q786 -840 806 -824Q826 -807 835 -780L877 -644Q889 -605 876 -573Q864 -541 841 -518ZM569 -560Q596 -560 610 -578Q624 -597 621 -620L599 -760H521V-612Q521 -591 535 -576Q549 -560 569 -560ZM389 -560Q412 -560 426 -576Q441 -591 441 -612V-760H363L341 -620Q337 -596 352 -578Q366 -560 389 -560ZM211 -560Q229 -560 242 -573Q256 -586 259 -606L281 -760H203Q203 -760 203 -760Q203 -760 203 -760L163 -626Q157 -606 170 -583Q182 -560 211 -560ZM751 -560Q780 -560 793 -583Q806 -606 799 -626L757 -760Q757 -760 757 -760Q757 -760 757 -760H681L703 -606Q706 -586 720 -573Q733 -560 751 -560ZM201 -200H761Q761 -200 761 -200Q761 -200 761 -200V-482Q756 -480 754 -480Q753 -480 751 -480Q724 -480 704 -489Q683 -498 663 -518Q645 -500 622 -490Q599 -480 573 -480Q546 -480 522 -490Q499 -500 481 -518Q464 -500 442 -490Q419 -480 393 -480Q364 -480 340 -490Q317 -500 299 -518Q278 -497 258 -488Q237 -480 211 -480Q209 -480 206 -480Q204 -480 201 -482V-200Q201 -200 201 -200Q201 -200 201 -200ZM761 -200H201Q201 -200 201 -200Q201 -200 201 -200Q204 -200 206 -200Q209 -200 211 -200Q237 -200 258 -200Q278 -200 299 -200Q308 -200 318 -200Q329 -200 341 -200Q353 -200 366 -200Q379 -200 393 -200Q406 -200 418 -200Q430 -200 442 -200Q453 -200 463 -200Q473 -200 481 -200Q499 -200 522 -200Q546 -200 573 -200Q586 -200 598 -200Q610 -200 622 -200Q633 -200 644 -200Q654 -200 663 -200Q683 -200 704 -200Q724 -200 751 -200Q753 -200 754 -200Q756 -200 761 -200Q761 -200 761 -200Q761 -200 761 -200Z"/></symbol>
+<symbol id="i-architecture" viewBox="0 -960 960 960"><path d="M270 -120 260 -208 374 -522Q389 -508 406 -498Q424 -489 444 -484L334 -182ZM690 -120 626 -182 516 -484Q536 -489 554 -498Q571 -508 586 -522L700 -208ZM360 -640Q360 -679 382 -710Q405 -740 440 -752V-840H520V-752Q555 -740 578 -710Q600 -679 600 -640Q600 -590 565 -555Q530 -520 480 -520Q430 -520 395 -555Q360 -590 360 -640ZM480 -600Q497 -600 508 -612Q520 -623 520 -640Q520 -657 508 -668Q497 -680 480 -680Q463 -680 452 -668Q440 -657 440 -640Q440 -623 452 -612Q463 -600 480 -600Z"/></symbol>
+<symbol id="i-location" viewBox="0 -960 960 960"><path d="M480 -480Q513 -480 536 -504Q560 -527 560 -560Q560 -593 536 -616Q513 -640 480 -640Q447 -640 424 -616Q400 -593 400 -560Q400 -527 424 -504Q447 -480 480 -480ZM480 -186Q602 -298 661 -390Q720 -481 720 -552Q720 -661 650 -730Q581 -800 480 -800Q379 -800 310 -730Q240 -661 240 -552Q240 -481 299 -390Q358 -298 480 -186ZM480 -80Q319 -217 240 -334Q160 -452 160 -552Q160 -702 256 -791Q353 -880 480 -880Q607 -880 704 -791Q800 -702 800 -552Q800 -452 720 -334Q641 -217 480 -80ZM480 -560Q480 -560 480 -560Q480 -560 480 -560Q480 -560 480 -560Q480 -560 480 -560Q480 -560 480 -560Q480 -560 480 -560Q480 -560 480 -560Q480 -560 480 -560Z"/></symbol>
+<symbol id="i-favorite" viewBox="0 -960 960 960"><path d="M480 -120 422 -172Q321 -263 255 -329Q189 -395 150 -448Q111 -500 96 -544Q80 -588 80 -634Q80 -728 143 -791Q206 -854 300 -854Q352 -854 399 -832Q446 -810 480 -770Q514 -810 561 -832Q608 -854 660 -854Q754 -854 817 -791Q880 -728 880 -634Q880 -588 864 -544Q849 -500 810 -448Q771 -395 705 -329Q639 -263 538 -172ZM480 -228Q576 -314 638 -376Q700 -437 736 -482Q772 -528 786 -564Q800 -599 800 -634Q800 -694 760 -734Q720 -774 660 -774Q613 -774 573 -748Q533 -721 518 -680H442Q427 -721 387 -748Q347 -774 300 -774Q240 -774 200 -734Q160 -694 160 -634Q160 -599 174 -564Q188 -528 224 -482Q260 -437 322 -376Q384 -314 480 -228ZM480 -501Q480 -501 480 -501Q480 -501 480 -501Q480 -501 480 -501Q480 -501 480 -501Q480 -501 480 -501Q480 -501 480 -501Q480 -501 480 -501Q480 -501 480 -501Q480 -501 480 -501Q480 -501 480 -501Q480 -501 480 -501Q480 -501 480 -501Q480 -501 480 -501Q480 -501 480 -501Q480 -501 480 -501Q480 -501 480 -501Z"/></symbol>
+<symbol id="i-favorite-filled" viewBox="0 -960 960 960"><path d="M480 -120 422 -172Q321 -263 255 -329Q189 -395 150 -448Q111 -500 96 -544Q80 -588 80 -634Q80 -728 143 -791Q206 -854 300 -854Q352 -854 399 -832Q446 -810 480 -770Q514 -810 561 -832Q608 -854 660 -854Q754 -854 817 -791Q880 -728 880 -634Q880 -588 864 -544Q849 -500 810 -448Q771 -395 705 -329Q639 -263 538 -172Z"/></symbol>
+<symbol id="i-arrow-back" viewBox="0 -960 960 960"><path d="M313 -440 537 -216 480 -160 160 -480 480 -800 537 -744 313 -520H800V-440Z"/></symbol>
+<symbol id="i-manage-search" viewBox="0 -960 960 960"><path d="M80 -200V-280H480V-200ZM80 -400V-480H280V-400ZM80 -600V-680H280V-600ZM824 -200 670 -354Q646 -337 618 -328Q589 -320 560 -320Q477 -320 418 -378Q360 -437 360 -520Q360 -603 418 -662Q477 -720 560 -720Q643 -720 702 -662Q760 -603 760 -520Q760 -491 752 -462Q743 -434 726 -410L880 -256ZM560 -400Q610 -400 645 -435Q680 -470 680 -520Q680 -570 645 -605Q610 -640 560 -640Q510 -640 475 -605Q440 -570 440 -520Q440 -470 475 -435Q510 -400 560 -400Z"/></symbol>
+<symbol id="i-fact-check" viewBox="0 -960 960 960"><path d="M160 -120Q127 -120 104 -144Q80 -167 80 -200V-760Q80 -793 104 -816Q127 -840 160 -840H800Q833 -840 856 -816Q880 -793 880 -760V-200Q880 -167 856 -144Q833 -120 800 -120ZM160 -200H800Q800 -200 800 -200Q800 -200 800 -200V-760Q800 -760 800 -760Q800 -760 800 -760H160Q160 -760 160 -760Q160 -760 160 -760V-200Q160 -200 160 -200Q160 -200 160 -200ZM200 -280H400V-360H200ZM582 -360 780 -558 723 -615 582 -473 525 -530 469 -473ZM200 -440H400V-520H200ZM200 -600H400V-680H200ZM160 -200Q160 -200 160 -200Q160 -200 160 -200V-760Q160 -760 160 -760Q160 -760 160 -760Q160 -760 160 -760Q160 -760 160 -760V-200Q160 -200 160 -200Q160 -200 160 -200Z"/></symbol>
+<symbol id="i-forum" viewBox="0 -960 960 960"><path d="M880 -80 720 -240H320Q287 -240 264 -264Q240 -287 240 -320V-360H680Q713 -360 736 -384Q760 -407 760 -440V-720H800Q833 -720 856 -696Q880 -673 880 -640ZM160 -473 207 -520H600Q600 -520 600 -520Q600 -520 600 -520V-800Q600 -800 600 -800Q600 -800 600 -800H160Q160 -800 160 -800Q160 -800 160 -800ZM80 -280V-800Q80 -833 104 -856Q127 -880 160 -880H600Q633 -880 656 -856Q680 -833 680 -800V-520Q680 -487 656 -464Q633 -440 600 -440H240ZM160 -520V-800Q160 -800 160 -800Q160 -800 160 -800Q160 -800 160 -800Q160 -800 160 -800V-520Q160 -520 160 -520Q160 -520 160 -520Z"/></symbol>
+<symbol id="i-auto-awesome" viewBox="0 -960 960 960"><path d="M760 -600 710 -710 600 -760 710 -810 760 -920 810 -810 920 -760 810 -710ZM760 -40 710 -150 600 -200 710 -250 760 -360 810 -250 920 -200 810 -150ZM360 -160 260 -380 40 -480 260 -580 360 -800 460 -580 680 -480 460 -380ZM360 -354 400 -440 486 -480 400 -520 360 -606 320 -520 234 -480 320 -440ZM360 -480Z"/></symbol>
+<symbol id="i-add-circle" viewBox="0 -960 960 960"><path d="M440 -280H520V-440H680V-520H520V-680H440V-520H280V-440H440ZM480 -80Q397 -80 324 -112Q251 -143 197 -197Q143 -251 112 -324Q80 -397 80 -480Q80 -563 112 -636Q143 -709 197 -763Q251 -817 324 -848Q397 -880 480 -880Q563 -880 636 -848Q709 -817 763 -763Q817 -709 848 -636Q880 -563 880 -480Q880 -397 848 -324Q817 -251 763 -197Q709 -143 636 -112Q563 -80 480 -80ZM480 -160Q614 -160 707 -253Q800 -346 800 -480Q800 -614 707 -707Q614 -800 480 -800Q346 -800 253 -707Q160 -614 160 -480Q160 -346 253 -253Q346 -160 480 -160ZM480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480Z"/></symbol>
+<symbol id="i-call" viewBox="0 -960 960 960"><path d="M798 -120Q673 -120 551 -174Q429 -229 329 -329Q229 -429 174 -551Q120 -673 120 -798Q120 -816 132 -828Q144 -840 162 -840H324Q338 -840 349 -830Q360 -821 362 -808L388 -668Q390 -652 387 -641Q384 -630 376 -622L279 -524Q299 -487 326 -452Q354 -418 387 -386Q418 -355 452 -328Q486 -302 524 -280L618 -374Q627 -383 642 -388Q656 -392 670 -390L808 -362Q822 -358 831 -348Q840 -337 840 -324V-162Q840 -144 828 -132Q816 -120 798 -120ZM241 -600 307 -666Q307 -666 307 -666Q307 -666 307 -666L290 -760Q290 -760 290 -760Q290 -760 290 -760H201Q201 -760 201 -760Q201 -760 201 -760Q206 -719 215 -679Q224 -639 241 -600ZM599 -242Q638 -225 678 -215Q719 -205 760 -202Q760 -202 760 -202Q760 -202 760 -202V-290Q760 -290 760 -290Q760 -290 760 -290L666 -309Q666 -309 666 -309Q666 -309 666 -309ZM241 -600Q241 -600 241 -600Q241 -600 241 -600Q241 -600 241 -600Q241 -600 241 -600Q241 -600 241 -600Q241 -600 241 -600Q241 -600 241 -600Q241 -600 241 -600ZM599 -242Q599 -242 599 -242Q599 -242 599 -242Q599 -242 599 -242Q599 -242 599 -242Q599 -242 599 -242Q599 -242 599 -242Q599 -242 599 -242Q599 -242 599 -242Z"/></symbol>
+<symbol id="i-mail" viewBox="0 -960 960 960"><path d="M160 -160Q127 -160 104 -184Q80 -207 80 -240V-720Q80 -753 104 -776Q127 -800 160 -800H800Q833 -800 856 -776Q880 -753 880 -720V-240Q880 -207 856 -184Q833 -160 800 -160ZM480 -440 160 -640V-240Q160 -240 160 -240Q160 -240 160 -240H800Q800 -240 800 -240Q800 -240 800 -240V-640ZM480 -520 800 -720H160ZM160 -640V-720V-640V-240Q160 -240 160 -240Q160 -240 160 -240Q160 -240 160 -240Q160 -240 160 -240Z"/></symbol>
+<symbol id="i-photo-camera" viewBox="0 -960 960 960"><path d="M480 -260Q555 -260 608 -312Q660 -365 660 -440Q660 -515 608 -568Q555 -620 480 -620Q405 -620 352 -568Q300 -515 300 -440Q300 -365 352 -312Q405 -260 480 -260ZM480 -340Q438 -340 409 -369Q380 -398 380 -440Q380 -482 409 -511Q438 -540 480 -540Q522 -540 551 -511Q580 -482 580 -440Q580 -398 551 -369Q522 -340 480 -340ZM160 -120Q127 -120 104 -144Q80 -167 80 -200V-680Q80 -713 104 -736Q127 -760 160 -760H286L360 -840H600L674 -760H800Q833 -760 856 -736Q880 -713 880 -680V-200Q880 -167 856 -144Q833 -120 800 -120ZM160 -200H800Q800 -200 800 -200Q800 -200 800 -200V-680Q800 -680 800 -680Q800 -680 800 -680H638L565 -760H395L322 -680H160Q160 -680 160 -680Q160 -680 160 -680V-200Q160 -200 160 -200Q160 -200 160 -200ZM480 -440Q480 -440 480 -440Q480 -440 480 -440Q480 -440 480 -440Q480 -440 480 -440Q480 -440 480 -440Q480 -440 480 -440Q480 -440 480 -440Q480 -440 480 -440Z"/></symbol>
+<symbol id="i-send" viewBox="0 -960 960 960"><path d="M120 -160V-800L880 -480ZM200 -280 674 -480 200 -680V-540L440 -480L200 -420ZM200 -280V-480V-680V-540V-420Z"/></symbol>
+<symbol id="i-share" viewBox="0 -960 960 960"><path d="M680 -80Q630 -80 595 -115Q560 -150 560 -200Q560 -206 563 -228L282 -392Q266 -377 245 -368Q224 -360 200 -360Q150 -360 115 -395Q80 -430 80 -480Q80 -530 115 -565Q150 -600 200 -600Q224 -600 245 -592Q266 -583 282 -568L563 -732Q561 -739 560 -746Q560 -752 560 -760Q560 -810 595 -845Q630 -880 680 -880Q730 -880 765 -845Q800 -810 800 -760Q800 -710 765 -675Q730 -640 680 -640Q656 -640 635 -648Q614 -657 598 -672L317 -508Q319 -501 320 -494Q320 -488 320 -480Q320 -472 320 -466Q319 -459 317 -452L598 -288Q614 -303 635 -312Q656 -320 680 -320Q730 -320 765 -285Q800 -250 800 -200Q800 -150 765 -115Q730 -80 680 -80ZM680 -160Q697 -160 708 -172Q720 -183 720 -200Q720 -217 708 -228Q697 -240 680 -240Q663 -240 652 -228Q640 -217 640 -200Q640 -183 652 -172Q663 -160 680 -160ZM200 -440Q217 -440 228 -452Q240 -463 240 -480Q240 -497 228 -508Q217 -520 200 -520Q183 -520 172 -508Q160 -497 160 -480Q160 -463 172 -452Q183 -440 200 -440ZM720 -760Q720 -777 708 -788Q697 -800 680 -800Q663 -800 652 -788Q640 -777 640 -760Q640 -743 652 -732Q663 -720 680 -720Q697 -720 708 -732Q720 -743 720 -760ZM680 -200Q680 -200 680 -200Q680 -200 680 -200Q680 -200 680 -200Q680 -200 680 -200Q680 -200 680 -200Q680 -200 680 -200Q680 -200 680 -200Q680 -200 680 -200ZM200 -480Q200 -480 200 -480Q200 -480 200 -480Q200 -480 200 -480Q200 -480 200 -480Q200 -480 200 -480Q200 -480 200 -480Q200 -480 200 -480Q200 -480 200 -480ZM680 -760Q680 -760 680 -760Q680 -760 680 -760Q680 -760 680 -760Q680 -760 680 -760Q680 -760 680 -760Q680 -760 680 -760Q680 -760 680 -760Q680 -760 680 -760Z"/></symbol>
+<symbol id="i-expand-more" viewBox="0 -960 960 960"><path d="M480 -345 240 -585 296 -641 480 -457 664 -641 720 -585Z"/></symbol>
+<symbol id="i-keyboard-arrow-down" viewBox="0 -960 960 960"><path d="M480 -344 240 -584 296 -640 480 -456 664 -640 720 -584Z"/></symbol>
+<symbol id="i-check" viewBox="0 -960 960 960"><path d="M382 -240 154 -468 211 -525 382 -354 749 -721 806 -664Z"/></symbol>
+<symbol id="i-filter-list" viewBox="0 -960 960 960"><path d="M400 -240V-320H560V-240ZM240 -440V-520H720V-440ZM120 -640V-720H840V-640Z"/></symbol>
+<symbol id="i-grid-view" viewBox="0 -960 960 960"><path d="M120 -520V-840H440V-520ZM120 -120V-440H440V-120ZM520 -520V-840H840V-520ZM520 -120V-440H840V-120ZM200 -600H360V-760H200ZM600 -600H760V-760H600ZM600 -200H760V-360H600ZM200 -200H360V-360H200ZM600 -600ZM600 -360ZM360 -360ZM360 -600Z"/></symbol>
+<symbol id="i-view-list" viewBox="0 -960 960 960"><path d="M360 -240H800Q800 -240 800 -240Q800 -240 800 -240V-347H360ZM160 -613H280V-720H160Q160 -720 160 -720Q160 -720 160 -720ZM160 -426H280V-533H160ZM160 -240H280V-347H160V-240Q160 -240 160 -240Q160 -240 160 -240ZM360 -426H800V-533H360ZM360 -613H800V-720Q800 -720 800 -720Q800 -720 800 -720H360ZM160 -160Q127 -160 103.5 -183.5Q80 -207 80 -240V-720Q80 -753 103.5 -776.5Q127 -800 160 -800H800Q833 -800 856.5 -776.5Q880 -753 880 -720V-240Q880 -207 856.5 -183.5Q833 -160 800 -160Z"/></symbol>
+<symbol id="i-map" viewBox="0 -960 960 960"><path d="M600 -120 360 -204 174 -132Q154 -124 137 -136.5Q120 -149 120 -170V-730Q120 -743 127.5 -753Q135 -763 148 -768L360 -840L600 -756L786 -828Q806 -836 823 -823.5Q840 -811 840 -790V-230Q840 -217 832.5 -207Q825 -197 812 -192ZM560 -218V-686L400 -742V-274ZM640 -218 760 -258V-732L640 -686ZM200 -228 320 -274V-742L200 -702ZM640 -686V-218ZM320 -742V-274Z"/></symbol>
+<symbol id="i-explore" viewBox="0 -960 960 960"><path d="M300 -300 580 -380 660 -660 380 -580ZM480 -420Q455 -420 437.5 -437.5Q420 -455 420 -480Q420 -505 437.5 -522.5Q455 -540 480 -540Q505 -540 522.5 -522.5Q540 -505 540 -480Q540 -455 522.5 -437.5Q505 -420 480 -420ZM480 -80Q397 -80 324 -111.5Q251 -143 197 -197Q143 -251 111.5 -324Q80 -397 80 -480Q80 -563 111.5 -636Q143 -709 197 -763Q251 -817 324 -848.5Q397 -880 480 -880Q563 -880 636 -848.5Q709 -817 763 -763Q817 -709 848.5 -636Q880 -563 880 -480Q880 -397 848.5 -324Q817 -251 763 -197Q709 -143 636 -111.5Q563 -80 480 -80ZM480 -160Q613 -160 706.5 -253.5Q800 -347 800 -480Q800 -613 706.5 -706.5Q613 -800 480 -800Q347 -800 253.5 -706.5Q160 -613 160 -480Q160 -347 253.5 -253.5Q347 -160 480 -160ZM480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480Z"/></symbol>
+<symbol id="i-add" viewBox="0 -960 960 960"><path d="M440 -440H200V-520H440V-760H520V-520H760V-440H520V-200H440Z"/></symbol>
+<symbol id="i-remove" viewBox="0 -960 960 960"><path d="M200 -440V-520H760V-440Z"/></symbol>
+<symbol id="i-my-location" viewBox="0 -960 960 960"><path d="M440 -42V-122Q315 -136 225.5 -225.5Q136 -315 122 -440H42V-520H122Q136 -645 225.5 -734.5Q315 -824 440 -838V-918H520V-838Q645 -824 734.5 -734.5Q824 -645 838 -520H918V-440H838Q824 -315 734.5 -225.5Q645 -136 520 -122V-42ZM480 -200Q596 -200 678 -282Q760 -364 760 -480Q760 -596 678 -678Q596 -760 480 -760Q364 -760 282 -678Q200 -596 200 -480Q200 -364 282 -282Q364 -200 480 -200ZM480 -320Q414 -320 367 -367Q320 -414 320 -480Q320 -546 367 -593Q414 -640 480 -640Q546 -640 593 -593Q640 -546 640 -480Q640 -414 593 -367Q546 -320 480 -320ZM480 -400Q513 -400 536.5 -423.5Q560 -447 560 -480Q560 -513 536.5 -536.5Q513 -560 480 -560Q447 -560 423.5 -536.5Q400 -513 400 -480Q400 -447 423.5 -423.5Q447 -400 480 -400ZM480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480Z"/></symbol>
+<symbol id="i-chevron-right" viewBox="0 -960 960 960"><path d="M504 -480 320 -664 376 -720 616 -480 376 -240 320 -296Z"/></symbol>
+<symbol id="i-chevron-left" viewBox="0 -960 960 960"><path d="M560 -240 320 -480 560 -720 616 -664 432 -480 616 -296Z"/></symbol>
+</svg>
+
+  <!-- =====================================================================
+       Header & Navigation (shared markup — same component as the homepage)
+       ===================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+
+      <!-- Brand + desktop navigation -->
+      <div class="header-start">
+        <a href="../../" class="brand" aria-label="ملکینو — صفحه اصلی">
+          <svg class="brand-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="2" y="2" width="36" height="36" rx="8" fill="#173A35"/>
+            <path d="M11 28V16L20 10L29 16V28" stroke="#FAFAF7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M16 28V21H24V28" stroke="#B58A54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="20" cy="16" r="1.5" fill="#B58A54"/>
+          </svg>
+          <span class="brand-copy">
+            <span class="brand-name">ملکینو</span>
+            <span class="brand-sub">MELKINO</span>
+          </span>
+        </a>
+
+        <nav class="primary-nav" aria-label="منوی اصلی">
+          <a href="../../">صفحه اصلی</a>
+          <a href="?transaction=buy" data-nav-transaction="buy" aria-current="page">خرید ملک</a>
+          <a href="?transaction=rent" data-nav-transaction="rent">رهن و اجاره</a>
+          <a href="?transaction=presale" data-nav-transaction="presale">پیش‌فروش</a>
+          <a href="?transaction=partnership" data-nav-transaction="partnership">مشارکت در ساخت</a>
+          <a href="?transaction=buy&amp;type=commercial,shop">املاک تجاری</a>
+        </nav>
+      </div>
+
+      <!-- Actions -->
+      <div class="header-actions">
+        <div class="profile-wrap">
+          <button type="button" class="icon-btn" id="profile-btn" aria-haspopup="true" aria-expanded="false" aria-controls="profile-menu" aria-label="حساب کاربری">
+            <svg class="icon" aria-hidden="true"><use href="#i-person"></use></svg>
+          </button>
+          <div class="profile-menu" id="profile-menu" role="menu" aria-label="منوی حساب کاربری">
+            <div class="profile-menu-head">
+              <p class="profile-menu-name">سارا محمدی</p>
+              <p class="profile-menu-role">حساب کاربری تأییدشده</p>
+            </div>
+            <a href="../../#latest" role="menuitem">
+              <svg class="icon" aria-hidden="true"><use href="#i-person"></use></svg>
+              <span>پروفایل من</span>
+            </a>
+            <a href="../../#featured" role="menuitem">
+              <svg class="icon" aria-hidden="true"><use href="#i-add-home"></use></svg>
+              <span>آگهی‌های من</span>
+            </a>
+            <a href="../../#latest" role="menuitem">
+              <svg class="icon" aria-hidden="true"><use href="#i-favorite"></use></svg>
+              <span>علاقه‌مندی‌ها</span>
+            </a>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-outline login-btn" id="login-open" aria-haspopup="dialog">ورود / ثبت‌نام</button>
+
+        <a href="../../#owner-cta" class="btn btn-primary header-cta">
+          <svg class="icon" aria-hidden="true"><use href="#i-add-home"></use></svg>
+          <span>ثبت آگهی رایگان</span>
+        </a>
+
+        <button type="button" class="icon-btn icon-btn--square mobile-menu-toggle" id="mobile-menu-btn" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobile-nav">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile navigation drawer -->
+    <div class="mobile-nav" id="mobile-nav">
+      <nav aria-label="منوی موبایل">
+        <a class="mobile-link" href="../../">صفحه اصلی</a>
+        <a class="mobile-link" href="?transaction=buy" data-nav-transaction="buy" aria-current="page">خرید ملک</a>
+        <a class="mobile-link" href="?transaction=rent" data-nav-transaction="rent">رهن و اجاره</a>
+        <a class="mobile-link" href="?transaction=presale" data-nav-transaction="presale">پیش‌فروش</a>
+        <a class="mobile-link" href="?transaction=partnership" data-nav-transaction="partnership">مشارکت در ساخت</a>
+        <a class="mobile-link" href="?transaction=buy&amp;type=commercial,shop">املاک تجاری</a>
+        <div class="mobile-nav-footer">
+          <button type="button" class="btn btn-outline" data-open-login>ورود / ثبت‌نام</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="search-results">
+
+    <!-- ===================================================================
+         Search hero — intro, transaction tabs, compact search bar
+         =================================================================== -->
+    <section class="search-hero" aria-labelledby="search-title">
+      <div class="container">
+        <div class="search-hero-inner">
+
+          <div class="search-hero-head">
+            <div>
+              <h1 class="search-hero-title" id="search-title">جستجوی ملک</h1>
+              <p class="search-hero-sub">ملک مورد نظرت را با فیلترهای دقیق‌تر پیدا کن.</p>
+            </div>
+
+            <div class="search-tabs" role="tablist" aria-label="انتخاب نوع معامله" id="transaction-tabs">
+              <button type="button" class="search-tab" role="tab" id="tab-tx-buy" data-tx="buy" aria-selected="true" tabindex="0">خرید</button>
+              <button type="button" class="search-tab" role="tab" id="tab-tx-rent" data-tx="rent" aria-selected="false" tabindex="-1">رهن و اجاره</button>
+              <button type="button" class="search-tab" role="tab" id="tab-tx-presale" data-tx="presale" aria-selected="false" tabindex="-1">پیش‌فروش</button>
+              <button type="button" class="search-tab" role="tab" id="tab-tx-partnership" data-tx="partnership" aria-selected="false" tabindex="-1">مشارکت در ساخت</button>
+            </div>
+          </div>
+
+          <!-- Compact prominent search bar -->
+          <div class="search-bar">
+            <form class="search-bar-form" id="search-bar-form" role="search" aria-label="جستجوی سریع ملک">
+              <label class="field search-bar-field--transaction">
+                <span class="field-label">نوع معامله</span>
+                <select class="field-control" id="top-transaction" name="transaction">
+                  <option value="buy" selected>خرید</option>
+                  <option value="rent">رهن و اجاره</option>
+                  <option value="presale">پیش‌فروش</option>
+                  <option value="partnership">مشارکت در ساخت</option>
+                </select>
+              </label>
+
+              <label class="field search-bar-field--city">
+                <span class="field-label">شهر</span>
+                <select class="field-control" id="top-city" name="city">
+                  <option value="tehran" selected>تهران</option>
+                  <option value="karaj">کرج</option>
+                  <option value="mashhad">مشهد</option>
+                  <option value="isfahan">اصفهان</option>
+                  <option value="shiraz">شیراز</option>
+                  <option value="">همه شهرها</option>
+                </select>
+              </label>
+
+              <label class="field search-bar-field--neighborhood">
+                <span class="field-label">منطقه / محله</span>
+                <input class="field-control" type="text" id="top-neighborhood" name="neighborhood" placeholder="جستجوی منطقه یا محله..." autocomplete="off">
+              </label>
+
+              <label class="field search-bar-field--type">
+                <span class="field-label">نوع ملک</span>
+                <select class="field-control" id="top-type" name="type">
+                  <option value="">همه موارد</option>
+                  <option value="apartment" selected>آپارتمان</option>
+                  <option value="villa">خانه و ویلا</option>
+                  <option value="land">زمین و کلنگی</option>
+                  <option value="office">دفتر کار</option>
+                  <option value="shop">مغازه</option>
+                  <option value="commercial">واحد تجاری</option>
+                  <option value="warehouse">انبار</option>
+                  <option value="other">سایر</option>
+                </select>
+              </label>
+
+              <div class="search-bar-actions">
+                <button class="btn btn-primary" type="submit">
+                  <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+                  <span>جستجو</span>
+                </button>
+                <button class="search-bar-advanced" type="button" id="toggle-advanced-btn" aria-label="فیلترهای پیشرفته">
+                  <svg class="icon" aria-hidden="true"><use href="#i-tune"></use></svg>
+                  <span>فیلترهای پیشرفته</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Search workspace — filter sidebar (right in RTL) + results (left)
+         =================================================================== -->
+    <section class="search-workspace" id="results" aria-label="نتایج جستجو">
+      <div class="container">
+        <div class="search-layout">
+
+          <!-- ===============================================================
+               Filter sidebar — collapsible groups; full-screen drawer <1024px
+               =============================================================== -->
+          <aside class="filter-sidebar" id="filter-sidebar" aria-label="فیلترهای جستجو">
+            <div class="filter-sidebar-head">
+              <div>
+                <svg class="icon" aria-hidden="true"><use href="#i-filter-list"></use></svg>
+                <h2 class="filter-sidebar-title">فیلترهای جستجو</h2>
+              </div>
+              <div class="filter-sidebar-tools">
+                <button type="button" class="clear-all-btn" data-clear-all>حذف همه فیلترها</button>
+                <button type="button" class="filter-sidebar-close" id="close-filter-btn" aria-label="بستن فیلترها">
+                  <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+                </button>
+              </div>
+            </div>
+
+            <form class="filter-form" id="filter-form" novalidate>
+              <div class="filter-groups">
+
+                <!-- Filter 1: property type -->
+                <details class="filter-group" open>
+                  <summary>
+                    <span>نوع ملک</span>
+                    <svg class="icon" aria-hidden="true"><use href="#i-expand-more"></use></svg>
+                  </summary>
+                  <div class="filter-group-body">
+                    <div class="filter-options">
+                      <label class="filter-option"><input type="checkbox" data-filter="type" value="apartment"><span>آپارتمان</span></label>
+                      <label class="filter-option"><input type="checkbox" data-filter="type" value="villa"><span>خانه و ویلا</span></label>
+                      <label class="filter-option"><input type="checkbox" data-filter="type" value="land"><span>زمین و کلنگی</span></label>
+                      <label class="filter-option"><input type="checkbox" data-filter="type" value="office"><span>دفتر کار</span></label>
+                      <label class="filter-option"><input type="checkbox" data-filter="type" value="shop"><span>مغازه</span></label>
+                      <label class="filter-option"><input type="checkbox" data-filter="type" value="commercial"><span>واحد تجاری</span></label>
+                      <label class="filter-option"><input type="checkbox" data-filter="type" value="warehouse"><span>انبار</span></label>
+                      <label class="filter-option"><input type="checkbox" data-filter="type" value="other"><span>سایر</span></label>
+                    </div>
+                  </div>
+                </details>
+
+                <!-- Filter 2: price range (switches to deposit/rent for rentals) -->
+                <details class="filter-group" open>
+                  <summary>
+                    <span id="price-group-title">محدوده قیمت (تومان)</span>
+                    <svg class="icon" aria-hidden="true"><use href="#i-expand-more"></use></svg>
+                  </summary>
+                  <div class="filter-group-body">
+                    <div class="filter-input-row" id="buy-price-fields">
+                      <label class="filter-input">
+                        <span class="filter-input-label">حداقل قیمت</span>
+                        <input type="text" inputmode="numeric" id="buy-min-price" placeholder="۱۰ میلیارد" autocomplete="off">
+                      </label>
+                      <label class="filter-input">
+                        <span class="filter-input-label">حداکثر قیمت</span>
+                        <input type="text" inputmode="numeric" id="buy-max-price" placeholder="۵۰ میلیارد" autocomplete="off">
+                      </label>
+                    </div>
+                    <div id="rent-price-fields" hidden>
+                      <div class="filter-input-row">
+                        <label class="filter-input">
+                          <span class="filter-input-label">حداقل ودیعه</span>
+                          <input type="text" inputmode="numeric" id="rent-min-deposit" placeholder="۵۰۰ میلیون" autocomplete="off">
+                        </label>
+                        <label class="filter-input">
+                          <span class="filter-input-label">حداکثر ودیعه</span>
+                          <input type="text" inputmode="numeric" id="rent-max-deposit" placeholder="۳ میلیارد" autocomplete="off">
+                        </label>
+                      </div>
+                      <div class="filter-input-row filter-input-row--spaced">
+                        <label class="filter-input">
+                          <span class="filter-input-label">حداقل اجاره</span>
+                          <input type="text" inputmode="numeric" id="rent-min-rent" placeholder="۲۰ میلیون" autocomplete="off">
+                        </label>
+                        <label class="filter-input">
+                          <span class="filter-input-label">حداکثر اجاره</span>
+                          <input type="text" inputmode="numeric" id="rent-max-rent" placeholder="۸۰ میلیون" autocomplete="off">
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+
+                <!-- Filter 3: area -->
+                <details class="filter-group" open>
+                  <summary>
+                    <span>متراژ (متر مربع)</span>
+                    <svg class="icon" aria-hidden="true"><use href="#i-expand-more"></use></svg>
+                  </summary>
+                  <div class="filter-group-body">
+                    <div class="filter-input-row">
+                      <label class="filter-input">
+                        <span class="filter-input-label">حداقل متراژ</span>
+                        <input type="text" inputmode="numeric" id="min-area" placeholder="مثلاً ۱۰۰" autocomplete="off">
+                      </label>
+                      <label class="filter-input">
+                        <span class="filter-input-label">حداکثر متراژ</span>
+                        <input type="text" inputmode="numeric" id="max-area" placeholder="مثلاً ۲۰۰" autocomplete="off">
+                      </label>
+                    </div>
+                  </div>
+                </details>
+
+                <!-- Filter 4: bedrooms -->
+                <details class="filter-group" open>
+                  <summary>
+                    <span>تعداد اتاق خواب</span>
+                    <svg class="icon" aria-hidden="true"><use href="#i-expand-more"></use></svg>
+                  </summary>
+                  <div class="filter-group-body">
+                    <div class="filter-chip-row" id="bedroom-chips">
+                      <button type="button" class="filter-chip-btn" data-bedroom="0" aria-pressed="false">بدون اتاق</button>
+                      <button type="button" class="filter-chip-btn" data-bedroom="1" aria-pressed="false">۱ اتاق</button>
+                      <button type="button" class="filter-chip-btn" data-bedroom="2" aria-pressed="false">۲ اتاق</button>
+                      <button type="button" class="filter-chip-btn" data-bedroom="3" aria-pressed="false">۳ اتاق</button>
+                      <button type="button" class="filter-chip-btn" data-bedroom="4" aria-pressed="false">۴ اتاق</button>
+                      <button type="button" class="filter-chip-btn" data-bedroom="5" aria-pressed="false">۵ اتاق و بیشتر</button>
+                    </div>
+                  </div>
+                </details>
+
+                <!-- Filter 5: construction year -->
+                <details class="filter-group" open>
+                  <summary>
+                    <span>سال ساخت</span>
+                    <svg class="icon" aria-hidden="true"><use href="#i-expand-more"></use></svg>
+                  </summary>
+                  <div class="filter-group-body">
+                    <div class="filter-chip-row" id="year-chips">
+                      <button type="button" class="filter-chip-btn" data-year="new" aria-pressed="false">نوساز</button>
+                      <button type="button" class="filter-chip-btn" data-year="5" aria-pressed="false">تا ۵ سال</button>
+                      <button type="button" class="filter-chip-btn" data-year="5-10" aria-pressed="false">۵ تا ۱۰ سال</button>
+                      <button type="button" class="filter-chip-btn" data-year="10-20" aria-pressed="false">۱۰ تا ۲۰ سال</button>
+                      <button type="button" class="filter-chip-btn" data-year="20+" aria-pressed="false">بالای ۲۰ سال</button>
+                    </div>
+                  </div>
+                </details>
+
+                <!-- Filter 6: amenities -->
+                <details class="filter-group" open>
+                  <summary>
+                    <span>امکانات</span>
+                    <svg class="icon" aria-hidden="true"><use href="#i-expand-more"></use></svg>
+                  </summary>
+                  <div class="filter-group-body">
+                    <div class="filter-options">
+                      <label class="filter-option"><input type="checkbox" data-filter="amenity" value="elevator"><span>آسانسور</span></label>
+                      <label class="filter-option"><input type="checkbox" data-filter="amenity" value="parking"><span>پارکینگ</span></label>
+                      <label class="filter-option"><input type="checkbox" data-filter="amenity" value="storage"><span>انباری</span></label>
+                      <label class="filter-option"><input type="checkbox" data-filter="amenity" value="balcony"><span>بالکن</span></label>
+                      <label class="filter-option"><input type="checkbox" data-filter="amenity" value="pool"><span>استخر</span></label>
+                      <label class="filter-option"><input type="checkbox" data-filter="amenity" value="sauna"><span>سونا</span></label>
+                      <label class="filter-option"><input type="checkbox" data-filter="amenity" value="jacuzzi"><span>جکوزی</span></label>
+                      <label class="filter-option"><input type="checkbox" data-filter="amenity" value="security"><span>نگهبانی</span></label>
+                      <label class="filter-option"><input type="checkbox" data-filter="amenity" value="lobby"><span>لابی</span></label>
+                      <label class="filter-option"><input type="checkbox" data-filter="amenity" value="smart"><span>سیستم هوشمند</span></label>
+                    </div>
+                  </div>
+                </details>
+
+                <!-- Filter 7: property status -->
+                <details class="filter-group">
+                  <summary>
+                    <span>وضعیت ملک</span>
+                    <svg class="icon" aria-hidden="true"><use href="#i-expand-more"></use></svg>
+                  </summary>
+                  <div class="filter-group-body">
+                    <div class="filter-options filter-options--single">
+                      <label class="filter-option"><input type="checkbox" data-filter="status" value="ready"><span>آماده تحویل</span></label>
+                      <label class="filter-option"><input type="checkbox" data-filter="status" value="building"><span>در حال ساخت</span></label>
+                      <label class="filter-option"><input type="checkbox" data-filter="status" value="unfinished"><span>کلیدنخورده</span></label>
+                      <label class="filter-option"><input type="checkbox" data-filter="status" value="renovated"><span>بازسازی‌شده</span></label>
+                    </div>
+                  </div>
+                </details>
+
+                <!-- Filter 8: listing features -->
+                <details class="filter-group">
+                  <summary>
+                    <span>ویژگی آگهی</span>
+                    <svg class="icon" aria-hidden="true"><use href="#i-expand-more"></use></svg>
+                  </summary>
+                  <div class="filter-group-body">
+                    <div class="filter-options filter-options--single">
+                      <label class="filter-option"><input type="checkbox" data-filter="feature" value="with_photos"><span>فقط آگهی‌های دارای تصویر</span></label>
+                      <label class="filter-option"><input type="checkbox" data-filter="feature" value="with_video"><span>فقط آگهی‌های دارای ویدئو</span></label>
+                      <label class="filter-option"><input type="checkbox" data-filter="feature" value="complete"><span>فقط آگهی‌های دارای اطلاعات کامل</span></label>
+                    </div>
+                  </div>
+                </details>
+
+              </div>
+
+              <div class="filter-actions">
+                <button type="submit" class="btn btn-primary" id="apply-filters-btn">اعمال فیلترها</button>
+                <button type="button" class="btn btn-outline" data-clear-all>پاک کردن فیلترها</button>
+              </div>
+            </form>
+          </aside>
+
+          <!-- ===============================================================
+               Results area
+               =============================================================== -->
+          <div class="results-column">
+
+            <!-- Results header: summary + active filter chips -->
+            <div class="results-head">
+              <div class="results-head-row">
+                <div class="results-summary">
+                  <h2 class="results-count" id="results-count-title">۱۲ ملک مطابق جستجوی شما پیدا شد</h2>
+                  <span class="results-context" id="results-context">(تهران • آپارتمان)</span>
+                </div>
+                <button type="button" class="results-demo-link" id="demo-empty-toggle" aria-pressed="false">نمایش وضعیت بدون نتیجه</button>
+              </div>
+              <div class="active-chips" id="active-chips" role="group" aria-label="فیلترهای فعال"></div>
+            </div>
+
+            <!-- Sorting + display mode -->
+            <div class="results-toolbar">
+              <div class="sort-control">
+                <label for="sort-select" class="sort-label">مرتب‌سازی:</label>
+                <select id="sort-select" class="sort-select">
+                  <option value="relevant" selected>مرتبط‌ترین</option>
+                  <option value="newest">جدیدترین</option>
+                  <option value="cheapest">ارزان‌ترین</option>
+                  <option value="expensive">گران‌ترین</option>
+                  <option value="largest">بیشترین متراژ</option>
+                  <option value="smallest">کمترین متراژ</option>
+                </select>
+              </div>
+
+              <div class="view-switch" role="group" aria-label="حالت نمایش نتایج">
+                <button type="button" class="view-mode-btn" data-view="grid" aria-pressed="true">
+                  <svg class="icon" aria-hidden="true"><use href="#i-grid-view"></use></svg>
+                  <span>شبکه‌ای</span>
+                </button>
+                <button type="button" class="view-mode-btn" data-view="list" aria-pressed="false">
+                  <svg class="icon" aria-hidden="true"><use href="#i-view-list"></use></svg>
+                  <span>لیستی</span>
+                </button>
+                <button type="button" class="view-mode-btn" data-view="map" aria-pressed="false">
+                  <svg class="icon" aria-hidden="true"><use href="#i-map"></use></svg>
+                  <span>نقشه</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Grid view (default) -->
+            <div class="results-grid" id="grid-view-panel"></div>
+
+            <!-- List view -->
+            <div class="results-list" id="list-view-panel" hidden></div>
+
+            <!-- Map view — labelled sample map (no map provider, no API key) -->
+            <div class="map-panel" id="map-view-panel" hidden>
+              <div class="map-panel-head">
+                <div>
+                  <svg class="icon" aria-hidden="true"><use href="#i-explore"></use></svg>
+                  <h3 class="map-panel-title" id="map-title">جستجوی روی نقشه — شمال و مرکز تهران</h3>
+                  <span class="map-placeholder-badge">نقشه نمونه</span>
+                </div>
+                <span class="map-panel-hint">برای مشاهده جزئیات، روی نشانگر قیمت کلیک کنید</span>
+              </div>
+
+              <div class="map-layout">
+                <div class="map-canvas" id="map-canvas">
+                  <svg class="map-svg" viewBox="0 0 640 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                    <rect width="640" height="440" fill="#F1EEE7"></rect>
+                    <rect x="40" y="50" width="95" height="75" rx="12" fill="#DCE6E2"></rect>
+                    <rect x="455" y="280" width="110" height="80" rx="12" fill="#DCE6E2"></rect>
+                    <path d="M0 140 Q 220 120, 640 165" stroke="#FAFAF7" stroke-width="14" fill="none"></path>
+                    <path d="M0 290 Q 300 265, 640 310" stroke="#FAFAF7" stroke-width="12" fill="none"></path>
+                    <path d="M180 0 Q 200 220, 170 440" stroke="#FAFAF7" stroke-width="14" fill="none"></path>
+                    <path d="M410 0 Q 390 220, 430 440" stroke="#FAFAF7" stroke-width="12" fill="none"></path>
+                    <path d="M0 70 L 640 70" stroke="#E8E8E2" stroke-width="4" fill="none"></path>
+                    <path d="M300 0 L 310 440" stroke="#E8E8E2" stroke-width="4" fill="none"></path>
+                    <path d="M530 0 L 520 440" stroke="#E8E8E2" stroke-width="4" fill="none"></path>
+                    <g class="map-district-labels" fill="#5D5F5E" font-size="13" font-family="Vazirmatn, sans-serif">
+                      <text x="480" y="95">زعفرانیه</text>
+                      <text x="360" y="130">الهیه</text>
+                      <text x="110" y="110">سعادت‌آباد</text>
+                      <text x="470" y="245">پاسداران</text>
+                      <text x="260" y="240">ونک</text>
+                    </g>
+                  </svg>
+
+                  <div id="map-markers"></div>
+
+                  <div class="map-controls">
+                    <button type="button" class="map-control-btn" aria-label="بزرگ‌نمایی نقشه">
+                      <svg class="icon" aria-hidden="true"><use href="#i-add"></use></svg>
+                    </button>
+                    <button type="button" class="map-control-btn" aria-label="کوچک‌نمایی نقشه">
+                      <svg class="icon" aria-hidden="true"><use href="#i-remove"></use></svg>
+                    </button>
+                    <button type="button" class="map-control-btn map-control-btn--current" aria-label="موقعیت فعلی">
+                      <svg class="icon" aria-hidden="true"><use href="#i-my-location"></use></svg>
+                    </button>
+                  </div>
+
+                  <article class="map-preview-card" id="map-preview-card">
+                    <div class="map-preview-media">
+                      <img id="map-preview-img" src="../../assets/img/image_2.webp" alt="" width="1200" height="896">
+                    </div>
+                    <div class="map-preview-body">
+                      <h4 class="map-preview-title" id="map-preview-title">آپارتمان مدرن در زعفرانیه</h4>
+                      <span class="map-preview-meta" id="map-preview-loc">تهران، زعفرانیه • ۱۸۰ متر</span>
+                      <span class="map-preview-price" id="map-preview-price">۲۸ میلیارد تومان</span>
+                    </div>
+                    <a class="map-preview-link" href="#property-p01" id="map-preview-link">جزئیات</a>
+                  </article>
+                </div>
+
+                <div class="map-list-panel" id="map-list" role="group" aria-label="فهرست ملک‌های روی نقشه"></div>
+              </div>
+            </div>
+
+            <!-- Empty state -->
+            <div class="empty-panel" id="empty-state-panel" hidden>
+              <svg class="empty-illustration" viewBox="0 0 112 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="16" y="28" width="56" height="52" rx="6" fill="#F1EEE7" stroke="#E8E8E2" stroke-width="2"></rect>
+                <path d="M24 80V44L44 32L64 44V80" stroke="#173A35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                <rect x="38" y="58" width="12" height="22" stroke="#B58A54" stroke-width="2"></rect>
+                <circle cx="80" cy="40" r="18" fill="#FAFAF7" stroke="#173A35" stroke-width="2"></circle>
+                <path d="M93 53L103 63" stroke="#B58A54" stroke-width="2.5" stroke-linecap="round"></path>
+              </svg>
+              <div class="empty-copy">
+                <h3 class="empty-title">ملکی با این مشخصات پیدا نشد</h3>
+                <p class="empty-text">می‌توانی بعضی از فیلترها را تغییر بدهی تا گزینه‌های بیشتری نمایش داده شوند.</p>
+              </div>
+              <div class="empty-actions">
+                <button type="button" class="btn btn-primary" id="restore-results-btn">حذف همه فیلترها</button>
+                <a class="btn btn-outline" href="../../">بازگشت به جستجو</a>
+              </div>
+            </div>
+
+            <!-- Pagination -->
+            <nav class="pagination" id="pagination" aria-label="صفحه‌بندی نتایج"></nav>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       Footer (shared markup — same component as the homepage)
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Brand column -->
+        <div class="footer-brand">
+          <div class="footer-brand-head">
+            <svg class="footer-brand-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="2" y="2" width="36" height="36" rx="8" fill="#173A35"/>
+              <path d="M11 28V16L20 10L29 16V28" stroke="#FAFAF7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M16 28V21H24V28" stroke="#B58A54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div>
+              <span class="footer-brand-name">ملکینو | MELKINO</span>
+              <span class="footer-brand-tagline">ملکینو — خانه‌ای برای انتخاب بهتر</span>
+            </div>
+          </div>
+          <p class="footer-blurb">ملکینو بستری برای جستجو، معرفی و بررسی فرصت‌های خرید، فروش و اجاره ملک.</p>
+        </div>
+
+        <!-- Quick links -->
+        <div class="footer-col footer-col--quick">
+          <h3 class="footer-heading">دسترسی سریع</h3>
+          <ul class="footer-list">
+            <li><a href="../../#top">درباره ملکینو</a></li>
+            <li><a href="../../#owner-cta">تماس با ما</a></li>
+            <li><a href="../../#top">قوانین و مقررات</a></li>
+            <li><a href="../../#top">حریم خصوصی</a></li>
+            <li><a href="../../#top">راهنمای استفاده</a></li>
+          </ul>
+        </div>
+
+        <!-- Property links -->
+        <div class="footer-col footer-col--links">
+          <h3 class="footer-heading">دسته‌بندی املاک</h3>
+          <ul class="footer-list">
+            <li><a href="?transaction=buy&amp;type=apartment">خرید آپارتمان</a></li>
+            <li><a href="?transaction=buy&amp;type=villa">خرید ویلا</a></li>
+            <li><a href="?transaction=rent">رهن و اجاره</a></li>
+            <li><a href="?transaction=buy&amp;type=commercial,shop">املاک تجاری</a></li>
+            <li><a href="?transaction=presale">پیش‌فروش</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact information -->
+        <div class="footer-col footer-col--contact">
+          <h3 class="footer-heading">اطلاعات تماس</h3>
+          <ul class="footer-list footer-contact">
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-call"></use></svg>
+              <span>۰۲۱-۰۰۰۰۰۰۰۰ (شماره نمونه)</span>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg>
+              <span>info@melkino.example</span>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-location"></use></svg>
+              <span>تهران، نشانی دفتر مرکزی (نمونه)</span>
+            </li>
+          </ul>
+          <div class="footer-social">
+            <a href="../../#top" class="social-btn" aria-label="اینستاگرام ملکینو">
+              <svg class="icon" aria-hidden="true"><use href="#i-photo-camera"></use></svg>
+            </a>
+            <a href="../../#top" class="social-btn" aria-label="تلگرام ملکینو">
+              <svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg>
+            </a>
+            <a href="../../#top" class="social-btn" aria-label="لینکدین ملکینو">
+              <svg class="icon" aria-hidden="true"><use href="#i-share"></use></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Copyright -->
+      <div class="footer-bottom">
+        <p>تمامی حقوق این وب‌سایت متعلق به ملکینو است.</p>
+        <p class="footer-copy-brand">MELKINO • ۱۴۰۴</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       Mobile sticky controls (filter drawer trigger + map shortcut)
+       ===================================================================== -->
+  <div class="mobile-filter-bar" id="mobile-filter-bar">
+    <button type="button" class="btn btn-primary" id="open-mobile-filter-btn">
+      <svg class="icon" aria-hidden="true"><use href="#i-tune"></use></svg>
+      <span id="mobile-filter-label">فیلترها (۴)</span>
+    </button>
+    <button type="button" class="btn btn-outline" id="mobile-map-toggle-btn">
+      <svg class="icon" aria-hidden="true"><use href="#i-map"></use></svg>
+      <span>نقشه</span>
+    </button>
+  </div>
+
+  <!-- =====================================================================
+       Login dialog
+       ===================================================================== -->
+  <dialog class="modal" id="login-modal" aria-labelledby="login-title">
+    <div class="modal-head">
+      <h2 class="modal-title" id="login-title">ورود / ثبت‌نام</h2>
+      <button type="button" class="icon-btn icon-btn--square" data-close-modal aria-label="بستن پنجره">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+    <form class="modal-body" id="login-form" method="dialog">
+      <p class="modal-lead">برای ادامه وارد شوید یا حساب تازه بسازید.</p>
+      <label class="field">
+        <span class="field-label">شماره موبایل</span>
+        <input class="field-control" type="tel" name="phone" inputmode="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹" autocomplete="tel" required>
+      </label>
+      <label class="field">
+        <span class="field-label">رمز عبور</span>
+        <input class="field-control" type="password" name="password" placeholder="••••••••" autocomplete="current-password" minlength="4" required>
+      </label>
+      <button class="btn btn-primary" type="submit">ورود به حساب کاربری</button>
+      <p class="modal-hint">این نسخه نمایشی است و اطلاعاتی به سرور ارسال نمی‌شود.</p>
+    </form>
+  </dialog>
+
+  <!-- =====================================================================
+       Property detail dialog (populated from the selected listing)
+       ===================================================================== -->
+  <dialog class="modal modal--detail" id="detail-modal" aria-labelledby="detail-title">
+    <div class="modal-head">
+      <h2 class="modal-title" id="detail-title">جزئیات ملک</h2>
+      <button type="button" class="icon-btn icon-btn--square" data-close-modal aria-label="بستن پنجره">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <img id="detail-image" class="detail-media" src="../../assets/img/image_2.webp" alt="" width="1200" height="896">
+      <p class="modal-lead" id="detail-location"></p>
+      <ul class="detail-specs" id="detail-specs"></ul>
+      <p class="detail-price" id="detail-price"></p>
+      <div class="detail-actions">
+        <button type="button" class="btn btn-primary" id="detail-contact">
+          <svg class="icon" aria-hidden="true"><use href="#i-call"></use></svg>
+          <span>تماس با مالک</span>
+        </button>
+        <button type="button" class="btn btn-outline" data-close-modal>بازگشت به نتایج</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

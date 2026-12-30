@@ -10,6 +10,7 @@
   <link rel="preload" href="assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/img/image_1.webp" as="image" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/shared.js" defer></script>
   <script src="assets/js/main.js" defer></script>
 </head>
 <body>
@@ -172,8 +173,10 @@
             </span>
           </div>
 
-          <!-- Search filters -->
-          <form class="search-form" id="search-form" action="#featured" method="get" role="search" aria-label="جستجوی ملک">
+          <!-- Search filters — submits to /properties/search/ as query parameters -->
+          <form class="search-form" id="search-form" action="properties/search/" method="get" role="search" aria-label="جستجوی ملک">
+            <input type="hidden" name="transaction" id="search-transaction" value="buy">
+
             <label class="field">
               <span class="field-label">انتخاب شهر</span>
               <select class="field-control" name="city">
@@ -187,7 +190,7 @@
 
             <label class="field">
               <span class="field-label">منطقه یا محله</span>
-              <input class="field-control" type="text" name="district" placeholder="مثلاً زعفرانیه، ونک" autocomplete="off">
+              <input class="field-control" type="text" name="neighborhood" placeholder="مثلاً زعفرانیه، ونک" autocomplete="off">
             </label>
 
             <label class="field">
@@ -196,16 +199,31 @@
                 <option value="" selected>همه موارد</option>
                 <option value="apartment">آپارتمان</option>
                 <option value="villa">خانه و ویلا</option>
-                <option value="land">زمین</option>
+                <option value="land">زمین و کلنگی</option>
                 <option value="office">دفتر کار</option>
                 <option value="shop">مغازه</option>
                 <option value="commercial">واحد تجاری</option>
+                <option value="warehouse">انبار</option>
+                <option value="other">سایر</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span class="field-label">تعداد اتاق خواب</span>
+              <select class="field-control field-control--numeric" name="bedrooms">
+                <option value="" selected>همه موارد</option>
+                <option value="0">بدون اتاق</option>
+                <option value="1">۱ اتاق</option>
+                <option value="2">۲ اتاق</option>
+                <option value="3">۳ اتاق</option>
+                <option value="4">۴ اتاق</option>
+                <option value="5">۵ اتاق و بیشتر</option>
               </select>
             </label>
 
             <label class="field">
               <span class="field-label">حداقل قیمت</span>
-              <select class="field-control field-control--numeric" name="minPrice">
+              <select class="field-control field-control--numeric" name="min_price">
                 <option value="" selected>بدون محدودیت</option>
                 <option value="5">۵ میلیارد تومان</option>
                 <option value="10">۱۰ میلیارد تومان</option>
@@ -216,7 +234,7 @@
 
             <label class="field">
               <span class="field-label">حداکثر قیمت</span>
-              <select class="field-control field-control--numeric" name="maxPrice">
+              <select class="field-control field-control--numeric" name="max_price">
                 <option value="" selected>بدون محدودیت</option>
                 <option value="15">۱۵ میلیارد تومان</option>
                 <option value="25">۲۵ میلیارد تومان</option>
@@ -226,14 +244,13 @@
             </label>
 
             <label class="field">
-              <span class="field-label">متراژ</span>
-              <select class="field-control field-control--numeric" name="area">
-                <option value="" selected>همه متراژها</option>
-                <option value="50-100">۵۰ تا ۱۰۰ متر</option>
-                <option value="100-180">۱۰۰ تا ۱۸۰ متر</option>
-                <option value="180-300">۱۸۰ تا ۳۰۰ متر</option>
-                <option value="300+">بیش از ۳۰۰ متر</option>
-              </select>
+              <span class="field-label">حداقل متراژ</span>
+              <input class="field-control field-control--numeric" type="text" inputmode="numeric" name="min_area" placeholder="مثلاً ۸۰" autocomplete="off">
+            </label>
+
+            <label class="field">
+              <span class="field-label">حداکثر متراژ</span>
+              <input class="field-control field-control--numeric" type="text" inputmode="numeric" name="max_area" placeholder="مثلاً ۲۰۰" autocomplete="off">
             </label>
 
             <button class="btn btn-primary search-submit" type="submit">
@@ -241,9 +258,6 @@
               <span>جستجوی ملک</span>
             </button>
           </form>
-
-          <!-- Search feedback -->
-          <div class="search-status" id="search-status" role="status" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -464,16 +478,8 @@
 
         </div>
 
-        <!-- Empty state for filtered searches -->
-        <div class="empty-state" id="empty-state">
-          <svg class="icon" aria-hidden="true"><use href="#i-manage-search"></use></svg>
-          <h3>ملکی با این مشخصات پیدا نشد</h3>
-          <p>فیلترها را تغییر بده یا دوباره جستجو کن؛ املاک تازه هر روز اضافه می‌شوند.</p>
-          <button type="button" class="btn btn-outline" id="reset-filters">پاک کردن فیلترها</button>
-        </div>
-
         <div class="section-actions">
-          <a href="#latest" class="btn btn-outline btn-outline-lg">
+          <a href="properties/search/" class="btn btn-outline btn-outline-lg">
             <span>مشاهده همه ملک‌ها</span>
             <svg class="icon" aria-hidden="true"><use href="#i-arrow-back"></use></svg>
           </a>

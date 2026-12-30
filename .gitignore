@@ -1,13 +1,74 @@
-# Dependencies
-node_modules/
+# MELKINO — static site, no build output. Everything needed is committed.
 
-# OS / editor
+# Dependencies / package managers
+node_modules/
+.npm/
+.pnp/
+.pnp.js
+.yarn/
+vendor/
+
+# Build artifacts & caches (none are required by the site)
+dist/
+build/
+out/
+coverage/
+.cache/
+.parcel-cache/
+.next/
+.nuxt/
+.output/
+.vite/
+.turbo/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+.venv-*/
+.eslintcache
+.playwright-cli/
+
+# Logs & runtime files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+*.pid
+*.seed
+*.tmp
+*.bak
+*.swp
+
+# Local environment & credentials — never commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+.netrc
+.git-credentials
+.secrets/
+*.secret
+
+# OS / editor / IDE
 .DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
 Thumbs.db
+ehthumbs.db
+Desktop.ini
 .idea/
 .vscode/
+*.sublime-project
+*.sublime-workspace
 
-# Logs & caches
-*.log
-.npm/
-.cache/
+# Arena sandbox working files
+.arena/
+.arena-tmp/
