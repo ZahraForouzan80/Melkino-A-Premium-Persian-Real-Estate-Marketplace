@@ -824,45 +824,6 @@ select.field-control {
   padding: 10px var(--gutter-md);
 }
 
-/* Search feedback (hidden until a search runs) */
-.search-status {
-  display: none;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--gutter-sm);
-  margin-top: var(--gutter-md);
-  padding: 10px 12px;
-  border: 1px solid var(--outline);
-  border-radius: var(--radius);
-  background: var(--surface);
-  color: var(--on-surface-muted);
-  font-size: var(--text-label-md);
-  line-height: var(--leading-label-md);
-  font-weight: 500;
-}
-
-.search-status.is-visible {
-  display: flex;
-}
-
-.search-status strong {
-  color: var(--primary);
-  font-weight: 600;
-}
-
-.search-status .btn {
-  padding: 6px 12px;
-  font-size: var(--text-label-md);
-}
-
-.search-status-actions {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--gutter-sm);
-}
-
 /* --------------------------------------------------------------------------
    8. Section scaffolding
    -------------------------------------------------------------------------- */
@@ -1191,42 +1152,6 @@ select.field-control {
 
 .property-link:hover {
   color: var(--accent);
-}
-
-/* Empty search state */
-.empty-state {
-  display: none;
-  padding: var(--gutter-xl);
-  border: 1px dashed var(--outline-strong);
-  border-radius: var(--radius-md);
-  background: var(--surface-card);
-  text-align: center;
-}
-
-.empty-state.is-visible {
-  display: block;
-}
-
-.empty-state .icon {
-  font-size: 36px;
-  color: var(--soft-gray);
-}
-
-.empty-state h3 {
-  margin-top: var(--gutter-sm);
-  color: var(--on-surface-card);
-  font-size: var(--text-title-md);
-  font-weight: 600;
-}
-
-.empty-state p {
-  margin-top: var(--gutter-xs);
-  color: var(--on-surface-muted);
-  font-size: var(--text-body-md);
-}
-
-.empty-state .btn {
-  margin-top: var(--gutter-md);
 }
 
 /* --------------------------------------------------------------------------
@@ -2012,6 +1937,10 @@ dialog.modal--detail {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .search-submit {
+    grid-column: 1 / -1;
+  }
+
   .property-grid,
   .feature-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2154,7 +2083,11 @@ dialog.modal--detail {
   }
 
   .search-form {
-    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .search-submit {
+    grid-column: span 2;
   }
 
   .category-grid {
