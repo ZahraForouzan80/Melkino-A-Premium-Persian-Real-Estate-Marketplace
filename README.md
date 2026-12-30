@@ -108,8 +108,10 @@ Everything is implemented in `assets/js/main.js` and works without any backend:
 * **Account dropdown** — opens from the profile button, closes on outside click / `Esc` / link.
 * **Transaction tabs** — accessible tablist with roving `tabindex` and RTL arrow-key navigation.
 * **Working search** — the form filters the featured and latest listings in place by city,
-  district text, property type, min/max price, area and transaction type, reports the number of
-  matches in a status bar, shows an empty state when nothing matches, and offers a reset.
+  district text, property type, min/max price, area and transaction type. A status bar under the
+  form reports the number of matches and offers “مشاهده نتایج” (jump to the filtered results) and
+  “پاک کردن فیلترها” (reset). When nothing matches, an empty state explains why and the featured
+  grid is hidden instead of showing an empty box.
 * **Favourites** — heart buttons toggle a filled icon, update `aria-pressed`/`aria-label`, and
   persist to `localStorage`.
 * **Property detail dialog** — “مشاهده جزئیات” / “جزئیات” opens a native `<dialog>` populated from

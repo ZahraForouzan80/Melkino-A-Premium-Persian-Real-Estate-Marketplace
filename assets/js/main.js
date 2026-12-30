@@ -348,33 +348,34 @@
     if (featuredGrid) featuredGrid.hidden = featuredCount === 0;
     if (latestGrid) latestGrid.hidden = latestCount === 0;
 
+    var emptyText = emptyState ? emptyState.querySelector("p") : null;
+    var sectionLabel = TRANSACTION_LABELS[activeTab] || TRANSACTION_LABELS.buy;
+
     if (emptyState) {
-      var isEmpty = total === 0;
-      emptyState.classList.toggle("is-visible", isEmpty);
-      var emptyText = emptyState.querySelector("p");
-      if (isEmpty && emptyText) {
-        var label = TRANSACTION_LABELS[activeTab] || TRANSACTION_LABELS.buy;
+      emptyState.classList.toggle("is-visible", featuredCount === 0);
+      if (emptyText && featuredCount === 0) {
         emptyText.textContent =
-          "در بخش «" + label + "» ملکی با این مشخصات پیدا نشد. فیلترها را تغییر بده یا دوباره جستجو کن.";
+          total === 0
+            ? "در بخش «" + sectionLabel + "» ملکی با این مشخصات پیدا نشد. فیلترها را تغییر بده یا دوباره جستجو کن."
+            : "در بخش «ملک‌های منتخب» ملکی با این مشخصات پیدا نشد؛ نتایج در بخش «جدیدترین آگهی‌های ملک» نمایش داده شد.";
       }
     }
 
     if (statusEl) {
-      if (total === 0) {
-        statusEl.innerHTML =
-          "<span>موردی با فیلترهای انتخاب‌شده پیدا نشد.</span>" +
+      var actions = total === 0
+        ? '<button type="button" class="btn btn-outline" data-reset-filters>پاک کردن فیلترها</button>'
+        : '<button type="button" class="btn btn-outline" data-view-results>مشاهده نتایج</button>' +
           '<button type="button" class="btn btn-outline" data-reset-filters>پاک کردن فیلترها</button>';
-      } else {
-        var summary = "در بخش «" + (TRANSACTION_LABELS[activeTab] || "") + "» " +
-          "<strong>" + toPersianDigits(total) + "</strong> ملک با فیلترهای شما مطابقت دارد.";
-        statusEl.innerHTML =
-          "<span>" + summary + "</span>" +
-          '<button type="button" class="btn btn-outline" data-reset-filters>پاک کردن فیلترها</button>';
-      }
+
+      statusEl.innerHTML =
+        "<span>" +
+        (total === 0
+          ? "در بخش «" + sectionLabel + "» موردی با فیلترهای انتخاب‌شده پیدا نشد."
+          : "در بخش «" + sectionLabel + "» <strong>" + toPersianDigits(total) + "</strong> ملک با فیلترهای شما مطابقت دارد.") +
+        "</span>" +
+        '<span class="search-status-actions">' + actions + "</span>";
       statusEl.classList.add("is-visible");
     }
-
-    scrollToSection(document.getElementById("featured"));
   }
 
   function resetSearch() {
@@ -400,6 +401,10 @@
     });
 
     document.addEventListener("click", function (event) {
+      if (event.target.closest("[data-view-results]")) {
+        scrollToSection(document.getElementById("featured"));
+        return;
+      }
       if (!event.target.closest("[data-reset-filters]")) return;
       resetSearch();
       scrollToSection(document.getElementById("featured"));

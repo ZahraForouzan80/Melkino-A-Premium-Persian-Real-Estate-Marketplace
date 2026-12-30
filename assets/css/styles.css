@@ -856,6 +856,13 @@ select.field-control {
   font-size: var(--text-label-md);
 }
 
+.search-status-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gutter-sm);
+}
+
 /* --------------------------------------------------------------------------
    8. Section scaffolding
    -------------------------------------------------------------------------- */
