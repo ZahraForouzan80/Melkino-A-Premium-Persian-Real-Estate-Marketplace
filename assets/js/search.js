@@ -733,7 +733,9 @@
     return (
       '<article class="property-card" data-listing data-id="' + listing.id + '" data-city="' + listing.city + '" data-type="' + listing.type + '" data-deal="' + listing.deal + '">' +
         '<div class="property-media">' +
-          '<img src="../../assets/img/' + listing.image + '" alt="' + escapeHtml(listing.title) + '" width="1200" height="896" loading="lazy">' +
+          '<a class="property-media-link" href="../../properties/' + listing.id + '/" tabindex="-1" aria-label="مشاهده جزئیات ' + escapeHtml(listing.title) + '">' +
+            '<img src="../../assets/img/' + listing.image + '" alt="" width="1200" height="896" loading="lazy">' +
+          "</a>" +
           badge +
           '<button type="button" class="fav-btn" data-favorite aria-pressed="false" aria-label="افزودن ' + escapeHtml(listing.title) + ' به علاقه‌مندی‌ها">' +
             '<svg class="icon" aria-hidden="true"><use href="#i-favorite"></use></svg>' +
@@ -746,12 +748,12 @@
             '<p class="property-meta"><svg class="icon" aria-hidden="true"><use href="#i-location"></use></svg><span>' + escapeHtml(metaText(listing)) + "</span></p>" +
             '<span class="property-date">' + escapeHtml(listing.dateLabel) + "</span>" +
           "</div>" +
-          '<h3 class="property-title">' + escapeHtml(listing.title) + "</h3>" +
+          '<h3 class="property-title"><a href="../../properties/' + listing.id + '/">' + escapeHtml(listing.title) + "</a></h3>" +
         "</header>" +
         '<div class="property-specs"><ul>' + specs + "</ul></div>" +
         '<footer class="property-footer">' +
           '<span class="property-price">' + escapeHtml(formatPrice(listing)) + "</span>" +
-          '<a href="#property-' + listing.id + '" class="property-link" data-detail><span>مشاهده جزئیات</span>' +
+          '<a href="../../properties/' + listing.id + '/" class="property-link"><span>مشاهده جزئیات</span>' +
             '<svg class="icon" aria-hidden="true"><use href="#i-arrow-back"></use></svg></a>' +
         "</footer>" +
       "</article>"
@@ -766,7 +768,9 @@
     return (
       '<article class="property-card property-card--list" data-listing data-id="' + listing.id + '" data-city="' + listing.city + '" data-type="' + listing.type + '" data-deal="' + listing.deal + '">' +
         '<div class="property-media">' +
-          '<img src="../../assets/img/' + listing.image + '" alt="' + escapeHtml(listing.title) + '" width="1200" height="896" loading="lazy">' +
+          '<a class="property-media-link" href="../../properties/' + listing.id + '/" tabindex="-1" aria-label="مشاهده جزئیات ' + escapeHtml(listing.title) + '">' +
+            '<img src="../../assets/img/' + listing.image + '" alt="" width="1200" height="896" loading="lazy">' +
+          "</a>" +
           badge +
         "</div>" +
         '<div class="property-list-body">' +
@@ -775,12 +779,12 @@
               '<p class="property-meta"><svg class="icon" aria-hidden="true"><use href="#i-location"></use></svg><span>' + escapeHtml(metaText(listing)) + "</span></p>" +
               '<span class="property-date">' + escapeHtml(listing.dateLabel) + "</span>" +
             "</div>" +
-            '<h3 class="property-title">' + escapeHtml(listing.title) + "</h3>" +
+            '<h3 class="property-title"><a href="../../properties/' + listing.id + '/">' + escapeHtml(listing.title) + "</a></h3>" +
             '<p class="property-list-specs">' + escapeHtml(specLine(listing)) + "</p>" +
           "</div>" +
           '<div class="property-list-footer">' +
             '<span class="property-price">' + escapeHtml(formatPrice(listing)) + "</span>" +
-            '<a href="#property-' + listing.id + '" class="btn btn-primary" data-detail>مشاهده جزئیات</a>' +
+            '<a href="../../properties/' + listing.id + '/" class="btn btn-primary">مشاهده جزئیات</a>' +
           "</div>" +
         "</div>" +
       "</article>"
@@ -865,7 +869,7 @@
     els.mapPreviewTitle.textContent = listing.title;
     els.mapPreviewLoc.textContent = metaText(listing) + " • " + formatNumber(listing.area) + " متر";
     els.mapPreviewPrice.textContent = formatPrice(listing);
-    els.mapPreviewLink.setAttribute("href", "#property-" + listing.id);
+    els.mapPreviewLink.setAttribute("href", "../../properties/" + listing.id + "/");
   }
 
   function pageNumbers(current, total) {
@@ -1296,28 +1300,20 @@
       return;
     }
 
+    /* Whole-card click opens the property page — links, buttons and the
+       favourite toggle keep their own behaviour. */
+    var card = event.target.closest("[data-listing]");
+    if (card && !event.target.closest("a, button, input, select, textarea, label")) {
+      var detailsLink = card.querySelector(".property-link");
+      if (detailsLink) window.location.assign(detailsLink.getAttribute("href"));
+      return;
+    }
+
     var marker = event.target.closest(".map-marker, .map-list-item");
     if (marker) {
       selectMarker(marker.getAttribute("data-marker"), marker.classList.contains("map-marker"));
     }
   });
-
-  /* Map preview → property detail dialog */
-  if (els.mapPreviewLink) {
-    els.mapPreviewLink.addEventListener("click", function (event) {
-      event.preventDefault();
-      var listing = findListing(selectedMapId);
-      if (!listing || typeof UI.fillDetailModal !== "function") return;
-      UI.fillDetailModal({
-        title: listing.title,
-        image: "../../assets/img/" + listing.image,
-        alt: listing.title,
-        location: metaText(listing),
-        price: formatPrice(listing),
-        specs: specItems(listing)
-      });
-    });
-  }
 
   /* Mobile filter bar */
   if (els.openFilterBtn) {
