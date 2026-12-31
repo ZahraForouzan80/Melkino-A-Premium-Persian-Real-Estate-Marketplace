@@ -313,31 +313,72 @@
   }
 
   /* ------------------------------------------------------------------------
-     Dialogs — login, toasts
+     Account state — driven by the session written on /accounts/*
+     Logged out (default): the header CTA «ثبت آگهی رایگان» and the login link
+     point at /accounts/login/, and the account dropdown stays hidden.
+     Logged in (demo session): the CTA goes back to the owner section and the
+     dropdown shows the demo user. See assets/js/session.js for how a real
+     Django session would replace this.
+     ------------------------------------------------------------------------ */
+
+  var PERSIAN_DIGITS = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
+
+  function faDigits(value) {
+    return String(value == null ? "" : value).replace(/\d/g, function (digit) {
+      return PERSIAN_DIGITS[Number(digit)];
+    });
+  }
+
+  function readSession() {
+    return global.MelkinoSession ? global.MelkinoSession.get() : null;
+  }
+
+  function syncAccountState() {
+    var session = readSession();
+    var signedIn = !!session;
+
+    var wrap = $(".profile-wrap");
+    if (wrap) {
+      if (signedIn) wrap.removeAttribute("hidden");
+      else wrap.setAttribute("hidden", "");
+    }
+
+    var loginLabel = signedIn ? "حساب من" : "ورود / ثبت‌نام";
+    ["#login-open", "[data-open-login]"].forEach(function (selector) {
+      var link = $(selector);
+      if (link) link.textContent = loginLabel;
+    });
+
+    $$("[data-owner-cta]").forEach(function (link) {
+      var ownerHref = link.getAttribute("data-owner-href");
+      var loginLink = $("#login-open");
+      if (signedIn && ownerHref) {
+        link.setAttribute("href", ownerHref);
+      } else if (loginLink) {
+        link.setAttribute("href", loginLink.getAttribute("href"));
+      }
+    });
+
+    var nameEl = $(".profile-menu-name");
+    if (nameEl) nameEl.textContent = signedIn && session.name ? session.name : "کاربر ملکینو";
+    var roleEl = $(".profile-menu-role");
+    if (roleEl) {
+      roleEl.textContent = signedIn
+        ? "نشست نمایشی • " + faDigits(session.phone)
+        : "وارد نشده‌اید";
+    }
+  }
+
+  function initSession() {
+    syncAccountState();
+    document.addEventListener("melkino:session", syncAccountState);
+  }
+
+  /* ------------------------------------------------------------------------
+     Dialogs — report dialog, toasts
      ------------------------------------------------------------------------ */
 
   function initDialogs() {
-    var loginModal = $("#login-modal");
-    var loginForm = $("#login-form");
-
-    var loginOpeners = [$("#login-open")].concat($$("[data-open-login]")).filter(Boolean);
-    loginOpeners.forEach(function (opener) {
-      opener.addEventListener("click", function () {
-        if (mobileNav && mobileNav.classList.contains("is-open")) setMobileMenu(false);
-        setProfileMenu(false);
-        openDialog(loginModal);
-      });
-    });
-
-    if (loginForm) {
-      loginForm.addEventListener("submit", function (event) {
-        event.preventDefault();
-        closeDialog(loginModal);
-        loginForm.reset();
-        showToast("ورود آزمایشی انجام شد؛ خوش آمدی!", "check");
-      });
-    }
-
     $$("[data-close-modal]").forEach(function (button) {
       button.addEventListener("click", function () {
         closeDialog(button.closest("dialog"));
@@ -349,7 +390,6 @@
         if (event.target === dialog) closeDialog(dialog);
       });
     });
-
   }
 
   var UI = {
@@ -375,7 +415,8 @@
     applyFavoriteState: applyFavoriteState,
     refreshFavorites: refreshFavorites,
     initFavorites: initFavorites,
-    initDialogs: initDialogs
+    initDialogs: initDialogs,
+    syncAccountState: syncAccountState
   };
 
   global.MelkinoUI = UI;
@@ -384,4 +425,5 @@
   initHeader();
   initFavorites();
   initDialogs();
+  initSession();
 })(window);

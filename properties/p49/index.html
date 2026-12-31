@@ -17,7 +17,8 @@
   <link rel="preload" href="../../assets/img/image_1.webp" as="image" fetchpriority="high">
   <link rel="stylesheet" href="../../assets/css/styles.css?v=3">
   <link rel="stylesheet" href="../../assets/css/details.css?v=1">
-  <script src="../../assets/js/shared.js?v=3" defer></script>
+  <script src="../../assets/js/session.js?v=1" defer></script>
+  <script src="../../assets/js/shared.js?v=4" defer></script>
   <script src="../../assets/js/data.js?v=3" defer></script>
   <script src="../../assets/js/property.js?v=1" defer></script>
 </head>
@@ -154,9 +155,9 @@
           </div>
         </div>
 
-        <button type="button" class="btn btn-outline login-btn" id="login-open" aria-haspopup="dialog">ورود / ثبت‌نام</button>
+        <a href="../../accounts/login/" class="btn btn-outline login-btn" id="login-open">ورود / ثبت‌نام</a>
 
-        <a href="../../#owner-cta" class="btn btn-primary header-cta">
+        <a href="../../accounts/login/" class="btn btn-primary header-cta" data-owner-cta data-owner-href="../../#owner-cta">
           <svg class="icon" aria-hidden="true"><use href="#i-add-home"></use></svg>
           <span>ثبت آگهی رایگان</span>
         </a>
@@ -177,7 +178,7 @@
         <a class="mobile-link" href="../../properties/search/?transaction=partnership" data-nav-transaction="partnership">مشارکت در ساخت</a>
         <a class="mobile-link" href="../../properties/search/?transaction=buy&amp;type=commercial%2Cshop">املاک تجاری</a>
         <div class="mobile-nav-footer">
-          <button type="button" class="btn btn-outline" data-open-login>ورود / ثبت‌نام</button>
+          <a class="btn btn-outline" href="../../accounts/login/" data-open-login>ورود / ثبت‌نام</a>
         </div>
       </nav>
     </div>
@@ -599,28 +600,6 @@
       </div>
     </div>
   </footer>
-
-<dialog class="modal" id="login-modal" aria-labelledby="login-title">
-    <div class="modal-head">
-      <h2 class="modal-title" id="login-title">ورود / ثبت‌نام</h2>
-      <button type="button" class="icon-btn icon-btn--square" data-close-modal aria-label="بستن پنجره">
-        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
-      </button>
-    </div>
-    <form class="modal-body" id="login-form" method="dialog">
-      <p class="modal-lead">برای ادامه وارد شوید یا حساب تازه بسازید.</p>
-      <label class="field">
-        <span class="field-label">شماره موبایل</span>
-        <input class="field-control" type="tel" name="phone" inputmode="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹" autocomplete="tel" required>
-      </label>
-      <label class="field">
-        <span class="field-label">رمز عبور</span>
-        <input class="field-control" type="password" name="password" placeholder="••••••••" autocomplete="current-password" minlength="4" required>
-      </label>
-      <button class="btn btn-primary" type="submit">ورود به حساب کاربری</button>
-      <p class="modal-hint">این نسخه نمایشی است و اطلاعاتی به سرور ارسال نمی‌شود.</p>
-    </form>
-  </dialog>
 
   <!-- Lightbox -->
   <div class="lightbox" id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>

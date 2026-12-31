@@ -1,13 +1,15 @@
 # MELKINO — Persian Real Estate Marketplace
 
 A clean, dependency-free, responsive implementation of the **MELKINO** Google Stitch designs:
-a premium Persian (RTL) real-estate marketplace homepage, its Property Search Results page
-**and** a full Property Details page — one dedicated, statically generated URL per listing.
+a premium Persian (RTL) real-estate marketplace homepage, its Property Search Results page, a full
+Property Details page — one dedicated, statically generated URL per listing — **and** the account
+pages (login, registration with SMS-style OTP, forgot password) on their own routes.
 
-The original Stitch exports (`design/stitch-export.html`, `design/stitch-export-search.html` and
-`design/stitch-export-details.html`, kept for reference) were single Tailwind-CDN documents. This
-repository is a production-minded rebuild of those designs in hand-written **HTML5 + CSS + vanilla
-JavaScript** — no frameworks, no build step, no runtime CDN requests.
+The original Stitch exports (`design/stitch-export.html`, `design/stitch-export-search.html`,
+`design/stitch-export-details.html` and `design/stitch-export-auth.html`, kept for reference) were
+single Tailwind-CDN documents. This repository is a production-minded rebuild of those designs in
+hand-written **HTML5 + CSS + vanilla JavaScript** — no frameworks, no build step, no runtime CDN
+requests.
 
 ---
 
@@ -28,6 +30,9 @@ Then open:
 * Homepage — <http://localhost:8000/>
 * Search results — <http://localhost:8000/properties/search/>
 * Property details — <http://localhost:8000/properties/p01/>
+* Login — <http://localhost:8000/accounts/login/>
+* Register — <http://localhost:8000/accounts/register/>
+* Forgot password — <http://localhost:8000/accounts/forgot-password/>
 
 Both the search page and every details page are real URL paths
 (`properties/search/index.html`, `properties/<id>/index.html`), so they work from any static host
@@ -35,6 +40,10 @@ and can be opened directly, shared, bookmarked, refreshed or reached with Back/F
 homepage form «جستجوی ملک» submits a plain `GET` to `properties/search/` and passes its filters as
 query parameters; every result card, search card and similar-property card links to the details URL
 of that listing (`/properties/p01/`, `/properties/p36/`, …).
+
+The account pages are real URL paths too (`accounts/login/index.html`, `accounts/register/index.html`,
+`accounts/forgot-password/index.html`), so they can be opened directly, shared, refreshed and reached
+with Back/Forward — authentication is **never** shown inside the homepage or any other page.
 
 The site is fully static — deploy it as-is to GitHub Pages, Netlify, Vercel, Cloudflare Pages,
 or any web server.
@@ -47,7 +56,7 @@ or any web server.
 | --- | --- | --- |
 | Markup | Semantic HTML5 | RTL (`<html lang="fa" dir="rtl">`), landmark regions, accessible dialogs |
 | Styling | Hand-written CSS with custom properties | Design tokens mirrored 1:1 from the Stitch config; no utility-class build step |
-| Scripting | Vanilla ES5-compatible JS (`shared.js`, `main.js`, `search.js`, `property.js`, `data.js`) | Progressive enhancement; every feature degrades gracefully |
+| Scripting | Vanilla ES5-compatible JS (`session.js`, `auth.js`, `shared.js`, `main.js`, `search.js`, `property.js`, `data.js`) | Progressive enhancement; every feature degrades gracefully |
 | Fonts | Self-hosted **Vazirmatn** variable font (woff2) | Exact typography from the design, zero external requests |
 | Icons | Inline SVG sprite extracted from **Material Symbols Outlined** | Same icon family as the design, ~21 KB instead of a 4 MB icon font |
 | Images | Optimized WebP (`assets/img/`) | Same pixels as the supplied PNGs, ~90 % smaller |
@@ -62,6 +71,10 @@ No frameworks, no bundlers, no dependencies, no `node_modules`.
 ```
 .
 ├── index.html                        # Homepage (RTL) with inline SVG icon sprite
+├── accounts/
+│   ├── login/index.html              # Login page (/accounts/login/)
+│   ├── register/index.html           # Registration page (/accounts/register/)
+│   └── forgot-password/index.html    # Password recovery page (/accounts/forgot-password/)
 ├── properties/
 │   ├── search/
 │   │   └── index.html                # Property search results page (/properties/search/)
@@ -71,8 +84,11 @@ No frameworks, no bundlers, no dependencies, no `node_modules`.
 │   ├── css
 │   │   ├── styles.css                # Design tokens + shared components (header, footer, cards…)
 │   │   ├── search.css                # Search-page components (hero, filters, grid/list/map, pagination)
-│   │   └── details.css               # Details-page components (gallery, specs, map, sidebar, lightbox…)
+│   │   ├── details.css               # Details-page components (gallery, specs, map, sidebar, lightbox…)
+│   │   └── auth.css                  # Account pages: split layout, tabs, fields, strength, OTP, success
 │   ├── js
+│   │   ├── session.js                # Display-only session marker + `MODE` switch for a real backend
+│   │   ├── auth.js                   # Account pages: validation, panels, OTP countdown, strength meter
 │   │   ├── shared.js                 # Shared UI: header, mobile nav, account menu, tabs, favourites, dialogs, toast
 │   │   ├── main.js                   # Homepage layer: scroll-spy + search form navigation
 │   │   ├── search.js                 # Search page layer: URL state, filters, sorting, views, map, pagination
@@ -192,7 +208,7 @@ similar-card list follows.
 13. Fixed mobile contact bar (below 768 px) — «تماس با آگهی‌دهنده» and «ارسال پیام» drive the same
     sidebar panel
 14. Lightbox (`#lightbox-modal`) — counter «۱ از ۵», captions, prev/next, `Esc`/arrow keys, focus
-    restore; report dialog (`#report-modal`); shared footer, login dialog and toast
+    restore; report dialog (`#report-modal`); shared footer and toast
 
 Route pattern: `/properties/<property_id>/` → `properties/<property_id>/index.html`, where
 `<property_id>` is the listing `id` from `data.js` (`p01` … `p50`). The page also carries
@@ -219,6 +235,132 @@ python3 /tmp/build/gen_details.py     # writes properties/p01…p50/index.html
 
 The generator lives outside the repository (it is a build helper, not shipped code); the output is
 committed, so the site itself stays 100 % static with no build step.
+
+---
+
+---
+
+## Accounts — `/accounts/login/`, `/accounts/register/`, `/accounts/forgot-password/`
+
+Authentication has its **own routes**, rebuilt from the Stitch export
+`design/stitch-export-auth.html`. Nothing about auth lives on the homepage, the search page or a
+details page — those pages only link to the routes below.
+
+| Route | File | Active tab | Purpose |
+| --- | --- | --- | --- |
+| `/accounts/login/` | `accounts/login/index.html` | «ورود به حساب کاربری» | Mobile + password sign-in |
+| `/accounts/register/` | `accounts/register/index.html` | «ثبتنام» | Full registration, then the OTP step |
+| `/accounts/forgot-password/` | `accounts/forgot-password/index.html` | — (no tabs) | Password recovery by mobile number |
+
+### One shell, two modes
+
+`accounts/login/index.html` and `accounts/register/index.html` are generated from a single shell
+(`/tmp/build/gen_auth.py`, output committed): identical markup, `body[data-auth-mode]` selects which
+panel is visible and which tab carries `aria-current="page"`. The tabs are **plain links**
+(`../login/`, `../register/`), so switching modes is a real navigation, a refresh keeps the right tab
+active and the URL is shareable. `/accounts/forgot-password/` uses the same shell without tabs.
+
+### States (all in-page, no extra routes)
+
+1. **Login** (`#panel-login`) — «خوش برگشتی!»
+2. **Register** (`#panel-register`) — «به خانواده ملکینو خوش آمدید»
+3. **OTP** (`#panel-otp`) — six separate boxes, countdown, resend, «ویرایش شماره موبایل»
+4. **Success** (`#panel-success`) — «ثبتنام با موفقیت انجام شد» / «خوش آمدید!», two links + logout
+5. **Forgot** (`#panel-forgot`, `#panel-forgot-sent`) — mobile → «درخواست بازیابی رمز ثبت شد»
+
+Switching to OTP/success hides the tab bar (as in the design); «ویرایش شماره موبایل» returns to the
+form the flow started from and keeps the typed values.
+
+### What each screen does
+
+**Login**
+
+* Mobile (`type="tel" inputmode="numeric" dir="ltr"`), password with a show/hide toggle
+  (`aria-pressed`, «نمایش / پنهان کردن رمز عبور»), «مرا به خاطر بسپار», «رمز عبور را فراموش
+  کردهاید؟» → `/accounts/forgot-password/`, «ورود به ملکینو» submit, «حساب کاربری ندارید؟ ثبتنام
+  کنید».
+* Validation (Persian messages, `aria-invalid` + `aria-describedby`): Iranian mobile
+  (`09xxxxxxxxx`, Persian or Latin digits, spaces/dashes tolerated) and password ≥ 6 characters.
+  The first invalid field receives focus.
+* Submit shows a loading state (disabled button, spinner, «در حال بررسی...», `aria-busy`) for the
+  demo round-trip, then either the error banner `#login-alert` («شماره موبایل یا رمز عبور نادرست
+  است…») or the success panel.
+* **Demo credentials:** any valid password is accepted *except* `123456` and `000000`, which are
+  rejected on purpose so the error banner can be exercised. The page says so in its demo notice.
+
+**Register**
+
+* Full name, mobile, password (with a four-bar strength meter: «وارد نشده / ضعیف / متوسط / قوی /
+  بسیار قوی»), confirm password with its own toggle, terms checkbox.
+* Validation: name ≥ 3 characters with letters; Iranian mobile; password ≥ 8 characters **and**
+  letters + digits; confirmation must match; the terms checkbox must be ticked
+  («برای ایجاد حساب کاربری، پذیرش قوانین و شرایط ملکینو الزامی است.»). Every message is Persian and
+  every field error is wired with `aria-describedby`.
+* Strength scoring (same weights as the Stitch script): `len ≥ 6`; `len ≥ 8 && letter`; `digit`;
+  `symbol || len ≥ 11`.
+
+**OTP** (`#panel-otp`)
+
+* Six single-character boxes (`maxlength="1"`, Persian digits kept, auto-advance, `Backspace`
+  returns to the previous box, arrow keys move left/right, paste fills the row).
+* Countdown «ارسال مجدد کد تا ۰۱:۵۹» → «کد تأیید را دریافت نکردید؟»; «ارسال مجدد کد» stays disabled until
+  it ends, then issues a fresh code, clears the boxes and restarts the countdown.
+* «ویرایش شماره موبایل» goes back to the login or register form.
+* **No SMS gateway exists, so the demo is labelled on the page:** a dashed box shows
+  «کد تأیید نمایشی: ۱۲۳۴۵۶ — در نسخه واقعی این کد با پیامک ارسال میشود». The code is generated per send
+  and verified against the six boxes; a wrong or incomplete code shows a Persian error.
+
+**Forgot password** (`/accounts/forgot-password/`)
+
+* Mobile field with the same Iranian-mobile validation, «ادامه», loading state, then
+  «درخواست بازیابی رمز ثبت شد» with the number echoed in Persian digits and the explicit note
+  «در نسخه نمایشی هیچ پیامکی ارسال نمیشود». «بازگشت به صفحه ورود» → `/accounts/login/`.
+
+### Header / navigation integration
+
+| Element | Logged out (default) | Logged in (demo session) |
+| --- | --- | --- |
+| Header button `#login-open` | link «ورود / ثبتنام» → `/accounts/login/` | «حساب من» (same route, shows the account view) |
+| Mobile drawer link `[data-open-login]` | link → `/accounts/login/` | same link |
+| «ثبت آگهی رایگان» `[data-owner-cta]` | → `/accounts/login/` | restored to `data-owner-href` (`#owner-cta` / `../../#owner-cta`) |
+| Account dropdown `.profile-wrap` | hidden | visible, shows the demo user + «نشست نمایشی • شماره» |
+
+The old `<dialog id="login-modal">` demo was **removed from all 52 pages** and `shared.js` no longer
+contains login logic; `initDialogs()` keeps only the generic close/backdrop handling used by the
+details-page report dialog. All 52 pages load `assets/js/session.js` before `shared.js`.
+
+### Demo vs. real backend — read this before shipping
+
+There is **no backend** in this repository. Every screen above is a frontend demo:
+
+* no request is ever made (no `fetch`, no XHR, no invented endpoints, no form `action` pointing at a
+  server route);
+* the loading states are a fixed 650 ms timer, the "wrong password" rule is hard-coded, the OTP is
+  generated in the browser and printed on the page;
+* the pages say so in three places — the demo notice at the top of each page, the OTP box, and the
+  forgot-password confirmation. Nothing here claims real authentication, real SMS delivery or real
+  security.
+* The only thing persisted is a **display-only marker** in the browser:
+
+  ```js
+  // sessionStorage (this tab) or localStorage (only with «مرا به خاطر بسپار»)
+  { "demo": true, "name": "سارا محمدی", "phone": "09123456789", "createdAt": "…" }
+  ```
+
+  It never contains a password, an OTP, a token or any credential, and it is written by
+  `assets/js/session.js` only — `auth.js` calls `MelkinoSession.get/set/clear` and never touches
+  storage directly.
+
+**Wiring a real Django backend later** (the code is already split for it):
+
+1. `POST /accounts/login/`, `POST /accounts/register/`, `POST /accounts/otp/send/`,
+   `POST /accounts/otp/verify/`, `POST /accounts/password-reset/` — Django holds the session in an
+   `HttpOnly` cookie; JavaScript never stores a credential.
+2. In `assets/js/auth.js` replace the `/* DEMO … */` blocks (login check, register → OTP, OTP verify,
+   password reset) with those requests; the panel switching and validation code stays as is.
+3. In `assets/js/session.js` set `MelkinoSession.MODE = "server"` and make `get()` read
+   `GET /accounts/me/` instead of storage. `shared.js` and the auth pages read the user through that
+   one module, so the header and the success panel follow automatically.
 
 ---
 
@@ -362,7 +504,17 @@ Property details page (`assets/js/property.js`):
 | ≥ 1024 px | Desktop navigation, 6-column categories, 4-column property/benefit/deal grids, 12-column editorial location grid, 3-column latest cards, 12-column footer | Search bar 12-column grid; 3fr/9fr filter sidebar + results layout; sidebar always visible; mobile bottom bar hidden; map 7fr/5fr split | 8fr/4fr grid with a **sticky advertiser sidebar**; specs 7 columns in one row; similar cards 4 columns; mobile bar hidden |
 | ≥ 1280 px | Latest cards return to horizontal media + content layout | — | — |
 
+Account pages (`/accounts/*`):
+
+| Breakpoint | Layout |
+| --- | --- |
+| < 640 px | Single column: form first, brand panel below it; 24 px side padding; OTP boxes 44 px tall with 6 px gaps; remember/forgot row stacks |
+| ≥ 640 px | Form padding 32 px, card padding 32 px, headline 26 px, OTP boxes 56 px tall, brand panel 340 px min-height |
+| ≥ 1024 px | Two equal columns: form panel (sticky-height column, 48 px side padding) + full-height brand panel with the architectural photo, scrim and the three benefit bullets |
+
 The design is RTL throughout; `scroll-margin-top` keeps anchor targets clear of the sticky header.
+The phone inputs are `dir="ltr"` with right-aligned digits, and the OTP row is `dir="ltr"` so the six
+boxes read left-to-right exactly like the design.
 
 ---
 
@@ -376,11 +528,13 @@ python3 -m http.server 8000          # serve the repo
 # HTML validity
 html-validate index.html properties/search/index.html properties/*/index.html
 # Behavioural tests (jsdom)
-node test.js                         # homepage: 40 assertions
-node test_search.js                  # search page: 175 assertions
+node test.js                         # homepage: 51 assertions
+node test_search.js                  # search page: 177 assertions
 node e2e.js                          # homepage → /properties/search/ integration: 56 assertions
 node test_details.js                 # details pages: 5620 assertions (50 pages + behaviour + CSS)
 node e2e_details.js                  # details page TEST 1–8 over HTTP: 73 assertions
+node test_auth.js                    # accounts: 111 assertions (routes, validation, OTP, a11y, honesty)
+node e2e_auth.js                     # accounts over HTTP + nav sweep of all 52 pages: 47 assertions
 ```
 
 Covered behaviours:
@@ -419,6 +573,21 @@ Covered behaviours:
 * **TEST 8** — responsive: viewport meta, fixed mobile bar hidden on desktop and shown below
   768 px, gallery/specs/sidebar breakpoints, ≥ 44 px touch targets, mobile call button reveals the
   phone.
+* **Accounts (jsdom, `test_auth.js`)** — `/accounts/login/`, `/accounts/register/` and
+  `/accounts/forgot-password/` are separate documents with the correct tab active and no homepage
+  sections; login validation (empty, short phone, wrong credentials `123456`, `000000`), show/hide
+  password toggle, loading state, success panel, «مرا به خاطر بسپار» → `localStorage`, refresh with a
+  session → account view, logout; register validation (name, phone, password rules, confirm, terms),
+  strength labels/bars/level, confirm toggle; OTP six boxes, Persian digits, auto-advance, Backspace
+  and arrow keys, incomplete/wrong code, correct code → success, countdown → resend → new code,
+  «ویرایش شماره موبایل»; forgot password validation + confirmation panel; a11y (labels,
+  `aria-describedby`, live regions, `role="alert"`, button types, skip link, labelled OTP group);
+  and the frontend-only rules (no `fetch`/XHR, no storage of credentials, `MODE` switch present).
+* **Accounts over HTTP (`e2e_auth.js`)** — the three routes return 200 HTML and every `href`/`src`
+  resolves; login → success → logout, register → OTP → success and forgot password run end-to-end
+  with the real scripts; all **52 pages** expose the login link, the mobile login link, the owner CTA
+  pointing at `/accounts/login/` and no `#login-modal`; the homepage/search/details pages still
+  hydrate without errors in both the logged-out and the signed-in (demo session) state.
 
 ---
 
@@ -433,10 +602,13 @@ Covered behaviours:
 * **Material Symbols Outlined** — Google, Apache License 2.0. The icons used by the site were
   extracted from the official variable font at 24 px (`wght 400`, `FILL 0`, `GRAD 0`, `opsz 24`,
   y-flipped into the project's `viewBox="0 -960 960 960"` convention) and inlined as an SVG sprite
-  (39 base glyphs plus 30 details-page glyphs — 69 in total) so the site ships no icon font.
+  (39 base glyphs plus 30 details-page glyphs — 69 in total — plus 17 glyphs inlined on the account
+  pages: `arrow_forward`, `call`, `person`, `lock`, `lock_reset`, `visibility`, `visibility_off`,
+  `error`, `progress_activity`, `info`, `sms`, `villa`, `manage_search`, `workspace_premium`,
+  `handshake`, `logout`, `verified`) so the site ships no icon font.
 * **Design sources** — Google Stitch exports (`design/stitch-export.html`,
-  `design/stitch-export-search.html` and `design/stitch-export-details.html`), kept unmodified for
-  provenance. They are not loaded by the site (they expect their own Tailwind CDN and
+  `design/stitch-export-search.html`, `design/stitch-export-details.html` and
+  `design/stitch-export-auth.html`), kept unmodified for provenance. They are not loaded by the site (they expect their own Tailwind CDN and
   `images/*.png` assets).
 
 ---
@@ -472,7 +644,22 @@ Covered behaviours:
   for an unfiltered start.
 * **No pagination beyond the local dataset** — 6 results per page, computed client-side.
 * **Favourites** are stored per browser (`localStorage`); there is no account sync.
-* **Forms are demo-only** — the login and contact actions do not send data anywhere.
+* **Authentication is a frontend demo — there is no backend.** No endpoint is called, no SMS is sent,
+  the OTP is generated and shown on the page, and the only stored value is the display-only marker
+  `{ demo, name, phone, createdAt }` (never a password, OTP or token). The demo notice on each account
+  page, the OTP box and the reset confirmation say this out loud. The “wrong password” rule
+  (`123456`, `000000`) is hard-coded and the 650 ms delay is a timer, not a network round-trip.
+* **Logged-in UI is demo-only too.** The signed-in header (account dropdown, «حساب من», owner CTA)
+  appears only when that marker exists, and it is labelled «نشست نمایشی». Clearing the browser
+  sessionStorage (or pressing «خروج از حساب کاربری») returns every page to the logged-out state.
+* **The account pages are generated from one shell** (`/tmp/build/gen_auth.py` writes
+  `accounts/*/index.html`, including the inline icon sprite); the generator is not shipped, the output
+  is committed. Editing `assets/js/auth.js` or `auth.css` needs no regeneration.
+* **Password reset and registration do not create accounts.** Both are simulated locally: the
+  reset panel only echoes the number, and registration ends with the success panel — nothing is
+  stored on a server, so the same mobile number can be “registered” repeatedly.
+* **Forms are demo-only** — the contact actions on the details page and the report dialog send no
+  data anywhere.
 
 ---
 

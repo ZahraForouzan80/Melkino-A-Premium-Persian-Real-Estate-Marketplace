@@ -1,0 +1,762 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ملکینو — ورود و ثبت‌نام</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#173A35',
+        'on-primary': '#FAFAF7',
+        'primary-hover': '#123631',
+        'primary-container': '#EBF2EF',
+        'on-primary-container': '#173A35',
+        'accent': '#B58A54',
+        'on-accent': '#1A1C1B',
+        'accent-soft': '#FFEEDE',
+        'on-accent-soft': '#462A00',
+        'surface': '#FAFAF7',
+        'on-surface': '#1A1C1B',
+        'surface-container': '#F1EEE7',
+        'on-surface-container': '#1A1C1B',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#1A1C1B',
+        'on-surface-muted': '#5D5F5E',
+        'soft-gray': '#858985',
+        'outline': '#E8E8E2',
+        'outline-strong': '#C6C6C5',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '72px',
+        'section-lg': '96px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '64px', letterSpacing: '0px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '48px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-hover': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spin 0.9s linear infinite;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <main class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- RIGHT SIDE (RTL First): AUTHENTICATION FORM PANEL -->
+    <section class="lg:col-span-6 order-1 bg-surface flex flex-col justify-between px-gutter-md sm:px-gutter-xl lg:px-section-sm py-gutter-lg lg:py-gutter-xl">
+
+      <!-- Top Utility Bar -->
+      <div class="w-full max-w-md mx-auto flex items-center justify-between gap-gutter-sm">
+        <a href="../melkino-homepage/MelkinoHomepage.html" class="inline-flex items-center gap-1.5 text-on-surface-muted hover:text-primary font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded px-1 py-1">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          <span data-design-text-token="label-md">بازگشت به صفحه اصلی</span>
+        </a>
+        <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">حساب کاربری</span>
+      </div>
+
+      <!-- Center Auth Card Container -->
+      <div class="w-full max-w-md mx-auto my-gutter-lg lg:my-auto py-gutter-md">
+
+        <!-- Brand Identity Header -->
+        <div class="flex flex-col items-start gap-gutter-sm mb-gutter-xl">
+          <a href="../melkino-homepage/MelkinoHomepage.html" class="inline-flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded bg-primary text-on-primary shrink-0">
+              <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <path d="M4 23V11L14 4L24 11V23" stroke="#FAFAF7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M10 23V14H18V23" stroke="#B58A54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+                <line x1="14" y1="4" x2="14" y2="10" stroke="#B58A54" stroke-width="1.6" stroke-linecap="round"></line>
+              </svg>
+            </span>
+            <div class="flex flex-col">
+              <span class="font-display text-title-lg text-primary leading-tight" data-design-text-token="title-lg">ملکینو</span>
+              <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">خانه‌ای برای انتخاب بهتر</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Auth Mode Tabs (Hidden during OTP / Success states) -->
+        <div id="auth-tabs-wrapper" data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="mb-gutter-lg">
+          <div role="tablist" aria-label="انتخاب نوع عملیات حساب کاربری" class="grid grid-cols-2 gap-gutter-xs bg-surface-container p-gutter-xs rounded-md border border-outline">
+            <button role="tab" id="tab-login" type="button" aria-selected="true" aria-controls="panel-login" tabindex="0" class="px-gutter-md py-2.5 rounded bg-primary text-on-primary border-b-2 border-accent font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <span data-design-text-token="label-lg">ورود به حساب کاربری</span>
+            </button>
+            <button role="tab" id="tab-register" type="button" aria-selected="false" aria-controls="panel-register" tabindex="-1" class="px-gutter-md py-2.5 rounded text-on-surface-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <span data-design-text-token="label-lg">ثبت‌نام</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 1. LOGIN PANEL -->
+        <section id="panel-login" role="tabpanel" aria-labelledby="tab-login" class="bg-surface-card border border-outline rounded-lg p-gutter-lg sm:p-gutter-xl">
+          <div class="mb-gutter-lg">
+            <h1 class="font-headline text-headline-lg-mobile sm:text-headline-md text-on-surface mb-1.5" data-design-text-token="headline-md">خوش برگشتی!</h1>
+            <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">برای ادامه، وارد حساب کاربری خود شوید.</p>
+          </div>
+
+          <!-- Login Form Alert Banner (for incorrect password / general errors) -->
+          <div id="login-alert" hidden role="alert" class="mb-gutter-md flex items-start gap-2.5 p-3 rounded border border-error bg-surface text-error">
+            <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+            <p id="login-alert-text" class="font-body text-body-md" data-design-text-token="body-md"></p>
+          </div>
+
+          <form id="login-form" novalidate class="flex flex-col gap-gutter-md">
+            <!-- Mobile Number -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">شماره موبایل</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined text-on-surface-muted text-[20px] absolute right-3 pointer-events-none">smartphone</span>
+                <input id="login-phone" type="tel" inputmode="numeric" autocomplete="tel" dir="ltr" placeholder="۰۹۱۲۳۴۵۶۷۸۹" aria-describedby="login-phone-error" class="w-full bg-surface text-on-surface placeholder:text-soft-gray border border-outline rounded pr-10 pl-gutter-md py-3 font-body text-body-md text-right tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+              </div>
+              <span id="login-phone-error" hidden class="font-body text-label-md text-error" data-design-text-token="label-md"></span>
+            </label>
+
+            <!-- Password -->
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="login-password" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">رمز عبور</label>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined text-on-surface-muted text-[20px] absolute right-3 pointer-events-none">lock</span>
+                <input id="login-password" type="password" autocomplete="current-password" placeholder="رمز عبور خود را وارد کنید" aria-describedby="login-password-error" class="w-full bg-surface text-on-surface placeholder:text-soft-gray border border-outline rounded pr-10 pl-11 py-3 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+                <button type="button" data-toggle-password="login-password" aria-label="نمایش یا مخفی کردن رمز عبور" class="absolute left-2 inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-muted hover:text-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+              <span id="login-password-error" hidden class="font-body text-label-md text-error" data-design-text-token="label-md"></span>
+            </div>
+
+            <!-- Remember Me & Forgot Password -->
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-1">
+              <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                <input id="login-remember" type="checkbox" class="w-4 h-4 rounded-sm border-outline-strong text-primary focus:ring-accent">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">مرا به خاطر بسپار</span>
+              </label>
+              <button id="btn-forgot-password" type="button" class="font-label text-label-md text-primary hover:text-on-accent-soft underline underline-offset-4 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+                <span data-design-text-token="label-md">رمز عبور را فراموش کرده‌اید؟</span>
+              </button>
+            </div>
+
+            <!-- Submit Button -->
+            <button id="login-submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="mt-2 w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary hover:bg-primary-hover px-gutter-lg py-3.5 rounded font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <span class="btn-spinner hidden material-symbols-outlined text-[20px] animate-spin-slow" aria-hidden="true">progress_activity</span>
+              <span class="btn-label" data-design-text-token="label-lg">ورود به ملکینو</span>
+            </button>
+          </form>
+
+          <!-- Switch to Register -->
+          <div class="mt-gutter-lg pt-gutter-md border-t border-outline text-center">
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+              حساب کاربری ندارید؟
+              <button id="go-to-register" type="button" class="font-label text-label-lg text-primary hover:text-on-accent-soft underline underline-offset-4 mr-1 transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">ثبت‌نام کنید</span>
+              </button>
+            </p>
+          </div>
+        </section>
+
+        <!-- 2. REGISTRATION PANEL -->
+        <section id="panel-register" role="tabpanel" aria-labelledby="tab-register" hidden class="bg-surface-card border border-outline rounded-lg p-gutter-lg sm:p-gutter-xl">
+          <div class="mb-gutter-lg">
+            <h1 class="font-headline text-headline-lg-mobile sm:text-headline-md text-on-surface mb-1.5" data-design-text-token="headline-md">به خانواده ملکینو خوش آمدید</h1>
+            <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">حساب کاربری خود را بسازید و تجربه متفاوتی از معاملات ملکی داشته باشید.</p>
+          </div>
+
+          <form id="register-form" novalidate class="flex flex-col gap-gutter-md">
+            <!-- Full Name -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">نام و نام خانوادگی</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined text-on-surface-muted text-[20px] absolute right-3 pointer-events-none">person</span>
+                <input id="reg-name" type="text" autocomplete="name" placeholder="مثلاً سارا محمدی" aria-describedby="reg-name-error" class="w-full bg-surface text-on-surface placeholder:text-soft-gray border border-outline rounded pr-10 pl-gutter-md py-3 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+              </div>
+              <span id="reg-name-error" hidden class="font-body text-label-md text-error" data-design-text-token="label-md"></span>
+            </label>
+
+            <!-- Mobile Number -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">شماره موبایل</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined text-on-surface-muted text-[20px] absolute right-3 pointer-events-none">smartphone</span>
+                <input id="reg-phone" type="tel" inputmode="numeric" autocomplete="tel" dir="ltr" placeholder="۰۹۱۲۳۴۵۶۷۸۹" aria-describedby="reg-phone-error" class="w-full bg-surface text-on-surface placeholder:text-soft-gray border border-outline rounded pr-10 pl-gutter-md py-3 font-body text-body-md text-right tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+              </div>
+              <span id="reg-phone-error" hidden class="font-body text-label-md text-error" data-design-text-token="label-md"></span>
+            </label>
+
+            <!-- Password + Strength Indicator -->
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="reg-password" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">رمز عبور</label>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined text-on-surface-muted text-[20px] absolute right-3 pointer-events-none">lock</span>
+                <input id="reg-password" type="password" autocomplete="new-password" placeholder="حداقل ۸ کاراکتر شامل حروف و عدد" aria-describedby="reg-password-error" class="w-full bg-surface text-on-surface placeholder:text-soft-gray border border-outline rounded pr-10 pl-11 py-3 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+                <button type="button" data-toggle-password="reg-password" aria-label="نمایش یا مخفی کردن رمز عبور" class="absolute left-2 inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-muted hover:text-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+
+              <!-- Password Strength Indicator -->
+              <div class="mt-1 flex flex-col gap-1.5">
+                <div class="grid grid-cols-4 gap-1.5" aria-hidden="true">
+                  <span id="str-bar-1" class="h-1.5 rounded-full bg-outline transition-colors duration-state-change"></span>
+                  <span id="str-bar-2" class="h-1.5 rounded-full bg-outline transition-colors duration-state-change"></span>
+                  <span id="str-bar-3" class="h-1.5 rounded-full bg-outline transition-colors duration-state-change"></span>
+                  <span id="str-bar-4" class="h-1.5 rounded-full bg-outline transition-colors duration-state-change"></span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">قدرت رمز عبور:</span>
+                  <span id="str-label" class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">وارد نشده</span>
+                </div>
+              </div>
+              <span id="reg-password-error" hidden class="font-body text-label-md text-error" data-design-text-token="label-md"></span>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="reg-password-confirm" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">تکرار رمز عبور</label>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined text-on-surface-muted text-[20px] absolute right-3 pointer-events-none">lock_reset</span>
+                <input id="reg-password-confirm" type="password" autocomplete="new-password" placeholder="رمز عبور را مجدداً وارد کنید" aria-describedby="reg-confirm-error" class="w-full bg-surface text-on-surface placeholder:text-soft-gray border border-outline rounded pr-10 pl-11 py-3 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+                <button type="button" data-toggle-password="reg-password-confirm" aria-label="نمایش یا مخفی کردن تکرار رمز عبور" class="absolute left-2 inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-muted hover:text-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+              <span id="reg-confirm-error" hidden class="font-body text-label-md text-error" data-design-text-token="label-md"></span>
+            </div>
+
+            <!-- Terms & Conditions -->
+            <div class="flex flex-col gap-1 pt-1">
+              <label class="inline-flex items-start gap-2.5 cursor-pointer select-none">
+                <input id="reg-terms" type="checkbox" class="mt-0.5 w-4 h-4 rounded-sm border-outline-strong text-primary focus:ring-accent">
+                <span class="font-body text-body-md text-on-surface leading-relaxed" data-design-text-token="body-md">با ثبت‌نام، قوانین و شرایط استفاده از ملکینو را می‌پذیرم.</span>
+              </label>
+              <span id="reg-terms-error" hidden class="font-body text-label-md text-error" data-design-text-token="label-md"></span>
+            </div>
+
+            <!-- Submit Button -->
+            <button id="register-submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="mt-2 w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary hover:bg-primary-hover px-gutter-lg py-3.5 rounded font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <span class="btn-spinner hidden material-symbols-outlined text-[20px] animate-spin-slow" aria-hidden="true">progress_activity</span>
+              <span class="btn-label" data-design-text-token="label-lg">ایجاد حساب کاربری</span>
+            </button>
+          </form>
+
+          <!-- Switch to Login -->
+          <div class="mt-gutter-lg pt-gutter-md border-t border-outline text-center">
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+              قبلاً ثبت‌نام کرده‌اید؟
+              <button id="go-to-login" type="button" class="font-label text-label-lg text-primary hover:text-on-accent-soft underline underline-offset-4 mr-1 transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">وارد شوید</span>
+              </button>
+            </p>
+          </div>
+        </section>
+
+        <!-- 3. OTP VERIFICATION STATE -->
+        <section id="panel-otp" hidden aria-live="polite" class="bg-surface-card border border-outline rounded-lg p-gutter-lg sm:p-gutter-xl">
+          <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary-container text-primary mb-gutter-md">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">sms</span>
+          </div>
+          <div class="mb-gutter-lg">
+            <h1 class="font-headline text-headline-lg-mobile sm:text-headline-md text-on-surface mb-1.5" data-design-text-token="headline-md">تأیید شماره موبایل</h1>
+            <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">کد تأیید ارسال‌شده به شماره موبایل خود را وارد کنید.</p>
+            <div class="mt-2 flex flex-wrap items-center gap-gutter-sm">
+              <span id="otp-phone-display" class="font-label text-label-lg text-on-surface tabular-nums" dir="ltr" data-design-text-token="label-lg">۰۹۱۲۳۴۵۶۷۸۹</span>
+              <button id="btn-edit-phone" type="button" class="font-label text-label-md text-primary hover:text-on-accent-soft underline underline-offset-4 transition-colors duration-state-change">
+                <span data-design-text-token="label-md">ویرایش شماره موبایل</span>
+              </button>
+            </div>
+          </div>
+
+          <form id="otp-form" novalidate class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">کد ۶ رقمی تأیید</span>
+              <!-- Six Separate OTP Input Boxes -->
+              <div dir="ltr" class="grid grid-cols-6 gap-2 sm:gap-2.5">
+                <input type="text" inputmode="numeric" maxlength="1" aria-label="رقم اول کد تأیید" class="otp-box w-full h-12 sm:h-14 text-center bg-surface text-on-surface border border-outline rounded font-display text-title-lg tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+                <input type="text" inputmode="numeric" maxlength="1" aria-label="رقم دوم کد تأیید" class="otp-box w-full h-12 sm:h-14 text-center bg-surface text-on-surface border border-outline rounded font-display text-title-lg tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+                <input type="text" inputmode="numeric" maxlength="1" aria-label="رقم سوم کد تأیید" class="otp-box w-full h-12 sm:h-14 text-center bg-surface text-on-surface border border-outline rounded font-display text-title-lg tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+                <input type="text" inputmode="numeric" maxlength="1" aria-label="رقم چهارم کد تأیید" class="otp-box w-full h-12 sm:h-14 text-center bg-surface text-on-surface border border-outline rounded font-display text-title-lg tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+                <input type="text" inputmode="numeric" maxlength="1" aria-label="رقم پنجم کد تأیید" class="otp-box w-full h-12 sm:h-14 text-center bg-surface text-on-surface border border-outline rounded font-display text-title-lg tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+                <input type="text" inputmode="numeric" maxlength="1" aria-label="رقم ششم کد تأیید" class="otp-box w-full h-12 sm:h-14 text-center bg-surface text-on-surface border border-outline rounded font-display text-title-lg tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+              </div>
+              <span id="otp-error" hidden class="font-body text-label-md text-error mt-1" data-design-text-token="label-md"></span>
+            </div>
+
+            <!-- Resend Countdown -->
+            <div class="flex items-center justify-between pt-1">
+              <span id="otp-countdown-text" class="font-body text-body-md text-on-surface-muted tabular-nums" data-design-text-token="body-md">ارسال مجدد کد تا ۰۱:۵۹</span>
+              <button id="btn-resend-otp" type="button" disabled class="font-label text-label-md text-primary disabled:text-on-surface-muted disabled:cursor-not-allowed underline underline-offset-4 transition-colors duration-state-change">
+                <span data-design-text-token="label-md">ارسال مجدد کد</span>
+              </button>
+            </div>
+
+            <button id="otp-submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="mt-2 w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary hover:bg-primary-hover px-gutter-lg py-3.5 rounded font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <span class="btn-spinner hidden material-symbols-outlined text-[20px] animate-spin-slow" aria-hidden="true">progress_activity</span>
+              <span class="btn-label" data-design-text-token="label-lg">تأیید و ادامه</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- 4. SUCCESSFUL REGISTRATION / LOGIN STATE -->
+        <section id="panel-success" hidden aria-live="polite" class="bg-surface-card border border-outline rounded-lg p-gutter-lg sm:p-gutter-xl text-center">
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-primary-container text-primary mx-auto mb-gutter-md border border-accent">
+            <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+          </div>
+          <h1 id="success-title" class="font-headline text-headline-lg-mobile sm:text-headline-md text-on-surface mb-2" data-design-text-token="headline-md">ثبت‌نام با موفقیت انجام شد</h1>
+          <p id="success-subtitle" class="font-body text-body-md text-on-surface-muted mb-gutter-lg text-pretty" data-design-text-token="body-md">حساب کاربری شما در ملکینو فعال شد. اکنون می‌توانید آگهی‌های منتخب را ذخیره کرده یا ملک خود را ثبت کنید.</p>
+          <div class="flex flex-col gap-gutter-sm">
+            <a href="../melkino-homepage/MelkinoHomepage.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary hover:bg-primary-hover px-gutter-lg py-3.5 rounded font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">ورود به صفحه اصلی ملکینو</span>
+            </a>
+            <a href="../melkino-search/MelkinoSearch.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-surface text-primary border border-outline hover:border-primary px-gutter-lg py-3 rounded font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">جستجوی املاک منتخب</span>
+            </a>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Subtle Footer Note -->
+      <div class="w-full max-w-md mx-auto pt-gutter-md border-t border-outline flex flex-wrap items-center justify-between gap-2">
+        <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">تمامی حقوق متعلق به ملکینو است.</span>
+        <span class="font-body text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">۱۴۰۴</span>
+      </div>
+
+    </section>
+
+    <!-- LEFT SIDE (RTL Second): BRAND EXPERIENCE PANEL -->
+    <aside class="lg:col-span-6 order-2 relative min-h-[280px] sm:min-h-[340px] lg:min-h-[1024px] overflow-hidden bg-primary flex flex-col justify-end" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <img src="images/image_1.png" alt="معماری مدرن و فضای داخلی لوکس آپارتمان مسکونی در شمال تهران" class="absolute inset-0 w-full h-full object-cover">
+      <!-- Subtle Dark Green Architectural Scrim -->
+      <div class="absolute inset-0 bg-gradient-to-t from-primary via-primary/85 to-primary/45" aria-hidden="true"></div>
+
+      <!-- Brand Editorial Content -->
+      <div class="relative z-10 p-gutter-lg sm:p-gutter-xl lg:p-section-sm flex flex-col gap-gutter-lg max-w-xl">
+        <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-primary/90 border border-accent">
+          <span class="material-symbols-outlined text-accent-soft text-[16px]" aria-hidden="true">villa</span>
+          <span class="font-label text-label-md text-accent-soft" data-design-text-token="label-md">پلتفرم تخصصی املاک لوکس</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h2 class="font-display text-headline-lg-mobile sm:text-headline-lg text-on-primary text-balance leading-snug" data-design-text-token="headline-lg">انتخاب یک خانه، شروع یک زندگی تازه است.</h2>
+          <p class="font-body text-body-md sm:text-body-lg text-accent-soft text-pretty leading-relaxed" data-design-text-token="body-lg">با ملکینو، مسیر پیدا کردن خانه ایده‌آل و تجربه یک معامله مطمئن را ساده‌تر کنید.</p>
+        </div>
+
+        <!-- Three Subtle Benefit Highlights -->
+        <ul class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm pt-gutter-md border-t border-accent/40">
+          <li class="flex items-center gap-2.5 bg-primary/80 border border-outline/20 rounded-md px-3 py-2.5">
+            <span class="material-symbols-outlined text-accent-soft text-[20px] shrink-0" aria-hidden="true">manage_search</span>
+            <span class="font-label text-label-md text-on-primary" data-design-text-token="label-md">جستجوی هوشمند املاک</span>
+          </li>
+          <li class="flex items-center gap-2.5 bg-primary/80 border border-outline/20 rounded-md px-3 py-2.5">
+            <span class="material-symbols-outlined text-accent-soft text-[20px] shrink-0" aria-hidden="true">workspace_premium</span>
+            <span class="font-label text-label-md text-on-primary" data-design-text-token="label-md">دسترسی به آگهی‌های منتخب</span>
+          </li>
+          <li class="flex items-center gap-2.5 bg-primary/80 border border-outline/20 rounded-md px-3 py-2.5">
+            <span class="material-symbols-outlined text-accent-soft text-[20px] shrink-0" aria-hidden="true">handshake</span>
+            <span class="font-label text-label-md text-on-primary" data-design-text-token="label-md">تجربه ساده‌تر معاملات ملکی</span>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+  </main>
+
+  <script>
+    (function () {
+      const tabLogin = document.getElementById('tab-login');
+      const tabRegister = document.getElementById('tab-register');
+      const tabsWrapper = document.getElementById('auth-tabs-wrapper');
+
+      const panelLogin = document.getElementById('panel-login');
+      const panelRegister = document.getElementById('panel-register');
+      const panelOtp = document.getElementById('panel-otp');
+      const panelSuccess = document.getElementById('panel-success');
+
+      let activeMode = 'login';
+      let currentPhone = '۰۹۱۲۳۴۵۶۷۸۹';
+      let countdownTimer = null;
+      let countdownSeconds = 119;
+
+      const persianDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+      function toEnglishDigits(str) {
+        return String(str || '')
+          .replace(/[۰-۹]/g, (d) => persianDigits.indexOf(d))
+          .replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+      }
+      function toPersianDigits(str) {
+        return String(str || '').replace(/\d/g, (d) => persianDigits[Number(d)]);
+      }
+
+      function isValidIranPhone(raw) {
+        const clean = toEnglishDigits(raw).replace(/\s|-/g, '');
+        return /^09\d{9}$/.test(clean);
+      }
+
+      function setButtonLoading(btn, isLoading, defaultText) {
+        const spinner = btn.querySelector('.btn-spinner');
+        const label = btn.querySelector('.btn-label');
+        if (isLoading) {
+          btn.disabled = true;
+          btn.classList.add('opacity-80', 'cursor-wait');
+          if (spinner) spinner.classList.remove('hidden');
+          if (label) label.textContent = 'در حال بررسی...';
+        } else {
+          btn.disabled = false;
+          btn.classList.remove('opacity-80', 'cursor-wait');
+          if (spinner) spinner.classList.add('hidden');
+          if (label) label.textContent = defaultText;
+        }
+      }
+
+      function showPanel(name) {
+        panelLogin.hidden = name !== 'login';
+        panelRegister.hidden = name !== 'register';
+        panelOtp.hidden = name !== 'otp';
+        panelSuccess.hidden = name !== 'success';
+        tabsWrapper.hidden = name === 'otp' || name === 'success';
+
+        if (name === 'login' || name === 'register') {
+          activeMode = name;
+          const isLogin = name === 'login';
+          tabLogin.setAttribute('aria-selected', isLogin ? 'true' : 'false');
+          tabLogin.tabIndex = isLogin ? 0 : -1;
+          tabRegister.setAttribute('aria-selected', !isLogin ? 'true' : 'false');
+          tabRegister.tabIndex = !isLogin ? 0 : -1;
+
+          if (isLogin) {
+            tabLogin.className = 'px-gutter-md py-2.5 rounded bg-primary text-on-primary border-b-2 border-accent font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
+            tabRegister.className = 'px-gutter-md py-2.5 rounded text-on-surface-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
+          } else {
+            tabRegister.className = 'px-gutter-md py-2.5 rounded bg-primary text-on-primary border-b-2 border-accent font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
+            tabLogin.className = 'px-gutter-md py-2.5 rounded text-on-surface-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
+          }
+        }
+      }
+
+      tabLogin.addEventListener('click', () => showPanel('login'));
+      tabRegister.addEventListener('click', () => showPanel('register'));
+      document.getElementById('go-to-register').addEventListener('click', () => showPanel('register'));
+      document.getElementById('go-to-login').addEventListener('click', () => showPanel('login'));
+
+      // Password Visibility Toggle
+      document.querySelectorAll('[data-toggle-password]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const input = document.getElementById(btn.getAttribute('data-toggle-password'));
+          if (!input) return;
+          const icon = btn.querySelector('.material-symbols-outlined');
+          const showing = input.type === 'text';
+          input.type = showing ? 'password' : 'text';
+          if (icon) icon.textContent = showing ? 'visibility' : 'visibility_off';
+        });
+      });
+
+      // Field Error Helpers
+      function setFieldError(inputId, errorId, message) {
+        const input = document.getElementById(inputId);
+        const err = document.getElementById(errorId);
+        if (!input || !err) return;
+        if (message) {
+          err.textContent = message;
+          err.hidden = false;
+          input.classList.remove('border-outline');
+          input.classList.add('border-error');
+        } else {
+          err.hidden = true;
+          err.textContent = '';
+          input.classList.remove('border-error');
+          input.classList.add('border-outline');
+        }
+      }
+
+      // Login Form Validation & Submit
+      const loginForm = document.getElementById('login-form');
+      const loginAlert = document.getElementById('login-alert');
+      const loginAlertText = document.getElementById('login-alert-text');
+      const loginSubmit = document.getElementById('login-submit');
+
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        loginAlert.hidden = true;
+        const phone = document.getElementById('login-phone').value.trim();
+        const password = document.getElementById('login-password').value;
+
+        let valid = true;
+        if (!isValidIranPhone(phone)) {
+          setFieldError('login-phone', 'login-phone-error', 'شماره موبایل واردشده معتبر نیست. شماره باید ۱۱ رقم و با ۰۹ شروع شود.');
+          valid = false;
+        } else {
+          setFieldError('login-phone', 'login-phone-error', '');
+        }
+
+        if (!password || password.length < 6) {
+          setFieldError('login-password', 'login-password-error', 'رمز عبور باید حداقل ۶ کاراکتر باشد.');
+          valid = false;
+        } else {
+          setFieldError('login-password', 'login-password-error', '');
+        }
+
+        if (!valid) return;
+
+        setButtonLoading(loginSubmit, true, 'ورود به ملکینو');
+        setTimeout(() => {
+          setButtonLoading(loginSubmit, false, 'ورود به ملکینو');
+          if (password === '000000' || password === '123456') {
+            loginAlertText.textContent = 'شماره موبایل یا رمز عبور نادرست است. لطفاً دوباره بررسی کنید.';
+            loginAlert.hidden = false;
+            return;
+          }
+          document.getElementById('success-title').textContent = 'خوش آمدید!';
+          document.getElementById('success-subtitle').textContent = 'ورود شما به حساب کاربری ملکینو با موفقیت انجام شد.';
+          showPanel('success');
+        }, 650);
+      });
+
+      // Forgot Password -> OTP Flow
+      document.getElementById('btn-forgot-password').addEventListener('click', () => {
+        const phone = document.getElementById('login-phone').value.trim();
+        currentPhone = isValidIranPhone(phone) ? toPersianDigits(toEnglishDigits(phone)) : '۰۹۱۲۳۴۵۶۷۸۹';
+        openOtpPanel();
+      });
+
+      // Registration Password Strength
+      const regPassword = document.getElementById('reg-password');
+      const strBars = [
+        document.getElementById('str-bar-1'),
+        document.getElementById('str-bar-2'),
+        document.getElementById('str-bar-3'),
+        document.getElementById('str-bar-4')
+      ];
+      const strLabel = document.getElementById('str-label');
+
+      regPassword.addEventListener('input', () => {
+        const val = regPassword.value;
+        let score = 0;
+        if (val.length >= 6) score++;
+        if (val.length >= 8 && /[A-Za-zآ-ی]/.test(val)) score++;
+        if (/\d/.test(val)) score++;
+        if (/[^A-Za-z0-9آ-ی\s]/.test(val) || val.length >= 11) score++;
+
+        const labels = ['وارد نشده', 'ضعیف', 'متوسط', 'قوی', 'بسیار قوی'];
+        const barColors = ['bg-outline', 'bg-error', 'bg-accent', 'bg-primary', 'bg-primary'];
+        strLabel.textContent = val ? labels[score] : labels[0];
+        strLabel.className = 'font-label text-label-md ' + (score === 1 ? 'text-error' : score >= 3 ? 'text-primary' : 'text-on-surface-muted');
+
+        strBars.forEach((bar, idx) => {
+          bar.className = 'h-1.5 rounded-full transition-colors duration-state-change ' + (val && idx < score ? barColors[score] : 'bg-outline');
+        });
+      });
+
+      // Registration Form Validation & Submit
+      const regForm = document.getElementById('register-form');
+      const regSubmit = document.getElementById('register-submit');
+
+      regForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('reg-name').value.trim();
+        const phone = document.getElementById('reg-phone').value.trim();
+        const pass = regPassword.value;
+        const confirm = document.getElementById('reg-password-confirm').value;
+        const terms = document.getElementById('reg-terms').checked;
+        const termsErr = document.getElementById('reg-terms-error');
+
+        let valid = true;
+        if (name.length < 3) {
+          setFieldError('reg-name', 'reg-name-error', 'لطفاً نام و نام خانوادگی خود را وارد کنید.');
+          valid = false;
+        } else {
+          setFieldError('reg-name', 'reg-name-error', '');
+        }
+
+        if (!isValidIranPhone(phone)) {
+          setFieldError('reg-phone', 'reg-phone-error', 'شماره موبایل معتبر نیست. مثال: ۰۹۱۲۳۴۵۶۷۸۹');
+          valid = false;
+        } else {
+          setFieldError('reg-phone', 'reg-phone-error', '');
+        }
+
+        if (pass.length < 8) {
+          setFieldError('reg-password', 'reg-password-error', 'رمز عبور باید حداقل ۸ کاراکتر باشد.');
+          valid = false;
+        } else {
+          setFieldError('reg-password', 'reg-password-error', '');
+        }
+
+        if (confirm !== pass || !confirm) {
+          setFieldError('reg-password-confirm', 'reg-confirm-error', 'رمز عبور و تکرار آن با یکدیگر مطابقت ندارند.');
+          valid = false;
+        } else {
+          setFieldError('reg-password-confirm', 'reg-confirm-error', '');
+        }
+
+        if (!terms) {
+          termsErr.textContent = 'برای ایجاد حساب کاربری، پذیرش قوانین و شرایط ملکینو الزامی است.';
+          termsErr.hidden = false;
+          valid = false;
+        } else {
+          termsErr.hidden = true;
+        }
+
+        if (!valid) return;
+
+        currentPhone = toPersianDigits(toEnglishDigits(phone));
+        setButtonLoading(regSubmit, true, 'ایجاد حساب کاربری');
+        setTimeout(() => {
+          setButtonLoading(regSubmit, false, 'ایجاد حساب کاربری');
+          openOtpPanel();
+        }, 650);
+      });
+
+      // OTP Panel Logic
+      const otpBoxes = Array.from(document.querySelectorAll('.otp-box'));
+      const otpCountdownEl = document.getElementById('otp-countdown-text');
+      const btnResendOtp = document.getElementById('btn-resend-otp');
+      const otpErrorEl = document.getElementById('otp-error');
+
+      function startOtpCountdown() {
+        if (countdownTimer) clearInterval(countdownTimer);
+        countdownSeconds = 119;
+        btnResendOtp.disabled = true;
+        const renderTime = () => {
+          const m = String(Math.floor(countdownSeconds / 60)).padStart(2, '0');
+          const s = String(countdownSeconds % 60).padStart(2, '0');
+          otpCountdownEl.textContent = 'ارسال مجدد کد تا ' + toPersianDigits(m + ':' + s);
+        };
+        renderTime();
+        countdownTimer = setInterval(() => {
+          countdownSeconds--;
+          if (countdownSeconds <= 0) {
+            clearInterval(countdownTimer);
+            otpCountdownEl.textContent = 'کد تأیید را دریافت نکردید؟';
+            btnResendOtp.disabled = false;
+          } else {
+            renderTime();
+          }
+        }, 1000);
+      }
+
+      function openOtpPanel() {
+        document.getElementById('otp-phone-display').textContent = currentPhone;
+        otpBoxes.forEach((box) => { box.value = ''; });
+        otpErrorEl.hidden = true;
+        showPanel('otp');
+        startOtpCountdown();
+        otpBoxes[0].focus();
+      }
+
+      otpBoxes.forEach((box, idx) => {
+        box.addEventListener('input', () => {
+          const eng = toEnglishDigits(box.value).replace(/\D/g, '');
+          box.value = eng ? toPersianDigits(eng.slice(-1)) : '';
+          if (box.value && idx < otpBoxes.length - 1) {
+            otpBoxes[idx + 1].focus();
+          }
+        });
+        box.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace' && !box.value && idx > 0) {
+            otpBoxes[idx - 1].focus();
+          }
+        });
+      });
+
+      btnResendOtp.addEventListener('click', () => {
+        startOtpCountdown();
+      });
+
+      document.getElementById('btn-edit-phone').addEventListener('click', () => {
+        if (countdownTimer) clearInterval(countdownTimer);
+        showPanel(activeMode);
+      });
+
+      const otpSubmit = document.getElementById('otp-submit');
+      document.getElementById('otp-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const code = otpBoxes.map((b) => toEnglishDigits(b.value)).join('');
+        if (code.length < 6) {
+          otpErrorEl.textContent = 'لطفاً هر ۶ رقم کد تأیید را وارد کنید.';
+          otpErrorEl.hidden = false;
+          return;
+        }
+        otpErrorEl.hidden = true;
+        setButtonLoading(otpSubmit, true, 'تأیید و ادامه');
+        setTimeout(() => {
+          setButtonLoading(otpSubmit, false, 'تأیید و ادامه');
+          document.getElementById('success-title').textContent = 'ثبت‌نام با موفقیت انجام شد';
+          document.getElementById('success-subtitle').textContent = 'شماره موبایل شما تأیید شد و حساب کاربری شما در ملکینو آماده استفاده است.';
+          showPanel('success');
+        }, 650);
+      });
+    })();
+  </script>
+
+
+
+</body></html>
