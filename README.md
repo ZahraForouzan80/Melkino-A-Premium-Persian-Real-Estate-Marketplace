@@ -3,10 +3,12 @@
 A clean, dependency-free, responsive implementation of the **MELKINO** Google Stitch designs:
 a premium Persian (RTL) real-estate marketplace homepage, its Property Search Results page, a full
 Property Details page — one dedicated, statically generated URL per listing — **and** the account
-pages (login, registration with SMS-style OTP, forgot password) on their own routes.
+pages (login, registration with SMS-style OTP, forgot password) on their own routes, **and** the
+six-step listing submission page on `/properties/create/`.
 
 The original Stitch exports (`design/stitch-export.html`, `design/stitch-export-search.html`,
-`design/stitch-export-details.html` and `design/stitch-export-auth.html`, kept for reference) were
+`design/stitch-export-details.html`, `design/stitch-export-auth.html` and
+`design/stitch-export-create.html`, kept for reference) were
 single Tailwind-CDN documents. This repository is a production-minded rebuild of those designs in
 hand-written **HTML5 + CSS + vanilla JavaScript** — no frameworks, no build step, no runtime CDN
 requests.
@@ -78,6 +80,8 @@ No frameworks, no bundlers, no dependencies, no `node_modules`.
 ├── properties/
 │   ├── search/
 │   │   └── index.html                # Property search results page (/properties/search/)
+│   ├── create/
+│   │   └── index.html                # Listing submission page (/properties/create/, six steps)
 │   └── p01…p50/
 │       └── index.html                # One Property Details page per listing (/properties/<id>/)
 ├── assets
@@ -85,10 +89,12 @@ No frameworks, no bundlers, no dependencies, no `node_modules`.
 │   │   ├── styles.css                # Design tokens + shared components (header, footer, cards…)
 │   │   ├── search.css                # Search-page components (hero, filters, grid/list/map, pagination)
 │   │   ├── details.css               # Details-page components (gallery, specs, map, sidebar, lightbox…)
-│   │   └── auth.css                  # Account pages: split layout, tabs, fields, strength, OTP, success
+│   │   ├── auth.css                  # Account pages: split layout, tabs, fields, strength, OTP, success
+│   │   └── create.css                # Listing submission: hero, stepper, cards, dropzone, map, preview, success
 │   ├── js
 │   │   ├── session.js                # Display-only session marker + `MODE` switch for a real backend
 │   │   ├── auth.js                   # Account pages: validation, panels, OTP countdown, strength meter
+│   │   ├── create.js                 # Listing submission: steps, dynamic fields, photos, map, preview, draft, demo submit
 │   │   ├── shared.js                 # Shared UI: header, mobile nav, account menu, tabs, favourites, dialogs, toast
 │   │   ├── main.js                   # Homepage layer: scroll-spy + search form navigation
 │   │   ├── search.js                 # Search page layer: URL state, filters, sorting, views, map, pagination
@@ -103,7 +109,8 @@ No frameworks, no bundlers, no dependencies, no `node_modules`.
 ├── design
 │   ├── stitch-export.html            # Original homepage Stitch export (reference only)
 │   ├── stitch-export-search.html     # Original search-results Stitch export (reference only)
-│   └── stitch-export-details.html    # Original details-page Stitch export (reference only)
+│   ├── stitch-export-details.html    # Original details-page Stitch export (reference only)
+│   └── stitch-export-create.html     # Original listing-submission Stitch export (reference only)
 └── README.md
 ```
 
@@ -322,8 +329,14 @@ form the flow started from and keeps the typed values.
 | --- | --- | --- |
 | Header button `#login-open` | link «ورود / ثبتنام» → `/accounts/login/` | «حساب من» (same route, shows the account view) |
 | Mobile drawer link `[data-open-login]` | link → `/accounts/login/` | same link |
-| «ثبت آگهی رایگان» `[data-owner-cta]` | → `/accounts/login/` | restored to `data-owner-href` (`#owner-cta` / `../../#owner-cta`) |
+| «ثبت آگهی رایگان» `[data-owner-cta]` | → `/accounts/login/?next=…` with `/properties/create/` preserved | → `/properties/create/` (`data-owner-href`) |
 | Account dropdown `.profile-wrap` | hidden | visible, shows the demo user + «نشست نمایشی • شماره» |
+
+Logged-out visitors who followed a guarded link (for example «ثبت آگهی رایگان») arrive with `?next=`;
+`auth.js` keeps that parameter on the login ⇄ register ⇄ forgot-password links and, after a
+successful demo login or OTP verification, offers «ادامه به صفحه درخواستی» and returns the browser to
+that route. Only same-origin `http(s)` targets are honoured (cross-origin and `javascript:` values are
+ignored), and the login page never redirects to itself.
 
 The old `<dialog id="login-modal">` demo was **removed from all 52 pages** and `shared.js` no longer
 contains login logic; `initDialogs()` keeps only the generic close/backdrop handling used by the
@@ -361,6 +374,184 @@ There is **no backend** in this repository. Every screen above is a frontend dem
 3. In `assets/js/session.js` set `MelkinoSession.MODE = "server"` and make `get()` read
    `GET /accounts/me/` instead of storage. `shared.js` and the auth pages read the user through that
    one module, so the header and the success panel follow automatically.
+
+---
+
+## Listing submission — `/properties/create/`
+
+The six-step listing submission flow from the Stitch export lives on its **own route**
+(`properties/create/index.html`), rebuilt from `design/stitch-export-create.html` with the same
+design system, header, footer, buttons, fields, cards and inline icon sprite as the rest of the
+site. It is a standalone page: it can be opened directly, refreshed, reached with Back/Forward and
+is linked from the existing header — it is never a homepage section or a popup.
+
+| Route | File | Purpose |
+| --- | --- | --- |
+| `/properties/create/` | `properties/create/index.html` | Six-step listing submission + preview + demo confirmation |
+
+### The six steps
+
+| # | Step | Panel | Required fields |
+| --- | --- | --- | --- |
+| 1 | نوع معامله | `#step-1` | Transaction type (`sale`, `rent`, `presale`, `partnership`, `commercial`) |
+| 2 | اطلاعات ملک | `#step-2` | Title (≥ 5 chars), property type, province, city, neighbourhood + the transaction-specific fields |
+| 3 | مشخصات و امکانات | `#step-3` | Area in m² (> 0, no negatives), optional year (1300–1405), rooms, floor, description, amenity checkboxes |
+| 4 | تصاویر و موقعیت | `#step-4` | Optional photos (JPG/JPEG/PNG/WEBP, ≤ 5 MB, max 12) + province/city/neighbourhood and the sample map |
+| 5 | اطلاعات تماس | `#step-5` | Full name, Iranian mobile `09xxxxxxxxx`, optional second phone, owner/agent, agency name for agents, display preferences |
+| 6 | پیش‌نمایش و انتشار | `#step-6` | Live preview card + summary rows + the accuracy confirmation checkbox |
+
+* **Navigation** — «مرحله بعد» / «مرحله قبل» (desktop controls `#step-controls-wrapper`, sticky mobile bar
+  `#mobile-step-controls`), the step pills `.step-pill[data-step-btn]` and the per-section «ویرایش»
+  buttons `.edit-btn[data-jump-step]`. Every move is in-page: no reload, no URL change, and all entered
+  values stay in the DOM, so going back never loses data.
+* **Progress** — the active pill gets `is-active` + `aria-current="step"`, earlier pills get `is-done`,
+  the mobile header shows `#mobile-step-title` / `#mobile-step-counter` («مرحله ۲ از ۶») and
+  `#mobile-progress-bar` follows `step / 6`.
+* **Validation** — each step is validated before moving forward; the first invalid field is focused,
+  marked `aria-invalid="true"`, gets a Persian message in its `.field-error` node, and the summary
+  message appears in `#form-error-banner`. The final submit re-validates **all** steps and jumps to the
+  first incomplete one, so an incomplete listing can never reach the confirmation.
+* **Numbers** — Toman amounts and m² areas accept Persian or Latin digits, commas and spaces;
+  negatives, zero and non-numeric values are rejected. Price fields are `inputmode="numeric"` text
+  inputs (formatted amounts like «۲۸ میلیارد تومان» are allowed, matching the design).
+
+### Transaction-specific fields
+
+Step 2 holds five `.tx-fields-group[data-tx-fields]` blocks. Only the block of the selected type is
+shown; the heading `#tx-fields-heading` and the sidebar summary follow the choice. Switching type
+**clears the values of the other blocks** (`clearTxFields()`), and `collect()` skips them, so an
+irrelevant price can never leak into the preview, the draft or the final payload.
+
+| Type | Fields |
+| --- | --- |
+| فروش ملک (`sale`) | `#sale-total-price` (required), `#sale-unit-price` (optional, price per m²) |
+| رهن و اجاره (`rent`) | `#rent-deposit`, `#rent-monthly` (or «رهن کامل») |
+| پیش‌فروش (`presale`) | `#presale-price`, `#presale-delivery`, `#presale-progress` (0–100) |
+| مشارکت در ساخت (`partnership`) | `#part-land-type`, `#part-area`, `#part-street`, `#part-floors`, `#part-terms` |
+| املاک تجاری و اداری (`commercial`) | `#comm-usage`, `#comm-area`, `#comm-price`, `#comm-location` |
+
+### Photos — labelled demo, nothing is uploaded
+
+`#photo-file-input` (`multiple`, `accept="image/jpeg,image/png,image/webp"`) and the `#dropzone`
+(drag & drop, `is-dragover` highlight) feed `#photo-grid`. Each photo gets a preview card with the
+file name in its `alt`, a remove button, move-previous/next buttons (`[data-photo-move]`) and
+«انتخاب کاور» (`[data-photo-cover]`); the cover carries the «تصویر اصلی» badge and the `.is-cover`
+class. Previews are **browser object URLs** (`URL.createObjectURL`, with a data-URI fallback for
+environments without it); the page says so out loud — the note under the dropzone states that the
+images are only previewed in this browser and are not uploaded or stored on any server. Type and size
+are validated before anything is added and the reason is shown in `#upload-error-banner`
+(«فرمت … مجاز نیست», «حجم … بیش از ۵ مگابایت است», «حداکثر ۱۲ تصویر»).
+
+### Location — labelled placeholder, no precise address
+
+Province, city, neighbourhood and an optional approximate address (`#prop-approx-address`) are plain
+fields. The map (`#create-map`) is an SVG sample canvas: clicking it moves `#map-pin` inside the
+canvas and `#map-pin-label` shows «محدوده <neighbourhood>», never a street address. `#map-note`
+states that the map is a sample, is not connected to any map service and that the pin is **not saved
+anywhere**. `#btn-pick-map` re-centres the pin on the neighbourhood.
+
+### Contact + privacy
+
+`#contact-name`, `#contact-phone` (`09xxxxxxxxx`, Persian or Latin digits), optional
+`#contact-phone-2` (mobile or `0xxxxxxxxxx`), the owner/agent choice (`input[name="adv"]`) and
+`#agent-extra-fields` (agency, advisor, office) which only appear for agents. The two display
+preferences `#pref-show-phone` and `#pref-allow-message` drive the preview: the phone number appears
+in `#preview-advertiser` **only** when «نمایش شماره تماس در آگهی» is ticked.
+
+### Preview
+
+`#preview-card` is a real `.property-card` (same `.property-media`, `.badge`, `.property-title`,
+`.property-specs`, `.property-price`, `.property-photo-count` classes as the search cards) rendered
+from the entered values: cover photo or the `#preview-placeholder`, transaction badge, photo count,
+«city, neighbourhood», title, specs, price text (for rent «ودیعه … • اجاره …»), property type,
+amenities, description and advertiser. `dl.preview-details` and the four `.edit-summary` rows
+(`#edit-summary-tx`, `#edit-summary-amenities`, `#edit-summary-media`, `#edit-summary-contact`) repeat
+the same data; every row has a «ویرایش» button that jumps back to its step, and the preview updates
+as soon as a value changes.
+
+### Draft, autosave and the demo submit
+
+* **«ذخیره پیش‌نویس»** (`#btn-save-draft`) writes the form to `localStorage` under
+  `melkino:create:draft` and shows `#draft-saved-banner`: «پیش‌نویس آگهی ذخیره شد. پیش‌نویس فقط در همین
+  مرورگر نگهداری می‌شود و با دستگاه‌های دیگر همگام نمی‌شود.» The payload is
+  `{ demo: true, tx, adv, step, fields, checks, amenities, photoNames, savedAt }` — only file
+  *names* are kept, never the images, and the accuracy confirmation is never stored, so it has to be
+  given again. A debounced mirror of the same data goes to `sessionStorage`
+  (`melkino:create:autosave`), which is what a refresh restores first.
+* **Final submit** (`#btn-final-submit`) is refused until every step validates and
+  `#confirm-accuracy` is ticked («لطفاً پیش از ثبت نهایی، تأیید صحت اطلاعات را علامت بزنید.»). It then
+  shows a 700 ms loading state and the `#step-success` panel with the honest copy
+  «اطلاعات آگهی شما در حالت آزمایشی ثبت شد. برای انتشار واقعی، اتصال به سامانه ثبت آگهی موردنیاز است.»,
+  a demo tracking code (`MLK-۱…`) and the buttons «مشاهده صفحه آگهی نمونه» / «بازگشت به صفحه اصلی» /
+  «ثبت آگهی جدید» (`#btn-new-listing` resets the form, the photos, the draft and the preview). The
+  wording never says the listing was published.
+* **No network call is made anywhere**: `create.js` contains no `fetch`, no XHR, no `sendBeacon` and
+  the form has no `action`.
+
+### Demo auth guard (and the intended route)
+
+`/properties/create/` is readable only with the display-only session marker from `/accounts/login/`.
+Without it, `create.js` sets `data-auth-redirect` and sends the visitor to
+`../../accounts/login/?next=../../properties/create/`; the login page keeps that `?next` on its
+register / forgot-password links and, after the demo login or OTP verification, offers
+«ادامه به صفحه درخواستی» and returns the browser to `/properties/create/` (`?next` is only honoured
+for same-origin `http(s)` targets, and never back to the login page itself). This is a **demo guard**,
+not real authentication — a Django deployment would protect the route with `login_required` and let
+the login view redirect.
+
+### Header integration
+
+| Element | Logged out (default) | Logged in (demo session) |
+| --- | --- | --- |
+| «ثبت آگهی رایگان» `[data-owner-cta]` (header + homepage owner section) | → `/accounts/login/?next=…` pointing at `/properties/create/` | → `/properties/create/` |
+
+The logged-out target keeps the submission route in `?next`, so the visitor lands back on the form
+after signing in. Homepage, search, details, favourites, the account pages and the responsive
+navigation are untouched by this route.
+
+### Demo vs. real backend — read this before shipping
+
+There is **no backend** in this repository; `/properties/create/` is a frontend demo:
+
+* photos are previewed in the browser and are **not uploaded or stored** anywhere;
+* the map is a labelled sample and the pin is **never saved**;
+* the draft lives in this browser only (`localStorage` / `sessionStorage`), is never synced and
+  contains no password, OTP, token or image data;
+* the final submit only shows a demo confirmation — **nothing is published**.
+
+**Wiring a real Django backend later** (the code is already split for it):
+
+1. Protect the route: `@login_required` on the create view, or keep the JS guard and point
+   `LOGIN_URL` in `create.js` at the login view.
+2. Photos: replace `objectUrl(file)` / `addFiles()` with `POST /properties/upload/` (Django media,
+   `request.FILES`) and render the returned URLs; keep the 5 MB / `image/*` checks on the server.
+3. Draft: replace `saveDraft()` with `POST /properties/draft/` + `GET /properties/draft/` (per user)
+   instead of `localStorage`/`sessionStorage`; the payload shape is already `collect()`.
+4. Submit: replace `submitDemo()` with `POST /properties/` and render the returned moderation status;
+   the validation functions (`validateTxStep` … `validatePublishStep`) stay as the client-side mirror.
+5. Map: replace `#create-map` with the real provider and store a rounded neighbourhood-level point,
+   never the precise address.
+
+---
+
+Listing submission (`assets/js/create.js`, `/properties/create/`):
+
+* **Stepper** — six in-page panels; next/previous, step pills, `.edit-btn[data-jump-step]` and the
+  mobile bar all call the same `goToStep()`; nothing reloads and no history entry is added.
+* **Validation** — per-step rules with Persian messages, `aria-invalid`, `.field-error` nodes and the
+  `#form-error-banner` summary; the final submit re-validates every step first.
+* **Dynamic transaction fields** — `input[name="tx"]` switches the visible `.tx-fields-group`,
+  clears the other groups' values and updates the heading, the sidebar and the preview.
+* **Photos** — file input + drag & drop, object-URL previews, remove / move / cover, type and size
+  validation, 12-photo cap, `#upload-error-banner` messages.
+* **Map placeholder** — click moves the pin on the sample canvas only; the note repeats that nothing
+  is stored.
+* **Preview** — rebuilt from the form values on every `input`/`change`, including the privacy rule for
+  the phone number; `.edit-summary` rows mirror it.
+* **Draft + autosave** — `localStorage` (`melkino:create:draft`) and a `sessionStorage` mirror, restored
+  on load; photos are never persisted and the accuracy confirmation is never stored.
+* **Demo submit** — accuracy checkbox required, 700 ms loading state, `#step-success` with the honest
+  demo sentence and a demo tracking code, storage cleared, `#btn-new-listing` resets everything.
 
 ---
 
@@ -504,6 +695,15 @@ Property details page (`assets/js/property.js`):
 | ≥ 1024 px | Desktop navigation, 6-column categories, 4-column property/benefit/deal grids, 12-column editorial location grid, 3-column latest cards, 12-column footer | Search bar 12-column grid; 3fr/9fr filter sidebar + results layout; sidebar always visible; mobile bottom bar hidden; map 7fr/5fr split | 8fr/4fr grid with a **sticky advertiser sidebar**; specs 7 columns in one row; similar cards 4 columns; mobile bar hidden |
 | ≥ 1280 px | Latest cards return to horizontal media + content layout | — | — |
 
+Listing submission page (`/properties/create/`):
+
+| Breakpoint | Layout |
+| --- | --- |
+| < 640 px | Single column; transaction/advertiser cards 1 column; stepper hidden behind the mobile progress header; sticky bottom bar with «مرحله قبل / بعد»; photo grid 2 columns; sidebar below the form |
+| ≥ 640 px | Transaction and advertiser cards 2 columns, form grids 2 columns, photo grid 3 columns, sidebar still below the form |
+| ≥ 768 px | Stepper shows 3 columns; the mobile progress header and the sticky bottom bar disappear, the desktop «مرحله قبل / بعد» row appears; heading 36 px |
+| ≥ 1024 px | Stepper 6 columns; two-column layout with a sticky sidebar (`2fr / 1fr`); photo grid 4 columns |
+
 Account pages (`/accounts/*`):
 
 | Breakpoint | Layout |
@@ -535,6 +735,7 @@ node test_details.js                 # details pages: 5620 assertions (50 pages 
 node e2e_details.js                  # details page TEST 1–8 over HTTP: 73 assertions
 node test_auth.js                    # accounts: 111 assertions (routes, validation, OTP, a11y, honesty)
 node e2e_auth.js                     # accounts over HTTP + nav sweep of all 52 pages: 47 assertions
+node e2e_create.js                   # listing submission over HTTP (20 scenarios): 190 assertions
 ```
 
 Covered behaviours:
@@ -588,6 +789,20 @@ Covered behaviours:
   with the real scripts; all **52 pages** expose the login link, the mobile login link, the owner CTA
   pointing at `/accounts/login/` and no `#login-modal`; the homepage/search/details pages still
   hydrate without errors in both the logged-out and the signed-in (demo session) state.
+* **Listing submission (`e2e_create.js`)** — the route returns 200 HTML and every `href`/`src`
+  resolves; the demo guard redirects a signed-out visitor to the login page with `?next=` and blocks
+  the script, while a signed-in visitor gets the form; the login round trip honours `?next`
+  (cross-origin and `javascript:` values are refused); all five transaction types show only their own
+  fields and switching clears the previous values; the six steps advance and go back in one document
+  with the progress indicator, the banner, `aria-invalid` and Persian messages; every required field
+  is checked (title, type, province, city, neighbourhood, price, area, year, name, mobile, second
+  phone, agency) including negative and zero amounts; photos add / reorder / cover / remove, reject
+  bad formats and > 5 MB files, cap at 12 and work through drag & drop; the map pin and the privacy
+  rule for the phone number behave; the preview follows edits; the draft saves to `localStorage`,
+  restores on a fresh document and never stores photos, secrets or the accuracy checkbox; the final
+  submit is refused without the confirmation and, with it, shows the exact demo sentence, a demo
+  code, no claim of publication, clears storage and resets; the mobile bar, breakpoints and the
+  hamburger menu work.
 
 ---
 
@@ -660,6 +875,19 @@ Covered behaviours:
   stored on a server, so the same mobile number can be “registered” repeatedly.
 * **Forms are demo-only** — the contact actions on the details page and the report dialog send no
   data anywhere.
+* **Listing submission is a frontend demo — nothing is uploaded or published.** Photos are previewed
+  with browser object URLs and are never sent anywhere (a refresh loses them; only file *names* are
+  kept in the draft). The map is a labelled SVG sample and the pin is never stored. «ذخیره پیش‌نویس»
+  writes to this browser only (`localStorage` / `sessionStorage`), is never synced, and holds no
+  images and no credentials. The final submit shows a demo confirmation and a demo tracking code — it
+  does **not** publish a listing.
+* **The create-page guard is a demo guard.** It only checks the display-only session marker, so a
+  visitor can read the markup without signing in; a real deployment must protect the route on the
+  server (`login_required`).
+* **The create page is generated** (`/tmp/build/gen_create.py` writes
+  `properties/create/index.html`, including the inline icon sprite, from the shared header/footer of
+  the search page); the generator is not shipped, the output is committed. Editing `assets/js/create.js`
+  or `create.css` needs no regeneration.
 
 ---
 

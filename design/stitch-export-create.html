@@ -1,0 +1,1364 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ملکینو — ثبت آگهی ملک</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#173A35',
+        'on-primary': '#FAFAF7',
+        'primary-hover': '#123631',
+        'primary-container': '#EBF2EF',
+        'on-primary-container': '#173A35',
+        'accent': '#B58A54',
+        'on-accent': '#1A1C1B',
+        'accent-soft': '#FFEEDE',
+        'on-accent-soft': '#462A00',
+        'surface': '#FAFAF7',
+        'on-surface': '#1A1C1B',
+        'surface-container': '#F1EEE7',
+        'on-surface-container': '#1A1C1B',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#1A1C1B',
+        'on-surface-muted': '#5D5F5E',
+        'soft-gray': '#858985',
+        'outline': '#E8E8E2',
+        'outline-strong': '#C6C6C5',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '72px',
+        'section-lg': '96px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '64px', letterSpacing: '0px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '48px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-hover': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spin 0.9s linear infinite;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col pb-24 lg:pb-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- ===================================================================== -->
+  <!-- MAIN HEADER (Consistent with MELKINO Shell)                           -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-50 bg-surface border-b border-outline">
+    <div class="max-w-[1360px] mx-auto px-gutter-md md:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
+
+      <!-- Right Side: Brand Logo + Name -->
+      <div class="flex items-center gap-gutter-xl">
+        <a href="../melkino-homepage/MelkinoHomepage.html" class="flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+          <svg width="38" height="38" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+            <rect x="2" y="2" width="36" height="36" rx="8" fill="#173A35"></rect>
+            <path d="M11 28V16L20 10L29 16V28" stroke="#FAFAF7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M16 28V21H24V28" stroke="#B58A54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="20" cy="16" r="1.5" fill="#B58A54"></circle>
+          </svg>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-primary leading-none" data-design-text-token="title-lg">ملکینو</span>
+            <span class="font-label text-label-md text-on-accent-soft tracking-widest uppercase leading-none mt-1" data-design-text-token="label-md">MELKINO</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Menu -->
+        <nav aria-label="منوی اصلی" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="../melkino-homepage/MelkinoHomepage.html" class="font-label text-label-lg text-on-surface-muted hover:text-primary py-2 border-b-2 border-transparent hover:border-outline-strong transition-colors duration-state-change" data-design-text-token="label-lg">صفحه اصلی</a>
+          <a href="../melkino-search/MelkinoSearch.html" class="font-label text-label-lg text-on-surface-muted hover:text-primary py-2 border-b-2 border-transparent hover:border-outline-strong transition-colors duration-state-change" data-design-text-token="label-lg">خرید ملک</a>
+          <a href="../melkino-search/MelkinoSearch.html" class="font-label text-label-lg text-on-surface-muted hover:text-primary py-2 border-b-2 border-transparent hover:border-outline-strong transition-colors duration-state-change" data-design-text-token="label-lg">رهن و اجاره</a>
+          <a href="../melkino-search/MelkinoSearch.html" class="font-label text-label-lg text-on-surface-muted hover:text-primary py-2 border-b-2 border-transparent hover:border-outline-strong transition-colors duration-state-change" data-design-text-token="label-lg">پیش‌فروش</a>
+          <a href="../melkino-search/MelkinoSearch.html" class="font-label text-label-lg text-on-surface-muted hover:text-primary py-2 border-b-2 border-transparent hover:border-outline-strong transition-colors duration-state-change" data-design-text-token="label-lg">مشارکت در ساخت</a>
+          <a href="../melkino-search/MelkinoSearch.html" class="font-label text-label-lg text-on-surface-muted hover:text-primary py-2 border-b-2 border-transparent hover:border-outline-strong transition-colors duration-state-change" data-design-text-token="label-lg">املاک تجاری</a>
+        </nav>
+      </div>
+
+      <!-- Left Side: Actions + Profile + Mobile Menu Toggle -->
+      <div class="flex items-center gap-gutter-sm md:gap-gutter-md">
+        <a href="../melkino-auth/MelkinoAuth.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="حساب کاربری" class="hidden sm:inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-card text-primary border border-outline hover:border-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <span class="material-symbols-outlined text-[20px]">person</span>
+        </a>
+
+        <a href="../melkino-auth/MelkinoAuth.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="hidden md:inline-flex items-center justify-center gap-gutter-sm bg-surface-card text-primary border border-outline hover:border-primary px-gutter-md py-2.5 rounded font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <span data-design-text-token="label-lg">ورود / ثبت‌نام</span>
+        </a>
+
+        <a href="#create-listing-top" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary hover:bg-primary-hover px-gutter-md md:px-gutter-lg py-2.5 rounded font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_home</span>
+          <span data-design-text-token="label-lg">ثبت آگهی رایگان</span>
+        </a>
+
+        <button id="mobile-menu-btn" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobile-nav" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline bg-surface-card text-on-surface hover:border-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav" hidden class="lg:hidden bg-surface border-t border-outline px-gutter-md py-gutter-md">
+      <nav aria-label="منوی موبایل" class="flex flex-col gap-gutter-xs">
+        <a href="../melkino-homepage/MelkinoHomepage.html" class="px-gutter-md py-2.5 rounded text-on-surface hover:bg-surface-container font-label text-label-lg" data-design-text-token="label-lg">صفحه اصلی</a>
+        <a href="../melkino-search/MelkinoSearch.html" class="px-gutter-md py-2.5 rounded text-on-surface hover:bg-surface-container font-label text-label-lg" data-design-text-token="label-lg">خرید ملک</a>
+        <a href="../melkino-search/MelkinoSearch.html" class="px-gutter-md py-2.5 rounded text-on-surface hover:bg-surface-container font-label text-label-lg" data-design-text-token="label-lg">رهن و اجاره</a>
+        <a href="../melkino-search/MelkinoSearch.html" class="px-gutter-md py-2.5 rounded text-on-surface hover:bg-surface-container font-label text-label-lg" data-design-text-token="label-lg">پیش‌فروش</a>
+        <a href="../melkino-search/MelkinoSearch.html" class="px-gutter-md py-2.5 rounded text-on-surface hover:bg-surface-container font-label text-label-lg" data-design-text-token="label-lg">مشارکت در ساخت</a>
+        <a href="../melkino-search/MelkinoSearch.html" class="px-gutter-md py-2.5 rounded text-on-surface hover:bg-surface-container font-label text-label-lg" data-design-text-token="label-lg">املاک تجاری</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="create-listing-top" class="flex-1">
+
+    <!-- ===================================================================== -->
+    <!-- BREADCRUMB, PAGE TITLE & STEPPER                                      -->
+    <!-- ===================================================================== -->
+    <section class="bg-surface-container/60 border-b border-outline py-gutter-lg md:py-gutter-xl">
+      <div class="max-w-[1360px] mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-gutter-lg">
+
+        <!-- Breadcrumb -->
+        <nav aria-label="مسیر صفحه" class="flex items-center gap-2 font-label text-label-md text-on-surface-muted">
+          <a href="../melkino-homepage/MelkinoHomepage.html" class="hover:text-primary transition-colors duration-state-change" data-design-text-token="label-md">صفحه اصلی</a>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_left</span>
+          <span class="text-primary font-label text-label-md" data-design-text-token="label-md">ثبت آگهی ملک</span>
+        </nav>
+
+        <!-- Page Heading -->
+        <div class="flex flex-col gap-2 max-w-2xl">
+          <h1 class="font-display text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">آگهی ملک خود را ثبت کنید</h1>
+          <p class="font-body text-body-md md:text-body-lg text-on-surface-muted text-pretty" data-design-text-token="body-lg">با چند مرحله ساده، ملک خود را در معرض دید متقاضیان واقعی قرار دهید.</p>
+        </div>
+
+        <!-- Desktop & Tablet Horizontal Stepper -->
+        <nav aria-label="مراحل ثبت آگهی" class="hidden md:grid grid-cols-6 gap-gutter-sm pt-gutter-sm">
+          <button type="button" data-step-btn="1" class="step-pill flex items-center gap-2.5 p-3 rounded-md border border-primary bg-surface-card text-right transition-colors duration-state-change">
+            <span class="step-num w-7 h-7 rounded-full bg-primary text-on-primary font-label text-label-md tabular-nums flex items-center justify-center shrink-0">۱</span>
+            <span class="font-label text-label-md text-primary leading-snug" data-design-text-token="label-md">نوع معامله</span>
+          </button>
+          <button type="button" data-step-btn="2" class="step-pill flex items-center gap-2.5 p-3 rounded-md border border-outline bg-surface-card/70 text-right transition-colors duration-state-change">
+            <span class="step-num w-7 h-7 rounded-full bg-surface-container text-on-surface-muted font-label text-label-md tabular-nums flex items-center justify-center shrink-0">۲</span>
+            <span class="font-label text-label-md text-on-surface-muted leading-snug" data-design-text-token="label-md">اطلاعات ملک</span>
+          </button>
+          <button type="button" data-step-btn="3" class="step-pill flex items-center gap-2.5 p-3 rounded-md border border-outline bg-surface-card/70 text-right transition-colors duration-state-change">
+            <span class="step-num w-7 h-7 rounded-full bg-surface-container text-on-surface-muted font-label text-label-md tabular-nums flex items-center justify-center shrink-0">۳</span>
+            <span class="font-label text-label-md text-on-surface-muted leading-snug" data-design-text-token="label-md">مشخصات و امکانات</span>
+          </button>
+          <button type="button" data-step-btn="4" class="step-pill flex items-center gap-2.5 p-3 rounded-md border border-outline bg-surface-card/70 text-right transition-colors duration-state-change">
+            <span class="step-num w-7 h-7 rounded-full bg-surface-container text-on-surface-muted font-label text-label-md tabular-nums flex items-center justify-center shrink-0">۴</span>
+            <span class="font-label text-label-md text-on-surface-muted leading-snug" data-design-text-token="label-md">تصاویر و موقعیت</span>
+          </button>
+          <button type="button" data-step-btn="5" class="step-pill flex items-center gap-2.5 p-3 rounded-md border border-outline bg-surface-card/70 text-right transition-colors duration-state-change">
+            <span class="step-num w-7 h-7 rounded-full bg-surface-container text-on-surface-muted font-label text-label-md tabular-nums flex items-center justify-center shrink-0">۵</span>
+            <span class="font-label text-label-md text-on-surface-muted leading-snug" data-design-text-token="label-md">اطلاعات تماس</span>
+          </button>
+          <button type="button" data-step-btn="6" class="step-pill flex items-center gap-2.5 p-3 rounded-md border border-outline bg-surface-card/70 text-right transition-colors duration-state-change">
+            <span class="step-num w-7 h-7 rounded-full bg-surface-container text-on-surface-muted font-label text-label-md tabular-nums flex items-center justify-center shrink-0">۶</span>
+            <span class="font-label text-label-md text-on-surface-muted leading-snug" data-design-text-token="label-md">پیش‌نمایش و انتشار</span>
+          </button>
+        </nav>
+
+        <!-- Mobile Compact Progress Indicator -->
+        <div class="md:hidden bg-surface-card border border-outline rounded-md p-gutter-md flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span id="mobile-step-title" class="font-label text-label-lg text-primary" data-design-text-token="label-lg">نوع معامله</span>
+            <span id="mobile-step-counter" class="font-label text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">مرحله ۱ از ۶</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+            <div id="mobile-progress-bar" class="h-full bg-primary rounded-full transition-colors duration-state-change" style="width: 16.66%;"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN FORM + HELPFUL SIDEBAR                                           -->
+    <!-- ===================================================================== -->
+    <section class="py-gutter-xl md:py-section-sm">
+      <div class="max-w-[1360px] mx-auto px-gutter-md md:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- MAIN FORM AREA (8 columns on desktop) -->
+        <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+
+          <!-- Status Banners (Saved Draft / Validation Error / Submission Error) -->
+          <div id="draft-saved-banner" hidden role="status" class="flex items-center justify-between gap-3 p-gutter-md rounded-md border border-primary bg-primary-container text-primary">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bookmark_added</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">پیش‌نویس آگهی با موفقیت ذخیره شد.</span>
+            </div>
+            <button type="button" id="close-draft-banner" aria-label="بستن پیام" class="text-primary hover:text-on-surface">
+              <span class="material-symbols-outlined text-[18px]">close</span>
+            </button>
+          </div>
+
+          <div id="form-error-banner" hidden role="alert" class="flex items-start gap-2.5 p-gutter-md rounded-md border border-error bg-surface-card text-error">
+            <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+            <p id="form-error-text" class="font-body text-body-md" data-design-text-token="body-md">لطفاً فیلدهای الزامی این مرحله را تکمیل کنید.</p>
+          </div>
+
+          <!-- =============================================================== -->
+          <!-- STEP 1: TRANSACTION TYPE                                        -->
+          <!-- =============================================================== -->
+          <section id="step-1" class="step-panel bg-surface-card border border-outline rounded-lg p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-xl">
+            <div class="border-b border-outline pb-gutter-md">
+              <span class="font-label text-label-md text-on-accent-soft" data-design-text-token="label-md">مرحله ۱ از ۶</span>
+              <h2 class="font-headline text-headline-md text-on-surface mt-1" data-design-text-token="headline-md">چه نوع آگهی می‌خواهید ثبت کنید؟</h2>
+            </div>
+
+            <!-- Transaction Type Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md" role="radiogroup" aria-label="نوع معامله">
+              <button type="button" data-tx="sale" class="tx-card group relative text-right p-gutter-lg rounded-md border-2 border-primary bg-primary-container/50 flex items-start gap-gutter-md transition-colors duration-state-change">
+                <span class="w-11 h-11 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">sell</span>
+                </span>
+                <div class="flex-1">
+                  <span class="font-title text-title-md text-on-surface block" data-design-text-token="title-md">فروش ملک</span>
+                  <span class="font-body text-body-md text-on-surface-muted block mt-1" data-design-text-token="body-md">فروش آپارتمان، ویلا، زمین یا ملک کلنگی</span>
+                </div>
+                <span class="tx-check material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              </button>
+
+              <button type="button" data-tx="rent" class="tx-card group relative text-right p-gutter-lg rounded-md border border-outline bg-surface hover:border-accent flex items-start gap-gutter-md transition-colors duration-state-change">
+                <span class="w-11 h-11 rounded-md bg-surface-container text-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">key</span>
+                </span>
+                <div class="flex-1">
+                  <span class="font-title text-title-md text-on-surface block" data-design-text-token="title-md">رهن و اجاره</span>
+                  <span class="font-body text-body-md text-on-surface-muted block mt-1" data-design-text-token="body-md">اجاره ماهانه یا رهن کامل مسکونی</span>
+                </div>
+                <span class="tx-check hidden material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              </button>
+
+              <button type="button" data-tx="presale" class="tx-card group relative text-right p-gutter-lg rounded-md border border-outline bg-surface hover:border-accent flex items-start gap-gutter-md transition-colors duration-state-change">
+                <span class="w-11 h-11 rounded-md bg-surface-container text-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">apartment</span>
+                </span>
+                <div class="flex-1">
+                  <span class="font-title text-title-md text-on-surface block" data-design-text-token="title-md">پیش‌فروش</span>
+                  <span class="font-body text-body-md text-on-surface-muted block mt-1" data-design-text-token="body-md">پروژه‌های در حال ساخت با زمان تحویل مشخص</span>
+                </div>
+                <span class="tx-check hidden material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              </button>
+
+              <button type="button" data-tx="partnership" class="tx-card group relative text-right p-gutter-lg rounded-md border border-outline bg-surface hover:border-accent flex items-start gap-gutter-md transition-colors duration-state-change">
+                <span class="w-11 h-11 rounded-md bg-surface-container text-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">engineering</span>
+                </span>
+                <div class="flex-1">
+                  <span class="font-title text-title-md text-on-surface block" data-design-text-token="title-md">مشارکت در ساخت</span>
+                  <span class="font-body text-body-md text-on-surface-muted block mt-1" data-design-text-token="body-md">زمین یا ملک کلنگی جهت نوسازی و مشارکت</span>
+                </div>
+                <span class="tx-check hidden material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              </button>
+
+              <button type="button" data-tx="commercial" class="tx-card sm:col-span-2 group relative text-right p-gutter-lg rounded-md border border-outline bg-surface hover:border-accent flex items-start gap-gutter-md transition-colors duration-state-change">
+                <span class="w-11 h-11 rounded-md bg-surface-container text-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">storefront</span>
+                </span>
+                <div class="flex-1">
+                  <span class="font-title text-title-md text-on-surface block" data-design-text-token="title-md">املاک تجاری و اداری</span>
+                  <span class="font-body text-body-md text-on-surface-muted block mt-1" data-design-text-token="body-md">فروش یا اجاره دفتر کار، مغازه و واحد تجاری</span>
+                </div>
+                <span class="tx-check hidden material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              </button>
+            </div>
+
+            <!-- Advertiser Type -->
+            <div class="pt-gutter-md border-t border-outline flex flex-col gap-gutter-sm">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">ثبت آگهی به عنوان:</span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md" role="radiogroup" aria-label="نوع آگهی‌دهنده">
+                <button type="button" data-adv="owner" class="adv-card p-gutter-md rounded-md border-2 border-primary bg-primary-container/50 flex items-center justify-between transition-colors duration-state-change">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">person</span>
+                    <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">مالک</span>
+                  </div>
+                  <span class="adv-check material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">radio_button_checked</span>
+                </button>
+                <button type="button" data-adv="agent" class="adv-card p-gutter-md rounded-md border border-outline bg-surface hover:border-accent flex items-center justify-between transition-colors duration-state-change">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-on-surface-muted text-[22px]" aria-hidden="true">real_estate_agent</span>
+                    <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">مشاور املاک</span>
+                  </div>
+                  <span class="adv-check material-symbols-outlined text-on-surface-muted text-[20px]" aria-hidden="true">radio_button_unchecked</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- =============================================================== -->
+          <!-- STEP 2: PROPERTY INFORMATION                                    -->
+          <!-- =============================================================== -->
+          <section id="step-2" hidden class="step-panel bg-surface-card border border-outline rounded-lg p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="border-b border-outline pb-gutter-md">
+              <span class="font-label text-label-md text-on-accent-soft" data-design-text-token="label-md">مرحله ۲ از ۶</span>
+              <h2 class="font-headline text-headline-md text-on-surface mt-1" data-design-text-token="headline-md">اطلاعات اصلی ملک</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">عنوان آگهی *</span>
+                <input id="prop-title" type="text" value="آپارتمان مدرن ۱۸۰ متری در زعفرانیه" placeholder="مثلاً آپارتمان مدرن ۱۸۰ متری در زعفرانیه" class="w-full bg-surface text-on-surface placeholder:text-soft-gray border border-outline rounded px-gutter-md py-3 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">نوع ملک *</span>
+                <select id="prop-type" class="w-full bg-surface text-on-surface border border-outline rounded px-gutter-md py-3 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                  <option value="آپارتمان" selected>آپارتمان</option>
+                  <option value="خانه و ویلا">خانه و ویلا</option>
+                  <option value="زمین">زمین</option>
+                  <option value="کلنگی">کلنگی</option>
+                  <option value="مغازه">مغازه</option>
+                  <option value="دفتر کار">دفتر کار</option>
+                  <option value="واحد تجاری">واحد تجاری</option>
+                  <option value="سایر">سایر</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">استان *</span>
+                <select id="prop-province" class="w-full bg-surface text-on-surface border border-outline rounded px-gutter-md py-3 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                  <option value="تهران" selected>تهران</option>
+                  <option value="البرز">البرز</option>
+                  <option value="اصفهان">اصفهان</option>
+                  <option value="فارس">فارس</option>
+                  <option value="مازندران">مازندران</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">شهر *</span>
+                <input id="prop-city" type="text" value="تهران" placeholder="نام شهر" class="w-full bg-surface text-on-surface border border-outline rounded px-gutter-md py-3 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">منطقه یا محله *</span>
+                <input id="prop-neighborhood" type="text" value="زعفرانیه" placeholder="مثلاً زعفرانیه، الهیه" class="w-full bg-surface text-on-surface border border-outline rounded px-gutter-md py-3 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </label>
+
+              <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">آدرس تقریبی</span>
+                <input id="prop-approx-address" type="text" value="محدوده خیابان مقدس اردبیلی" placeholder="فقط نام خیابان یا محدوده اصلی (پلاک نمایش داده نمی‌شود)" class="w-full bg-surface text-on-surface placeholder:text-soft-gray border border-outline rounded px-gutter-md py-3 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </label>
+            </div>
+
+            <!-- Dynamic Transaction-Specific Fields -->
+            <div class="pt-gutter-md border-t border-outline">
+              <h3 id="tx-fields-heading" class="font-title text-title-md text-primary mb-gutter-md" data-design-text-token="title-md">شرایط مالی فروش ملک</h3>
+
+              <!-- 1. Sale Fields -->
+              <div id="fields-sale" class="tx-specific grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">قیمت کل (تومان) *</span>
+                  <input id="sale-total-price" type="text" value="۲۸ میلیارد تومان" placeholder="مثلاً ۲۸ میلیارد تومان" class="w-full bg-surface text-on-surface border border-outline rounded px-gutter-md py-3 font-body text-body-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">قیمت هر متر مربع (اختیاری)</span>
+                  <input id="sale-unit-price" type="text" value="۱۵۵.۵ میلیون تومان" placeholder="مثلاً ۱۵۵ میلیون تومان" class="w-full bg-surface text-on-surface border border-outline rounded px-gutter-md py-3 font-body text-body-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                </label>
+              </div>
+
+              <!-- 2. Rent Fields -->
+              <div id="fields-rent" hidden class="tx-specific grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">مبلغ ودیعه (تومان) *</span>
+                  <input id="rent-deposit" type="text" value="۲ میلیارد تومان" placeholder="مثلاً ۲ میلیارد تومان" class="w-full bg-surface text-on-surface border border-outline rounded px-gutter-md py-3 font-body text-body-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">مبلغ اجاره ماهانه (تومان) *</span>
+                  <input id="rent-monthly" type="text" value="۴۵ میلیون تومان" placeholder="مثلاً ۴۵ میلیون تومان یا رهن کامل" class="w-full bg-surface text-on-surface border border-outline rounded px-gutter-md py-3 font-body text-body-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                </label>
+              </div>
+
+              <!-- 3. Presale Fields -->
+              <div id="fields-presale" hidden class="tx-specific grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">قیمت کل یا قیمت توافقی *</span>
+                  <input id="presale-price" type="text" value="۲۲ میلیارد تومان" placeholder="مبلغ کل یا توافقی" class="w-full bg-surface text-on-surface border border-outline rounded px-gutter-md py-3 font-body text-body-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">متراژ (متر مربع) *</span>
+                  <input id="presale-area" type="text" value="۱۶۵" class="w-full bg-surface text-on-surface border border-outline rounded px-gutter-md py-3 font-body text-body-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">زمان تحویل *</span>
+                  <input id="presale-delivery" type="text" value="پاییز ۱۴۰۵" placeholder="مثلاً پاییز ۱۴۰۵" class="w-full bg-surface text-on-surface border border-outline rounded px-gutter-md py-3 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">درصد پیشرفت پروژه</span>
+                  <input id="presale-progress" type="text" value="۷۰٪" placeholder="مثلاً ۷۰٪" class="w-full bg-surface text-on-surface border border-outline rounded px-gutter-md py-3 font-body text-body-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                </label>
+              </div>
+
+              <!-- 4. Partnership Fields -->
+              <div id="fields-partnership" hidden class="tx-specific grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">نوع زمین *</span>
+                  <input id="part-land-type" type="text" value="مسکونی جنوبی" class="w-full bg-surface text-on-surface border border-outline rounded px-gutter-md py-3 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">متراژ زمین (متر مربع) *</span>
+                  <input id="part-area" type="text" value="۴۵۰" class="w-full bg-surface text-on-surface border border-outline rounded px-gutter-md py-3 font-body text-body-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">عرض گذر (متر) *</span>
+                  <input id="part-street" type="text" value="۱۲" class="w-full bg-surface text-on-surface border border-outline rounded px-gutter-md py-3 font-body text-body-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">تعداد طبقات مورد توافق (اختیاری)</span>
+                  <input id="part-floors" type="text" value="۶ طبقه" class="w-full bg-surface text-on-surface border border-outline rounded px-gutter-md py-3 font-body text-body-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                </label>
+                <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">توضیحات شرایط مشارکت</span>
+                  <textarea id="part-terms" rows="3" placeholder="شرایط درصد مشارکت، بلاعوض و زمان اجرا..." class="w-full bg-surface text-on-surface border border-outline rounded px-gutter-md py-3 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"></textarea>
+                </label>
+              </div>
+
+              <!-- 5. Commercial Fields -->
+              <div id="fields-commercial" hidden class="tx-specific grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">نوع کاربری *</span>
+                  <input id="comm-usage" type="text" value="اداری / دفتر کار" class="w-full bg-surface text-on-surface border border-outline rounded px-gutter-md py-3 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">متراژ (متر مربع) *</span>
+                  <input id="comm-area" type="text" value="۱۱۰" class="w-full bg-surface text-on-surface border border-outline rounded px-gutter-md py-3 font-body text-body-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">قیمت یا شرایط اجاره *</span>
+                  <input id="comm-price" type="text" value="۱۸ میلیارد تومان" class="w-full bg-surface text-on-surface border border-outline rounded px-gutter-md py-3 font-body text-body-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">موقعیت تجاری</span>
+                  <input id="comm-location" type="text" value="بر خیابان اصلی" class="w-full bg-surface text-on-surface border border-outline rounded px-gutter-md py-3 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <!-- =============================================================== -->
+          <!-- STEP 3: PROPERTY SPECIFICATIONS                                 -->
+          <!-- =============================================================== -->
+          <section id="step-3" hidden class="step-panel bg-surface-card border border-outline rounded-lg p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="border-b border-outline pb-gutter-md">
+              <span class="font-label text-label-md text-on-accent-soft" data-design-text-token="label-md">مرحله ۳ از ۶</span>
+              <h2 class="font-headline text-headline-md text-on-surface mt-1" data-design-text-token="headline-md">مشخصات و امکانات ملک</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">متراژ (متر مربع) *</span>
+                <input id="spec-area" type="text" value="۱۸۰" class="w-full bg-surface text-on-surface border border-outline rounded px-gutter-md py-3 font-body text-body-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">تعداد اتاق خواب</span>
+                <select id="spec-rooms" class="w-full bg-surface text-on-surface border border-outline rounded px-gutter-md py-3 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                  <option value="۱ خواب">۱ خواب</option>
+                  <option value="۲ خواب">۲ خواب</option>
+                  <option value="۳ خواب" selected>۳ خواب</option>
+                  <option value="۴ خواب">۴ خواب</option>
+                  <option value="۵+ خواب">۵+ خواب</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">تعداد سرویس بهداشتی</span>
+                <select id="spec-baths" class="w-full bg-surface text-on-surface border border-outline rounded px-gutter-md py-3 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                  <option value="۱">۱</option>
+                  <option value="۲" selected>۲</option>
+                  <option value="۳">۳</option>
+                  <option value="۴+">۴+</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">طبقه</span>
+                <input id="spec-floor" type="text" value="۵" class="w-full bg-surface text-on-surface border border-outline rounded px-gutter-md py-3 font-body text-body-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">تعداد کل طبقات ساختمان</span>
+                <input id="spec-total-floors" type="text" value="۸" class="w-full bg-surface text-on-surface border border-outline rounded px-gutter-md py-3 font-body text-body-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">سال ساخت</span>
+                <input id="spec-year" type="text" value="۱۴۰۳" class="w-full bg-surface text-on-surface border border-outline rounded px-gutter-md py-3 font-body text-body-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </label>
+              <label class="sm:col-span-2 md:col-span-1 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">تعداد واحدهای ساختمان</span>
+                <input id="spec-units" type="text" value="۱۶" class="w-full bg-surface text-on-surface border border-outline rounded px-gutter-md py-3 font-body text-body-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </label>
+            </div>
+
+            <!-- Amenities Checklist -->
+            <div class="pt-gutter-md border-t border-outline">
+              <h3 class="font-title text-title-md text-on-surface mb-gutter-md" data-design-text-token="title-md">امکانات و ویژگی‌ها</h3>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-sm">
+                <label class="flex items-center gap-2.5 p-2.5 rounded border border-outline bg-surface hover:border-primary cursor-pointer">
+                  <input type="checkbox" checked value="پارکینگ" class="amenity-cb rounded-sm border-outline-strong text-primary focus:ring-accent">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">پارکینگ</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-2.5 rounded border border-outline bg-surface hover:border-primary cursor-pointer">
+                  <input type="checkbox" checked value="آسانسور" class="amenity-cb rounded-sm border-outline-strong text-primary focus:ring-accent">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">آسانسور</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-2.5 rounded border border-outline bg-surface hover:border-primary cursor-pointer">
+                  <input type="checkbox" checked value="انباری" class="amenity-cb rounded-sm border-outline-strong text-primary focus:ring-accent">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">انباری</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-2.5 rounded border border-outline bg-surface hover:border-primary cursor-pointer">
+                  <input type="checkbox" checked value="بالکن" class="amenity-cb rounded-sm border-outline-strong text-primary focus:ring-accent">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">بالکن</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-2.5 rounded border border-outline bg-surface hover:border-primary cursor-pointer">
+                  <input type="checkbox" value="تراس" class="amenity-cb rounded-sm border-outline-strong text-primary focus:ring-accent">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">تراس</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-2.5 rounded border border-outline bg-surface hover:border-primary cursor-pointer">
+                  <input type="checkbox" value="استخر" class="amenity-cb rounded-sm border-outline-strong text-primary focus:ring-accent">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">استخر</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-2.5 rounded border border-outline bg-surface hover:border-primary cursor-pointer">
+                  <input type="checkbox" value="سونا" class="amenity-cb rounded-sm border-outline-strong text-primary focus:ring-accent">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">سونا</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-2.5 rounded border border-outline bg-surface hover:border-primary cursor-pointer">
+                  <input type="checkbox" value="جکوزی" class="amenity-cb rounded-sm border-outline-strong text-primary focus:ring-accent">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">جکوزی</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-2.5 rounded border border-outline bg-surface hover:border-primary cursor-pointer">
+                  <input type="checkbox" value="سالن ورزشی" class="amenity-cb rounded-sm border-outline-strong text-primary focus:ring-accent">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">سالن ورزشی</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-2.5 rounded border border-outline bg-surface hover:border-primary cursor-pointer">
+                  <input type="checkbox" checked value="لابی" class="amenity-cb rounded-sm border-outline-strong text-primary focus:ring-accent">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">لابی</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-2.5 rounded border border-outline bg-surface hover:border-primary cursor-pointer">
+                  <input type="checkbox" checked value="نگهبانی" class="amenity-cb rounded-sm border-outline-strong text-primary focus:ring-accent">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">نگهبانی</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-2.5 rounded border border-outline bg-surface hover:border-primary cursor-pointer">
+                  <input type="checkbox" checked value="دوربین مداربسته" class="amenity-cb rounded-sm border-outline-strong text-primary focus:ring-accent">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">دوربین مداربسته</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-2.5 rounded border border-outline bg-surface hover:border-primary cursor-pointer">
+                  <input type="checkbox" checked value="سیستم سرمایش و گرمایش" class="amenity-cb rounded-sm border-outline-strong text-primary focus:ring-accent">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">سیستم سرمایش و گرمایش</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-2.5 rounded border border-outline bg-surface hover:border-primary cursor-pointer">
+                  <input type="checkbox" value="هوشمندسازی ساختمان" class="amenity-cb rounded-sm border-outline-strong text-primary focus:ring-accent">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">هوشمندسازی ساختمان</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-2.5 rounded border border-outline bg-surface hover:border-primary cursor-pointer">
+                  <input type="checkbox" value="روف گاردن" class="amenity-cb rounded-sm border-outline-strong text-primary focus:ring-accent">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">روف گاردن</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Additional Description -->
+            <label class="pt-gutter-md border-t border-outline flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">توضیحات تکمیلی ملک</span>
+              <textarea id="prop-description" rows="4" placeholder="ویژگی‌های معماری، نورگیری، متریال داخلی و دسترسی‌های ملک را شرح دهید..." class="w-full bg-surface text-on-surface placeholder:text-soft-gray border border-outline rounded px-gutter-md py-3 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">این واحد در یکی از موقعیت‌های مطلوب زعفرانیه قرار گرفته و با طراحی مدرن، نورگیری دوطرفه و متریال باکیفیت، گزینه‌ای مناسب برای سکونت آرام است.</textarea>
+            </label>
+          </section>
+
+          <!-- =============================================================== -->
+          <!-- STEP 4: PHOTOS AND LOCATION                                     -->
+          <!-- =============================================================== -->
+          <section id="step-4" hidden class="step-panel bg-surface-card border border-outline rounded-lg p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-xl">
+            <div class="border-b border-outline pb-gutter-md">
+              <span class="font-label text-label-md text-on-accent-soft" data-design-text-token="label-md">مرحله ۴ از ۶</span>
+              <h2 class="font-headline text-headline-md text-on-surface mt-1" data-design-text-token="headline-md">تصاویر و موقعیت ملک</h2>
+            </div>
+
+            <!-- Photo Upload Area -->
+            <div class="flex flex-col gap-gutter-md">
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">تصاویر باکیفیت، شانس دیده‌شدن آگهی شما را افزایش می‌دهند.</p>
+
+              <div id="dropzone" class="border-2 border-dashed border-outline-strong hover:border-primary rounded-lg bg-surface p-gutter-xl text-center flex flex-col items-center gap-gutter-sm transition-colors duration-state-change">
+                <span class="w-12 h-12 rounded-full bg-primary-container text-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add_photo_alternate</span>
+                </span>
+                <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">تصاویر ملک را اینجا بکشید و رها کنید</p>
+                <p class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">فرمت‌های مجاز: JPG و PNG — حداکثر ۵ مگابایت برای هر تصویر (حداکثر ۱۲ تصویر)</p>
+                <div class="flex flex-wrap items-center justify-center gap-gutter-sm mt-2">
+                  <label class="cursor-pointer inline-flex items-center gap-2 px-gutter-lg py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+                    <span data-design-text-token="label-lg">انتخاب تصاویر</span>
+                    <input id="photo-file-input" type="file" accept="image/jpeg,image/png" multiple class="sr-only">
+                  </label>
+                </div>
+              </div>
+
+              <!-- Uploading State & Upload Error -->
+              <div id="upload-progress-banner" hidden class="flex items-center gap-3 p-3 rounded border border-outline bg-surface-container">
+                <span class="material-symbols-outlined text-primary text-[20px] animate-spin-slow" aria-hidden="true">progress_activity</span>
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">در حال بارگذاری تصویر...</span>
+              </div>
+              <div id="upload-error-banner" hidden role="alert" class="flex items-center gap-2.5 p-3 rounded border border-error bg-surface text-error">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">error</span>
+                <span class="font-body text-body-md" data-design-text-token="body-md">خطا در بارگذاری فایل: فرمت تصویر مجاز نیست یا حجم فایل بیش از ۵ مگابایت است.</span>
+              </div>
+
+              <!-- Uploaded Thumbnails Grid -->
+              <div id="photo-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-md">
+                <!-- Populated dynamically by script -->
+              </div>
+            </div>
+
+            <!-- Location & Map Section -->
+            <div class="pt-gutter-md border-t border-outline flex flex-col gap-gutter-md">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">موقعیت روی نقشه</h3>
+                  <p class="font-body text-body-md text-on-surface-muted mt-0.5" data-design-text-token="body-md">محدوده تقریبی ملک را روی نقشه مشخص کنید. آدرس دقیق پلاک نمایش داده نمی‌شود.</p>
+                </div>
+                <button id="btn-pick-map" type="button" class="inline-flex items-center gap-2 px-gutter-md py-2 rounded border border-primary bg-surface text-primary hover:bg-primary-container font-label text-label-md transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">my_location</span>
+                  <span data-design-text-token="label-md">انتخاب موقعیت روی نقشه</span>
+                </button>
+              </div>
+
+              <div class="relative h-60 rounded-md overflow-hidden border border-outline bg-surface-container">
+                <svg viewBox="0 0 720 240" class="w-full h-full object-cover" aria-hidden="true">
+                  <rect width="720" height="240" fill="#F1EEE7"></rect>
+                  <rect x="65" y="30" width="130" height="65" rx="10" fill="#DCE6E2"></rect>
+                  <path d="M0 105 Q 260 90, 720 125" stroke="#FAFAF7" stroke-width="14" fill="none"></path>
+                  <path d="M220 0 Q 235 120, 210 240" stroke="#FAFAF7" stroke-width="12" fill="none"></path>
+                  <path d="M480 0 Q 460 120, 495 240" stroke="#FAFAF7" stroke-width="10" fill="none"></path>
+                  <circle cx="360" cy="118" r="50" fill="#173A35" fill-opacity="0.12" stroke="#173A35" stroke-width="1.5" stroke-dasharray="4 4"></circle>
+                  <circle cx="360" cy="110" r="10" fill="#173A35" stroke="#FAFAF7" stroke-width="2.5"></circle>
+                  <text id="map-pin-label" x="360" y="140" text-anchor="middle" fill="#173A35" font-size="13" font-weight="700" font-family="Vazirmatn">محدوده زعفرانیه</text>
+                </svg>
+              </div>
+            </div>
+          </section>
+
+          <!-- =============================================================== -->
+          <!-- STEP 5: CONTACT INFORMATION                                     -->
+          <!-- =============================================================== -->
+          <section id="step-5" hidden class="step-panel bg-surface-card border border-outline rounded-lg p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="border-b border-outline pb-gutter-md">
+              <span class="font-label text-label-md text-on-accent-soft" data-design-text-token="label-md">مرحله ۵ از ۶</span>
+              <h2 class="font-headline text-headline-md text-on-surface mt-1" data-design-text-token="headline-md">اطلاعات تماس آگهی‌دهنده</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">نام و نام خانوادگی *</span>
+                <input id="contact-name" type="text" value="امیرحسین رضایی" class="w-full bg-surface text-on-surface border border-outline rounded px-gutter-md py-3 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">شماره موبایل *</span>
+                <input id="contact-phone" type="tel" dir="ltr" value="۰۹۱۲۳۴۵۶۷۸۹" class="w-full bg-surface text-on-surface border border-outline rounded px-gutter-md py-3 font-body text-body-md text-right tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">شماره تماس دوم (اختیاری)</span>
+                <input id="contact-phone-2" type="tel" dir="ltr" placeholder="۰۲۱-۰۰۰۰۰۰۰۰" class="w-full bg-surface text-on-surface placeholder:text-soft-gray border border-outline rounded px-gutter-md py-3 font-body text-body-md text-right tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </label>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">نوع آگهی‌دهنده</span>
+                <div class="px-gutter-md py-3 rounded border border-outline bg-surface-container font-body text-body-md text-on-surface" id="contact-adv-display">مالک</div>
+              </div>
+            </div>
+
+            <!-- Agent Optional Fields -->
+            <div id="agent-extra-fields" hidden class="pt-gutter-md border-t border-outline grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">نام بنگاه املاک</span>
+                <input id="agent-agency" type="text" placeholder="مثلاً دپارتمان املاک نیاوران" class="w-full bg-surface text-on-surface border border-outline rounded px-gutter-md py-3 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">نام مشاور</span>
+                <input id="agent-advisor" type="text" placeholder="نام مشاور مسئول" class="w-full bg-surface text-on-surface border border-outline rounded px-gutter-md py-3 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </label>
+              <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">آدرس دفتر</span>
+                <input id="agent-office-address" type="text" placeholder="نشانی دفتر املاک" class="w-full bg-surface text-on-surface border border-outline rounded px-gutter-md py-3 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </label>
+            </div>
+
+            <!-- Contact Preferences -->
+            <div class="pt-gutter-md border-t border-outline flex flex-col gap-gutter-sm">
+              <label class="inline-flex items-center gap-2.5 cursor-pointer">
+                <input type="checkbox" checked class="w-4 h-4 rounded-sm border-outline-strong text-primary focus:ring-accent">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">نمایش شماره تماس در آگهی</span>
+              </label>
+              <label class="inline-flex items-center gap-2.5 cursor-pointer">
+                <input type="checkbox" checked class="w-4 h-4 rounded-sm border-outline-strong text-primary focus:ring-accent">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">امکان ارسال پیام از طریق ملکینو</span>
+              </label>
+            </div>
+
+            <div class="p-gutter-md rounded bg-surface-container border border-outline flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5" aria-hidden="true">verified_user</span>
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">شماره تماس شما تنها به متقاضیان واقعی در صفحه آگهی نمایش داده می‌شود و امکان مدیریت آن در هر زمان وجود دارد.</p>
+            </div>
+          </section>
+
+          <!-- =============================================================== -->
+          <!-- STEP 6: PREVIEW AND PUBLISH                                     -->
+          <!-- =============================================================== -->
+          <section id="step-6" hidden class="step-panel bg-surface-card border border-outline rounded-lg p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-xl">
+            <div class="border-b border-outline pb-gutter-md">
+              <span class="font-label text-label-md text-on-accent-soft" data-design-text-token="label-md">مرحله ۶ از ۶</span>
+              <h2 class="font-headline text-headline-md text-on-surface mt-1" data-design-text-token="headline-md">پیش‌نمایش آگهی شما</h2>
+            </div>
+
+            <!-- Realistic Listing Card Preview (Search Results Card Style) -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-start">
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="md:col-span-6 bg-surface-card border border-outline rounded-md overflow-hidden flex flex-col justify-between">
+                <div>
+                  <div class="relative aspect-[4/3] overflow-hidden bg-surface-container">
+                    <img id="preview-cover-img" src="images/image_1.png" alt="تصویر کاور آگهی" class="w-full h-full object-cover">
+                    <span id="preview-tx-badge" class="absolute top-3 right-3 inline-flex items-center px-3 py-1 rounded-full bg-accent text-on-accent font-label text-label-md" data-design-text-token="label-md">فروش ملک</span>
+                    <span id="preview-photo-count" class="absolute bottom-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded bg-on-surface/80 text-surface font-label text-label-md tabular-nums" data-design-text-token="label-md">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">photo_camera</span>
+                      ۳ تصویر
+                    </span>
+                  </div>
+                  <header class="p-gutter-md pb-gutter-xs">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                      <span id="preview-location" class="font-body text-body-md text-on-surface-muted flex items-center gap-1" data-design-text-token="body-md">
+                        <span class="material-symbols-outlined text-[16px] text-on-accent-soft" aria-hidden="true">location_on</span>
+                        تهران، زعفرانیه
+                      </span>
+                      <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">پیش‌نمایش</span>
+                    </div>
+                    <h3 id="preview-title" class="font-title text-title-lg text-on-surface-card" data-design-text-token="title-lg">آپارتمان مدرن ۱۸۰ متری در زعفرانیه</h3>
+                  </header>
+                  <div class="px-gutter-md pb-gutter-md">
+                    <div id="preview-specs" class="flex flex-wrap items-center gap-gutter-sm text-on-surface-muted font-body text-body-md tabular-nums pt-gutter-xs border-t border-outline" data-design-text-token="body-md">
+                      <span>۱۸۰ متر</span>
+                      <span aria-hidden="true">•</span>
+                      <span>۳ خواب</span>
+                      <span aria-hidden="true">•</span>
+                      <span>ساخت ۱۴۰۳</span>
+                    </div>
+                  </div>
+                </div>
+                <footer class="px-gutter-md py-gutter-sm bg-surface border-t border-outline flex items-center justify-between gap-gutter-sm">
+                  <span id="preview-price" class="font-title text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">۲۸ میلیارد تومان</span>
+                  <span class="font-label text-label-lg text-primary" data-design-text-token="label-lg">مشاهده جزئیات</span>
+                </footer>
+              </article>
+
+              <!-- Section Quick Edit Summary -->
+              <div class="md:col-span-6 flex flex-col gap-gutter-sm">
+                <div class="p-gutter-md rounded border border-outline bg-surface flex items-center justify-between gap-2">
+                  <div>
+                    <span class="font-label text-label-md text-on-surface-muted block">نوع معامله و اطلاعات اصلی</span>
+                    <span id="edit-summary-tx" class="font-title text-title-md text-on-surface">فروش ملک • آپارتمان</span>
+                  </div>
+                  <button type="button" data-jump-step="2" class="font-label text-label-md text-primary hover:text-on-accent-soft underline underline-offset-4">ویرایش</button>
+                </div>
+                <div class="p-gutter-md rounded border border-outline bg-surface flex items-center justify-between gap-2">
+                  <div>
+                    <span class="font-label text-label-md text-on-surface-muted block">امکانات انتخاب‌شده</span>
+                    <span id="edit-summary-amenities" class="font-body text-body-md text-on-surface">پارکینگ، آسانسور، انباری، بالکن، لابی</span>
+                  </div>
+                  <button type="button" data-jump-step="3" class="font-label text-label-md text-primary hover:text-on-accent-soft underline underline-offset-4">ویرایش</button>
+                </div>
+                <div class="p-gutter-md rounded border border-outline bg-surface flex items-center justify-between gap-2">
+                  <div>
+                    <span class="font-label text-label-md text-on-surface-muted block">تصاویر و موقعیت مکانی</span>
+                    <span id="edit-summary-media" class="font-body text-body-md text-on-surface tabular-nums">۳ تصویر • تهران، زعفرانیه</span>
+                  </div>
+                  <button type="button" data-jump-step="4" class="font-label text-label-md text-primary hover:text-on-accent-soft underline underline-offset-4">ویرایش</button>
+                </div>
+                <div class="p-gutter-md rounded border border-outline bg-surface flex items-center justify-between gap-2">
+                  <div>
+                    <span class="font-label text-label-md text-on-surface-muted block">اطلاعات آگهی‌دهنده</span>
+                    <span id="edit-summary-contact" class="font-body text-body-md text-on-surface tabular-nums">امیرحسین رضایی (مالک) • ۰۹۱۲۳۴۵۶۷۸۹</span>
+                  </div>
+                  <button type="button" data-jump-step="5" class="font-label text-label-md text-primary hover:text-on-accent-soft underline underline-offset-4">ویرایش</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Verification & Publish Actions -->
+            <div class="pt-gutter-md border-t border-outline flex flex-col gap-gutter-md">
+              <label class="inline-flex items-start gap-2.5 cursor-pointer">
+                <input id="confirm-accuracy" type="checkbox" class="mt-0.5 w-4 h-4 rounded-sm border-outline-strong text-primary focus:ring-accent">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">اطلاعات واردشده را بررسی کرده‌ام و صحت آن‌ها را تأیید می‌کنم.</span>
+              </label>
+
+              <p class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">آگهی شما پس از ثبت نهایی، پیش از انتشار عمومی توسط کارشناسان ملکینو بررسی خواهد شد.</p>
+
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <button id="btn-final-submit" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 bg-primary text-on-primary hover:bg-primary-hover px-gutter-xl py-3 rounded font-label text-label-lg transition-colors duration-state-change">
+                  <span class="btn-spinner hidden material-symbols-outlined text-[20px] animate-spin-slow" aria-hidden="true">progress_activity</span>
+                  <span class="btn-label" data-design-text-token="label-lg">ثبت نهایی آگهی</span>
+                </button>
+                <button id="btn-save-draft" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 bg-surface text-primary border border-outline hover:border-primary px-gutter-lg py-3 rounded font-label text-label-lg transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">ذخیره پیش‌نویس</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- =============================================================== -->
+          <!-- SUCCESSFUL SUBMISSION STATE                                     -->
+          <!-- =============================================================== -->
+          <section id="step-success" hidden aria-live="polite" class="bg-surface-card border border-outline rounded-lg p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+            <div class="w-16 h-16 rounded-full bg-primary-container text-primary border border-accent flex items-center justify-center">
+              <span class="material-symbols-outlined text-[32px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+            </div>
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">آگهی شما با موفقیت ثبت شد</h2>
+            <p class="font-body text-body-md text-on-surface-muted max-w-md text-pretty" data-design-text-token="body-md">آگهی شما در صف بررسی قرار گرفت و پس از تأیید، در ملکینو منتشر خواهد شد. کد پیگیری: <span class="font-label text-primary tabular-nums">MLK-۱۴۰۴۹۲</span></p>
+            <div class="flex flex-wrap items-center justify-center gap-gutter-sm mt-2">
+              <a href="../melkino-property-details/MelkinoPropertyDetails.html" class="px-gutter-lg py-3 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">مشاهده صفحه آگهی نمونه</a>
+              <a href="../melkino-homepage/MelkinoHomepage.html" class="px-gutter-lg py-3 rounded border border-outline bg-surface text-primary hover:border-primary font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">بازگشت به صفحه اصلی</a>
+            </div>
+          </section>
+
+          <!-- Desktop Step Navigation Controls -->
+          <div id="step-controls-wrapper">
+            <div id="desktop-step-controls" class="hidden lg:flex items-center justify-between gap-gutter-md pt-2">
+              <button id="btn-prev-desktop" type="button" disabled class="inline-flex items-center gap-2 px-gutter-lg py-3 rounded border border-outline bg-surface-card text-on-surface hover:border-primary disabled:opacity-40 disabled:cursor-not-allowed font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                <span data-design-text-token="label-lg">مرحله قبل</span>
+              </button>
+              <button id="btn-next-desktop" type="button" class="inline-flex items-center gap-2 px-gutter-xl py-3 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">مرحله بعد</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- HELPFUL SIDE PANEL (4 columns on desktop) -->
+        <aside class="lg:col-span-4 flex flex-col gap-gutter-lg lg:sticky lg:top-24">
+
+          <!-- Guide Tips Card -->
+          <div class="bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">lightbulb</span>
+              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">راهنمای ثبت آگهی بهتر</h2>
+            </div>
+            <ul class="flex flex-col gap-gutter-sm">
+              <li class="flex items-start gap-2.5 font-body text-body-md text-on-surface" data-design-text-token="body-md">
+                <span class="material-symbols-outlined text-on-accent-soft text-[18px] shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                <span>عنوان دقیق و جذاب انتخاب کنید.</span>
+              </li>
+              <li class="flex items-start gap-2.5 font-body text-body-md text-on-surface" data-design-text-token="body-md">
+                <span class="material-symbols-outlined text-on-accent-soft text-[18px] shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                <span>تصاویر واقعی و باکیفیت بارگذاری کنید.</span>
+              </li>
+              <li class="flex items-start gap-2.5 font-body text-body-md text-on-surface" data-design-text-token="body-md">
+                <span class="material-symbols-outlined text-on-accent-soft text-[18px] shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                <span>مشخصات ملک را کامل وارد کنید.</span>
+              </li>
+              <li class="flex items-start gap-2.5 font-body text-body-md text-on-surface" data-design-text-token="body-md">
+                <span class="material-symbols-outlined text-on-accent-soft text-[18px] shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                <span>قیمت و شرایط معامله را شفاف بنویسید.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Compact Progress Summary -->
+          <div class="bg-surface-card border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-on-surface pb-2 border-b border-outline" data-design-text-token="title-md">خلاصه وضعیت آگهی</h3>
+            <div class="flex items-center justify-between py-1">
+              <span class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">نوع معامله</span>
+              <span id="sidebar-tx" class="font-label text-label-lg text-primary" data-design-text-token="label-lg">فروش ملک</span>
+            </div>
+            <div class="flex items-center justify-between py-1">
+              <span class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">آگهی‌دهنده</span>
+              <span id="sidebar-adv" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">مالک</span>
+            </div>
+            <div class="flex items-center justify-between py-1">
+              <span class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">محدوده</span>
+              <span id="sidebar-loc" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">تهران، زعفرانیه</span>
+            </div>
+            <div class="flex items-center justify-between py-1">
+              <span class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">تصاویر</span>
+              <span id="sidebar-photos" class="font-label text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">۳ تصویر</span>
+            </div>
+          </div>
+
+        </aside>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Sticky Bottom Navigation -->
+  <div id="mobile-step-controls" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-surface border-t border-outline px-gutter-md py-3 flex items-center gap-gutter-sm">
+    <button id="btn-prev-mobile" type="button" disabled class="px-gutter-md py-2.5 rounded border border-outline bg-surface-card text-on-surface disabled:opacity-40 font-label text-label-lg">
+      <span data-design-text-token="label-lg">مرحله قبل</span>
+    </button>
+    <button id="btn-next-mobile" type="button" class="flex-1 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg">
+      <span data-design-text-token="label-lg">مرحله بعد</span>
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER (Consistent with MELKINO Shell)                                -->
+  <!-- ===================================================================== -->
+  <footer class="bg-surface-container border-t border-outline pt-section-sm pb-gutter-xl">
+    <div class="max-w-[1360px] mx-auto px-gutter-md md:px-gutter-xl">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter-xl pb-section-sm border-b border-outline">
+        <div class="lg:col-span-4 flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-3">
+            <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="2" y="2" width="36" height="36" rx="8" fill="#173A35"></rect>
+              <path d="M11 28V16L20 10L29 16V28" stroke="#FAFAF7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M16 28V21H24V28" stroke="#B58A54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <div>
+              <span class="font-headline text-title-lg text-primary block leading-none" data-design-text-token="title-lg">ملکینو | MELKINO</span>
+              <span class="font-label text-label-md text-on-accent-soft block mt-1" data-design-text-token="label-md">ملکینو — خانه‌ای برای انتخاب بهتر</span>
+            </div>
+          </div>
+          <p class="font-body text-body-md text-on-surface-muted max-w-sm" data-design-text-token="body-md">
+            ملکینو بستری برای جستجو، معرفی و بررسی فرصت‌های خرید، فروش و اجاره ملک.
+          </p>
+        </div>
+
+        <div class="lg:col-span-2 flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-md text-on-surface-container" data-design-text-token="title-md">دسترسی سریع</h3>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-on-surface-muted">
+            <li><a href="../melkino-homepage/MelkinoHomepage.html" class="hover:text-primary transition-colors duration-state-change">درباره ملکینو</a></li>
+            <li><a href="../melkino-homepage/MelkinoHomepage.html" class="hover:text-primary transition-colors duration-state-change">تماس با ما</a></li>
+            <li><a href="../melkino-homepage/MelkinoHomepage.html" class="hover:text-primary transition-colors duration-state-change">قوانین و مقررات</a></li>
+            <li><a href="../melkino-homepage/MelkinoHomepage.html" class="hover:text-primary transition-colors duration-state-change">حریم خصوصی</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-md text-on-surface-container" data-design-text-token="title-md">دسته‌بندی املاک</h3>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-on-surface-muted">
+            <li><a href="../melkino-search/MelkinoSearch.html" class="hover:text-primary transition-colors duration-state-change">خرید آپارتمان</a></li>
+            <li><a href="../melkino-search/MelkinoSearch.html" class="hover:text-primary transition-colors duration-state-change">خرید ویلا</a></li>
+            <li><a href="../melkino-search/MelkinoSearch.html" class="hover:text-primary transition-colors duration-state-change">رهن و اجاره</a></li>
+            <li><a href="../melkino-search/MelkinoSearch.html" class="hover:text-primary transition-colors duration-state-change">املاک تجاری</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-md text-on-surface-container" data-design-text-token="title-md">اطلاعات تماس</h3>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-on-surface-muted">
+            <li class="flex items-center gap-2 tabular-nums">
+              <span class="material-symbols-outlined text-on-accent-soft text-[18px]" aria-hidden="true">call</span>
+              <span>۰۲۱-۰۰۰۰۰۰۰۰ (شماره نمونه)</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-on-accent-soft text-[18px]" aria-hidden="true">mail</span>
+              <span>info@melkino.example</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-on-surface-muted font-body text-body-md">
+        <p data-design-text-token="body-md">تمامی حقوق این وب‌سایت متعلق به ملکینو است.</p>
+        <p class="font-label text-label-md text-on-accent-soft" data-design-text-token="label-md">MELKINO • ۱۴۰۴</p>
+      </div>
+    </div>
+  </footer>
+
+  <script data-stitch-original-script="1920426d59e7ac22===../../images/detail_living.jpg|||7d28beccf3270999===../../images/detail_kitchen.jpg|||1bd4d47d142800eb===../../images/detail_bedroom.jpg|||45bae3fc7082f434===../../images/detail_balcony.jpg">
+    (function () {
+      // Mobile nav toggle
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var mobileNav = document.getElementById('mobile-nav');
+      if (menuBtn && mobileNav) {
+        menuBtn.addEventListener('click', function () {
+          var isHidden = mobileNav.hasAttribute('hidden');
+          if (isHidden) {
+            mobileNav.removeAttribute('hidden');
+            menuBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            mobileNav.setAttribute('hidden', '');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var currentStep = 1;
+      var selectedTx = 'sale';
+      var selectedAdv = 'owner';
+
+      var txLabels = {
+        sale: 'فروش ملک',
+        rent: 'رهن و اجاره',
+        presale: 'پیش‌فروش',
+        partnership: 'مشارکت در ساخت',
+        commercial: 'املاک تجاری و اداری'
+      };
+      var txHeadings = {
+        sale: 'شرایط مالی فروش ملک',
+        rent: 'شرایط رهن و اجاره',
+        presale: 'شرایط پیش‌فروش پروژه',
+        partnership: 'مشخصات و شرایط مشارکت در ساخت',
+        commercial: 'مشخصات ملک تجاری و اداری'
+      };
+      var stepTitles = [
+        'نوع معامله',
+        'اطلاعات ملک',
+        'مشخصات و امکانات',
+        'تصاویر و موقعیت',
+        'اطلاعات تماس',
+        'پیش‌نمایش و انتشار'
+      ];
+      var persianDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+      function toFa(n) {
+        return String(n).replace(/\d/g, function (d) { return persianDigits[Number(d)]; });
+      }
+
+      var photos = [
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrBAOrXhSK9MCfnJkmzdEmNmpZRy6JqduccIbHsbDmjB8yfM9oShk5iDFQaD6GvbidF2QO3Nz5EX3ddzO3S4r-04fIR4MyJQQubtLqrcPC8tCAl1gJY5xddc203HMNDAmj__rB_Q63AGkAKb-SPIgEqOcAS-aPgTi6SwA6GPVCaco47y2RpsOVQW2lXfcGLR-EqLaoKGZJ3uCkE663uHdN7TZpEabUqubMZYtWbVBGnTBpA5ACJuVj-G', label: 'پذیرایی اصلی' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrDUC4mieMstfGuR6DyxT0xvWuymM3CjNkwB5R-rH2SrWyMgIY3D6wkcRjuUpeSgy1v0_EpeCfOPHFX2TXqz6g9LFPy0h2EjPESZShDL-M6pvyY7uZwdO6QgCUJthF5UeE0gWvr667K5XPK4LFq7DvJ4YHqI2fNhb7bba1Wpca1ldIZXE0LPM5hu3hlxaTtlPENy3-luVgSQoJQfP1_pNPDfwQHaPqZ6vbyi1fNnigwaEk1ORaJKGePCDg', label: 'آشپزخانه مدرن' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrDtbs1eXLP2feEKm46-6CZR1d_g2HlaFlVGCC0E8Do3phBMf_OsLx4EkR_L4LW3iBiF2RnbDUyD7URC9jW9MCCazMQLZ1DO6iOXfUDGjQ4EVEHrsNAUouC_1p7aggjkvSl_OKcDIOzN_ExgYGFCnARWoojzFZqgWSI4oszmUlaIv3FBb20VG86n4ScIoJpzuVxXrDP1XoZvzr6KV0Ox1k2kbCebFOqdvSoqcO4rRydbZ5rxRhRLbZ-08A', label: 'اتاق خواب مستر' }
+      ];
+      var coverIndex = 0;
+
+      function renderPhotos() {
+        var grid = document.getElementById('photo-grid');
+        grid.innerHTML = '';
+        photos.forEach(function (item, idx) {
+          var isCover = idx === coverIndex;
+          var card = document.createElement('div');
+          card.className = 'relative rounded-md overflow-hidden border ' + (isCover ? 'border-2 border-primary' : 'border-outline') + ' bg-surface flex flex-col';
+          card.innerHTML =
+            '<div class="relative aspect-[4/3] bg-surface-container">' +
+              '<img src="' + item.src + '" alt="' + item.label + '" class="w-full h-full object-cover">' +
+              (isCover ? '<span class="absolute top-2 right-2 px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-md">تصویر اصلی</span>' : '') +
+              '<button type="button" data-remove-photo="' + idx + '" aria-label="حذف تصویر" class="absolute top-2 left-2 w-7 h-7 rounded-full bg-surface-card text-error border border-outline flex items-center justify-center hover:border-error">' +
+                '<span class="material-symbols-outlined text-[16px]">delete</span>' +
+              '</button>' +
+            '</div>' +
+            '<div class="p-2 flex items-center justify-between gap-1 bg-surface-card border-t border-outline">' +
+              '<button type="button" data-cover-photo="' + idx + '" class="font-label text-label-md ' + (isCover ? 'text-primary' : 'text-on-surface-muted hover:text-primary') + '">' +
+                (isCover ? 'کاور انتخاب‌شده' : 'انتخاب کاور') +
+              '</button>' +
+              '<div class="flex items-center gap-1">' +
+                '<button type="button" data-move-photo="' + idx + ',-1" aria-label="جابه‌جایی به قبل" class="w-6 h-6 rounded border border-outline flex items-center justify-center text-on-surface-muted hover:text-primary">' +
+                  '<span class="material-symbols-outlined text-[15px]">chevron_right</span>' +
+                '</button>' +
+                '<button type="button" data-move-photo="' + idx + ',1" aria-label="جابه‌جایی به بعد" class="w-6 h-6 rounded border border-outline flex items-center justify-center text-on-surface-muted hover:text-primary">' +
+                  '<span class="material-symbols-outlined text-[15px]">chevron_left</span>' +
+                '</button>' +
+              '</div>' +
+            '</div>';
+          grid.appendChild(card);
+        });
+        document.getElementById('sidebar-photos').textContent = toFa(photos.length) + ' تصویر';
+      }
+
+      document.getElementById('photo-grid').addEventListener('click', function (e) {
+        var rm = e.target.closest('[data-remove-photo]');
+        var cv = e.target.closest('[data-cover-photo]');
+        var mv = e.target.closest('[data-move-photo]');
+        if (rm) {
+          var idx = Number(rm.getAttribute('data-remove-photo'));
+          photos.splice(idx, 1);
+          if (coverIndex >= photos.length) coverIndex = 0;
+          renderPhotos();
+        } else if (cv) {
+          coverIndex = Number(cv.getAttribute('data-cover-photo'));
+          renderPhotos();
+        } else if (mv) {
+          var parts = mv.getAttribute('data-move-photo').split(',');
+          var i = Number(parts[0]);
+          var delta = Number(parts[1]);
+          var target = i + delta;
+          if (target >= 0 && target < photos.length) {
+            var tmp = photos[i];
+            photos[i] = photos[target];
+            photos[target] = tmp;
+            if (coverIndex === i) coverIndex = target;
+            else if (coverIndex === target) coverIndex = i;
+            renderPhotos();
+          }
+        }
+      });
+
+      document.getElementById('photo-file-input').addEventListener('change', function (e) {
+        var files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        var errBanner = document.getElementById('upload-error-banner');
+        var progBanner = document.getElementById('upload-progress-banner');
+        errBanner.hidden = true;
+        var invalid = files.some(function (f) { return f.size > 5 * 1024 * 1024 || !/^image\/(jpeg|png)$/.test(f.type); });
+        if (invalid) {
+          errBanner.hidden = false;
+          return;
+        }
+        progBanner.hidden = false;
+        setTimeout(function () {
+          progBanner.hidden = true;
+          photos.push({ src: 'https://lh3.googleusercontent.com/aida/ALJJyrBTcedpk01bH6TGBMuLBzCnJX4_Y0R3a0OktqUP7fi8bXbvP2Ne-w54VnMKwsOpPVpxb4I_5QBdeKIoZFl3GZ2f4sRRSMv3Fi43HI6ADlDh_thCtL5N0u8LvdLxJUSWscE0hfSizeq8DlgpIi2mGwnpjPMQC48FXAOP34xp7RKVC4C8_8_-fH5FxmHaNp1B7o7CuNit0PaEqCtzyQ_LaZqOJmQn5qODcnikJLAA93XbjUgmHnd9M_Ed', label: 'تصویر جدید ملک' });
+          renderPhotos();
+        }, 500);
+      });
+
+      function updateTransactionFields() {
+        document.querySelectorAll('.tx-specific').forEach(function (el) { el.hidden = true; });
+        var target = document.getElementById('fields-' + selectedTx);
+        if (target) target.hidden = false;
+        document.getElementById('tx-fields-heading').textContent = txHeadings[selectedTx] || '';
+        document.getElementById('sidebar-tx').textContent = txLabels[selectedTx] || '';
+      }
+
+      function updatePreview() {
+        var title = document.getElementById('prop-title').value.trim() || 'آگهی ملک';
+        var city = document.getElementById('prop-city').value.trim() || 'تهران';
+        var hood = document.getElementById('prop-neighborhood').value.trim() || 'زعفرانیه';
+        var area = document.getElementById('spec-area').value.trim() || '۱۸۰';
+        var rooms = document.getElementById('spec-rooms').value;
+        var year = document.getElementById('spec-year').value.trim() || '۱۴۰۳';
+        var propType = document.getElementById('prop-type').value;
+
+        var priceText = document.getElementById('sale-total-price').value.trim();
+        if (selectedTx === 'rent') {
+          priceText = 'ودیعه ' + (document.getElementById('rent-deposit').value.trim() || '۲ میلیارد') + ' • اجاره ' + (document.getElementById('rent-monthly').value.trim() || '۴۵ میلیون');
+        } else if (selectedTx === 'presale') {
+          priceText = document.getElementById('presale-price').value.trim() || '۲۲ میلیارد تومان';
+        } else if (selectedTx === 'partnership') {
+          priceText = 'مشارکت در ساخت';
+        } else if (selectedTx === 'commercial') {
+          priceText = document.getElementById('comm-price').value.trim() || '۱۸ میلیارد تومان';
+        }
+
+        document.getElementById('preview-title').textContent = title;
+        document.getElementById('preview-tx-badge').textContent = txLabels[selectedTx];
+        document.getElementById('preview-location').innerHTML = '<span class="material-symbols-outlined text-[16px] text-on-accent-soft" aria-hidden="true">location_on</span>' + city + '، ' + hood;
+        document.getElementById('preview-specs').innerHTML = '<span>' + area + ' متر</span><span aria-hidden="true">•</span><span>' + rooms + '</span><span aria-hidden="true">•</span><span>ساخت ' + year + '</span>';
+        document.getElementById('preview-price').textContent = priceText;
+        document.getElementById('preview-photo-count').innerHTML = '<span class="material-symbols-outlined text-[15px]" aria-hidden="true">photo_camera</span>' + toFa(photos.length) + ' تصویر';
+        if (photos[coverIndex]) {
+          document.getElementById('preview-cover-img').src = photos[coverIndex].src;
+        }
+
+        var checkedAmenities = Array.from(document.querySelectorAll('.amenity-cb:checked')).slice(0, 5).map(function (c) { return c.value; });
+        document.getElementById('edit-summary-tx').textContent = txLabels[selectedTx] + ' • ' + propType;
+        document.getElementById('edit-summary-amenities').textContent = checkedAmenities.length ? checkedAmenities.join('، ') : 'انتخاب نشده';
+        document.getElementById('edit-summary-media').textContent = toFa(photos.length) + ' تصویر • ' + city + '، ' + hood;
+        var advLabel = selectedAdv === 'agent' ? 'مشاور املاک' : 'مالک';
+        var cName = document.getElementById('contact-name').value.trim() || 'کاربر ملکینو';
+        var cPhone = document.getElementById('contact-phone').value.trim() || '۰۹۱۲۳۴۵۶۷۸۹';
+        document.getElementById('edit-summary-contact').textContent = cName + ' (' + advLabel + ') • ' + cPhone;
+        document.getElementById('sidebar-loc').textContent = city + '، ' + hood;
+      }
+
+      function goToStep(step) {
+        currentStep = step;
+        document.getElementById('form-error-banner').hidden = true;
+        document.getElementById('step-success').hidden = true;
+        document.getElementById('step-controls-wrapper').hidden = false;
+        document.getElementById('mobile-step-controls').hidden = false;
+
+        document.querySelectorAll('.step-panel').forEach(function (p, idx) {
+          p.hidden = (idx + 1) !== step;
+        });
+
+        document.querySelectorAll('.step-pill').forEach(function (pill) {
+          var s = Number(pill.getAttribute('data-step-btn'));
+          var numEl = pill.querySelector('.step-num');
+          var textEl = pill.querySelector('span:last-child');
+          if (s === step) {
+            pill.className = 'step-pill flex items-center gap-2.5 p-3 rounded-md border-2 border-primary bg-surface-card text-right transition-colors duration-state-change';
+            numEl.className = 'step-num w-7 h-7 rounded-full bg-primary text-on-primary font-label text-label-md tabular-nums flex items-center justify-center shrink-0';
+            textEl.className = 'font-label text-label-md text-primary leading-snug';
+          } else if (s < step) {
+            pill.className = 'step-pill flex items-center gap-2.5 p-3 rounded-md border border-primary/40 bg-primary-container/40 text-right transition-colors duration-state-change';
+            numEl.className = 'step-num w-7 h-7 rounded-full bg-primary text-on-primary font-label text-label-md tabular-nums flex items-center justify-center shrink-0';
+            textEl.className = 'font-label text-label-md text-on-surface leading-snug';
+          } else {
+            pill.className = 'step-pill flex items-center gap-2.5 p-3 rounded-md border border-outline bg-surface-card/70 text-right transition-colors duration-state-change';
+            numEl.className = 'step-num w-7 h-7 rounded-full bg-surface-container text-on-surface-muted font-label text-label-md tabular-nums flex items-center justify-center shrink-0';
+            textEl.className = 'font-label text-label-md text-on-surface-muted leading-snug';
+          }
+        });
+
+        document.getElementById('mobile-step-title').textContent = stepTitles[step - 1];
+        document.getElementById('mobile-step-counter').textContent = 'مرحله ' + toFa(step) + ' از ۶';
+        document.getElementById('mobile-progress-bar').style.width = ((step / 6) * 100) + '%';
+
+        var prevBtns = [document.getElementById('btn-prev-desktop'), document.getElementById('btn-prev-mobile')];
+        var nextBtns = [document.getElementById('btn-next-desktop'), document.getElementById('btn-next-mobile')];
+        prevBtns.forEach(function (b) { b.disabled = step === 1; });
+        nextBtns.forEach(function (b) {
+          b.hidden = step === 6;
+        });
+
+        if (step === 6) updatePreview();
+      }
+
+      // Transaction Card Selection
+      document.querySelectorAll('.tx-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          selectedTx = card.getAttribute('data-tx');
+          document.querySelectorAll('.tx-card').forEach(function (c) {
+            var active = c === card;
+            c.className = active
+              ? 'tx-card ' + (c.getAttribute('data-tx') === 'commercial' ? 'sm:col-span-2 ' : '') + 'group relative text-right p-gutter-lg rounded-md border-2 border-primary bg-primary-container/50 flex items-start gap-gutter-md transition-colors duration-state-change'
+              : 'tx-card ' + (c.getAttribute('data-tx') === 'commercial' ? 'sm:col-span-2 ' : '') + 'group relative text-right p-gutter-lg rounded-md border border-outline bg-surface hover:border-accent flex items-start gap-gutter-md transition-colors duration-state-change';
+            c.querySelector('.tx-check').classList.toggle('hidden', !active);
+          });
+          updateTransactionFields();
+        });
+      });
+
+      // Advertiser Card Selection
+      document.querySelectorAll('.adv-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          selectedAdv = card.getAttribute('data-adv');
+          var advLabel = selectedAdv === 'agent' ? 'مشاور املاک' : 'مالک';
+          document.getElementById('sidebar-adv').textContent = advLabel;
+          document.getElementById('contact-adv-display').textContent = advLabel;
+          document.getElementById('agent-extra-fields').hidden = selectedAdv !== 'agent';
+          document.querySelectorAll('.adv-card').forEach(function (c) {
+            var active = c === card;
+            c.className = active
+              ? 'adv-card p-gutter-md rounded-md border-2 border-primary bg-primary-container/50 flex items-center justify-between transition-colors duration-state-change'
+              : 'adv-card p-gutter-md rounded-md border border-outline bg-surface hover:border-accent flex items-center justify-between transition-colors duration-state-change';
+            var icon = c.querySelector('.adv-check');
+            icon.textContent = active ? 'radio_button_checked' : 'radio_button_unchecked';
+            icon.className = 'adv-check material-symbols-outlined text-[20px] ' + (active ? 'text-primary' : 'text-on-surface-muted');
+          });
+        });
+      });
+
+      // Stepper & Navigation Clicks
+      document.querySelectorAll('.step-pill').forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          goToStep(Number(pill.getAttribute('data-step-btn')));
+        });
+      });
+      document.querySelectorAll('[data-jump-step]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          goToStep(Number(btn.getAttribute('data-jump-step')));
+        });
+      });
+
+      function nextStep() {
+        if (currentStep === 2 && !document.getElementById('prop-title').value.trim()) {
+          document.getElementById('form-error-text').textContent = 'لطفاً عنوان آگهی را وارد کنید.';
+          document.getElementById('form-error-banner').hidden = false;
+          return;
+        }
+        if (currentStep < 6) goToStep(currentStep + 1);
+      }
+      function prevStep() {
+        if (currentStep > 1) goToStep(currentStep - 1);
+      }
+
+      document.getElementById('btn-next-desktop').addEventListener('click', nextStep);
+      document.getElementById('btn-next-mobile').addEventListener('click', nextStep);
+      document.getElementById('btn-prev-desktop').addEventListener('click', prevStep);
+      document.getElementById('btn-prev-mobile').addEventListener('click', prevStep);
+
+      // Save Draft
+      document.getElementById('btn-save-draft').addEventListener('click', function () {
+        document.getElementById('draft-saved-banner').hidden = false;
+      });
+      document.getElementById('close-draft-banner').addEventListener('click', function () {
+        document.getElementById('draft-saved-banner').hidden = true;
+      });
+
+      // Final Submit
+      document.getElementById('btn-final-submit').addEventListener('click', function () {
+        var errBanner = document.getElementById('form-error-banner');
+        if (!document.getElementById('confirm-accuracy').checked) {
+          document.getElementById('form-error-text').textContent = 'لطفاً پیش از ثبت نهایی، تأیید صحت اطلاعات را علامت بزنید.';
+          errBanner.hidden = false;
+          return;
+        }
+        errBanner.hidden = true;
+        var btn = this;
+        btn.disabled = true;
+        btn.querySelector('.btn-spinner').classList.remove('hidden');
+        btn.querySelector('.btn-label').textContent = 'در حال ثبت آگهی...';
+        setTimeout(function () {
+          btn.disabled = false;
+          btn.querySelector('.btn-spinner').classList.add('hidden');
+          btn.querySelector('.btn-label').textContent = 'ثبت نهایی آگهی';
+          document.querySelectorAll('.step-panel').forEach(function (p) { p.hidden = true; });
+          document.getElementById('step-success').hidden = false;
+          document.getElementById('step-controls-wrapper').hidden = true;
+          document.getElementById('mobile-step-controls').hidden = true;
+        }, 700);
+      });
+
+      renderPhotos();
+      updateTransactionFields();
+      goToStep(1);
+    })();
+  </script>
+
+
+
+</body></html>

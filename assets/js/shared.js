@@ -12,6 +12,12 @@
 
   var document = global.document;
 
+  /* The header CTA «ثبت آگهی رایگان» leads to the submission page. Logged-out
+     visitors are sent to the login page first with ?next= so the destination
+     survives the round trip (relative to accounts/login/ the submission page
+     is ../../properties/create/). */
+  var CREATE_NEXT = "../../properties/create/";
+
   function $(selector, context) {
     return (context || document).querySelector(selector);
   }
@@ -349,13 +355,14 @@
       if (link) link.textContent = loginLabel;
     });
 
+    var loginLink = $("#login-open");
     $$("[data-owner-cta]").forEach(function (link) {
       var ownerHref = link.getAttribute("data-owner-href");
-      var loginLink = $("#login-open");
+      var loginHref = loginLink ? loginLink.getAttribute("href") : "";
       if (signedIn && ownerHref) {
         link.setAttribute("href", ownerHref);
-      } else if (loginLink) {
-        link.setAttribute("href", loginLink.getAttribute("href"));
+      } else if (loginHref) {
+        link.setAttribute("href", loginHref + "?next=" + CREATE_NEXT);
       }
     });
 
