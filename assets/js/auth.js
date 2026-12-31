@@ -19,6 +19,7 @@
   var MODE = MODE_ATTR.indexOf("forgot") === 0 ? "forgot" : MODE_ATTR;
 
   var DEMO_DELAY = 650; /* ms — simulated network latency */
+  var NEXT_REDIRECT_DELAY = 900; /* ms — pause on the success panel before returning */
   var OTP_TTL = 120; /* seconds — resend countdown */
   var OTP_DEMO_CODE_LENGTH = 6;
 
@@ -77,8 +78,93 @@
     name: "",
     phone: "",
     remember: false,
-    demoCode: ""
+    demoCode: "",
+    next: ""
   };
+
+  /* ------------------------------------------------------ intended route */
+
+  /* DEMO: a logged-out visitor who was sent here from /properties/create/
+     (or any other guarded route) carries ?next=. A real deployment would let
+     the Django login view redirect after a successful POST; here the same
+     behaviour is simulated in the browser. Only same-origin http(s) targets
+     are honoured. */
+  function readNext() {
+    var raw = "";
+    try {
+      raw = new URLSearchParams(global.location.search || "").get("next") || "";
+    } catch (error) {
+      raw = "";
+    }
+    if (!raw) return "";
+    if (/^\s*(javascript|data|vbscript):/i.test(raw)) return "";
+    var resolved;
+    try {
+      resolved = new URL(raw, global.location.href);
+    } catch (error) {
+      return "";
+    }
+    if (resolved.origin !== global.location.origin) return "";
+    if (resolved.protocol !== "http:" && resolved.protocol !== "https:") return "";
+    if (
+      resolved.pathname === global.location.pathname &&
+      resolved.search === global.location.search
+    ) {
+      return ""; /* never bounce back to the login page itself */
+    }
+    return resolved.href;
+  }
+
+  state.next = readNext();
+  var nextTimer = null;
+
+  function redirectToNext() {
+    if (!state.next) return false;
+    try {
+      document.documentElement.setAttribute("data-auth-redirect", state.next);
+      global.location.assign(state.next);
+    } catch (error) {
+      return false;
+    }
+    return true;
+  }
+
+  function scheduleNextRedirect() {
+    if (!state.next || nextTimer) return;
+    nextTimer = global.setTimeout(function () {
+      nextTimer = null;
+      redirectToNext();
+    }, NEXT_REDIRECT_DELAY);
+  }
+
+  function cancelNextRedirect() {
+    if (nextTimer) {
+      global.clearTimeout(nextTimer);
+      nextTimer = null;
+    }
+    document.documentElement.removeAttribute("data-auth-redirect");
+  }
+
+  /* Keep ?next on the in-app account links (login ⇄ register ⇄ forgot) so the
+     destination survives the whole round trip. */
+  function propagateNext() {
+    if (!state.next) return;
+    $$("a[href]").forEach(function (link) {
+      var href = link.getAttribute("href") || "";
+      if (!href || href.charAt(0) === "#" || /^[a-z][a-z0-9+.-]*:/i.test(href)) return;
+      var resolved;
+      try {
+        resolved = new URL(href, global.location.href);
+      } catch (error) {
+        return;
+      }
+      if (resolved.origin !== global.location.origin) return;
+      if (resolved.pathname.indexOf("/accounts/") === -1) return;
+      if (resolved.searchParams.get("next")) return;
+      resolved.searchParams.set("next", state.next);
+      link.setAttribute("href", resolved.pathname + resolved.search);
+    });
+  }
 
   function hidePanels(except) {
     Object.keys(PANELS).forEach(function (key) {
@@ -193,6 +279,15 @@
     var subtitleEl = $("#success-subtitle");
     if (titleEl && title) titleEl.textContent = title;
     if (subtitleEl && subtitle) subtitleEl.textContent = subtitle;
+    var homeBtn = $("#success-home");
+    if (homeBtn) {
+      if (state.next) {
+        homeBtn.textContent = "ادامه به صفحه درخواستی";
+        homeBtn.setAttribute("href", state.next);
+      } else if (!homeBtn.getAttribute("data-default-href")) {
+        homeBtn.setAttribute("data-default-href", homeBtn.getAttribute("href"));
+      }
+    }
     showPanel("success");
   }
 
@@ -257,6 +352,7 @@
         if (global.MelkinoSession) global.MelkinoSession.set({ name: state.name, phone: state.phone }, state.remember);
         emitSessionChange();
         renderSuccess("خوش آمدید!", "ورود شما به حساب کاربری ملکینو با موفقیت انجام شد.");
+        scheduleNextRedirect();
       }, DEMO_DELAY);
     });
   }
@@ -524,6 +620,7 @@
           "ثبت‌نام با موفقیت انجام شد",
           "شماره موبایل شما تأیید شد و حساب کاربری شما در ملکینو آماده استفاده است."
         );
+        scheduleNextRedirect();
       }, DEMO_DELAY);
     });
 
@@ -601,6 +698,7 @@
     var logout = $("#success-logout");
     if (!logout) return;
     logout.addEventListener("click", function () {
+      cancelNextRedirect();
       if (global.MelkinoSession) global.MelkinoSession.clear();
       stopCountdown();
       state.name = "";
@@ -613,6 +711,7 @@
   }
 
   function init() {
+    propagateNext();
     if (MODE === "forgot") {
       initForgot();
       initPasswordToggles();
@@ -639,6 +738,8 @@
 
   global.MelkinoAuth = {
     MODE: MODE,
+    next: state.next,
+    redirectToNext: redirectToNext,
     normalizePhone: normalizePhone,
     isValidIranPhone: isValidIranPhone,
     toPersianDigits: toPersianDigits,
