@@ -1,0 +1,3648 @@
+{
+  "generatedFrom": "assets/js/data.js",
+  "sourceHash": "068ccb138440f28ed39bd6c095bc04c89be5ec6dcda7b38ef862e4713c33486e",
+  "units": {
+    "price": "billion_toman (deposit for rent listings)",
+    "rent": "million_toman_per_month",
+    "area": "square_meter",
+    "year": "solar_hijri"
+  },
+  "cities": [
+    {
+      "id": "tehran",
+      "label": "تهران"
+    },
+    {
+      "id": "karaj",
+      "label": "کرج"
+    },
+    {
+      "id": "mashhad",
+      "label": "مشهد"
+    },
+    {
+      "id": "isfahan",
+      "label": "اصفهان"
+    },
+    {
+      "id": "shiraz",
+      "label": "شیراز"
+    },
+    {
+      "id": "north",
+      "label": "شمال کشور"
+    }
+  ],
+  "types": [
+    {
+      "id": "apartment",
+      "label": "آپارتمان"
+    },
+    {
+      "id": "villa",
+      "label": "خانه و ویلا"
+    },
+    {
+      "id": "land",
+      "label": "زمین و کلنگی"
+    },
+    {
+      "id": "office",
+      "label": "دفتر کار"
+    },
+    {
+      "id": "shop",
+      "label": "مغازه"
+    },
+    {
+      "id": "commercial",
+      "label": "واحد تجاری"
+    },
+    {
+      "id": "warehouse",
+      "label": "انبار"
+    },
+    {
+      "id": "other",
+      "label": "سایر"
+    }
+  ],
+  "deals": [
+    {
+      "id": "buy",
+      "label": "خرید"
+    },
+    {
+      "id": "rent",
+      "label": "رهن و اجاره"
+    },
+    {
+      "id": "presale",
+      "label": "پیش‌فروش"
+    },
+    {
+      "id": "partnership",
+      "label": "مشارکت در ساخت"
+    }
+  ],
+  "amenities": [
+    {
+      "id": "elevator",
+      "label": "آسانسور"
+    },
+    {
+      "id": "parking",
+      "label": "پارکینگ"
+    },
+    {
+      "id": "storage",
+      "label": "انباری"
+    },
+    {
+      "id": "balcony",
+      "label": "بالکن"
+    },
+    {
+      "id": "pool",
+      "label": "استخر"
+    },
+    {
+      "id": "sauna",
+      "label": "سونا"
+    },
+    {
+      "id": "jacuzzi",
+      "label": "جکوزی"
+    },
+    {
+      "id": "security",
+      "label": "نگهبانی"
+    },
+    {
+      "id": "lobby",
+      "label": "لابی"
+    },
+    {
+      "id": "smart",
+      "label": "سیستم هوشمند"
+    }
+  ],
+  "listings": [
+    {
+      "id": "p01",
+      "title": "آپارتمان مدرن در زعفرانیه",
+      "city": "tehran",
+      "cityLabel": "تهران",
+      "neighborhood": "زعفرانیه",
+      "type": "apartment",
+      "typeLabel": "آپارتمان",
+      "deal": "buy",
+      "dealLabel": "خرید",
+      "price": 28,
+      "rent": null,
+      "area": 180,
+      "bedrooms": 3,
+      "year": 1403,
+      "status": "ready",
+      "amenities": [
+        "elevator",
+        "parking",
+        "storage",
+        "balcony"
+      ],
+      "amenityLabels": [
+        "آسانسور",
+        "پارکینگ",
+        "انباری",
+        "بالکن"
+      ],
+      "photos": 8,
+      "video": true,
+      "days": 0,
+      "score": 10,
+      "badge": "منتخب ملکینو",
+      "image": "assets/img/image_2.webp",
+      "url": "properties/p01/",
+      "listingCode": "MLK-۱۴۰۳۸۲",
+      "dateLabel": "امروز",
+      "description": "این واحد در یکی از موقعیت‌های مطلوب زعفرانیه قرار گرفته و با طراحی مدرن، نورگیری مناسب و متریال باکیفیت، گزینه‌ای مناسب برای افرادی است که به دنبال فضایی آرام و خوش‌ساخت هستند. طراحی داخلی منظم، آشپزخانه مجهز و دسترسی مناسب به امکانات شهری از ویژگی‌های این ملک است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۸ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "۱۶ واحد (۲ واحدی)"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "بتنی مدرن"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ تراورتن و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "داکت اسپلیت و پکیج"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "داکت اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "تمیز و نوساز"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "۲ پارکینگ سندی"
+        }
+      ]
+    },
+    {
+      "id": "p02",
+      "title": "آپارتمان نوساز در سعادت‌آباد",
+      "city": "tehran",
+      "cityLabel": "تهران",
+      "neighborhood": "سعادت‌آباد",
+      "type": "apartment",
+      "typeLabel": "آپارتمان",
+      "deal": "buy",
+      "dealLabel": "خرید",
+      "price": 19,
+      "rent": null,
+      "area": 140,
+      "bedrooms": 2,
+      "year": 1404,
+      "status": "ready",
+      "amenities": [
+        "elevator",
+        "parking",
+        "balcony"
+      ],
+      "amenityLabels": [
+        "آسانسور",
+        "پارکینگ",
+        "بالکن"
+      ],
+      "photos": 6,
+      "video": true,
+      "days": 1,
+      "score": 9,
+      "badge": "نوساز",
+      "image": "assets/img/image_4.webp",
+      "url": "properties/p02/",
+      "listingCode": "MLK-۱۴۰۳۹۳",
+      "dateLabel": "دیروز",
+      "description": "این واحد در یکی از موقعیت‌های مطلوب سعادت‌آباد قرار گرفته و با طراحی مدرن، نورگیری مناسب و متریال باکیفیت، گزینه‌ای مناسب برای افرادی است که به دنبال فضایی آرام و خوش‌ساخت هستند. طراحی داخلی منظم، آشپزخانه مجهز و دسترسی مناسب به امکانات شهری از ویژگی‌های این ملک است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۹ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "۱۸ واحد (۲ واحدی)"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "بتنی مدرن"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ تراورتن و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "داکت اسپلیت و پکیج"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "داکت اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "تمیز و نوساز"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "۲ پارکینگ سندی"
+        }
+      ]
+    },
+    {
+      "id": "p03",
+      "title": "پنت‌هاوس لوکس در الهیه",
+      "city": "tehran",
+      "cityLabel": "تهران",
+      "neighborhood": "الهیه",
+      "type": "apartment",
+      "typeLabel": "آپارتمان",
+      "deal": "buy",
+      "dealLabel": "خرید",
+      "price": 45,
+      "rent": null,
+      "area": 250,
+      "bedrooms": 5,
+      "year": 1402,
+      "status": "ready",
+      "amenities": [
+        "elevator",
+        "parking",
+        "storage",
+        "balcony",
+        "security",
+        "lobby"
+      ],
+      "amenityLabels": [
+        "آسانسور",
+        "پارکینگ",
+        "انباری",
+        "بالکن",
+        "نگهبانی",
+        "لابی"
+      ],
+      "photos": 12,
+      "video": true,
+      "days": 2,
+      "score": 9,
+      "badge": "پنت‌هاوس ویژه",
+      "image": "assets/img/image_1.webp",
+      "url": "properties/p03/",
+      "listingCode": "MLK-۱۴۰۴۰۴",
+      "dateLabel": "۲ روز پیش",
+      "description": "این واحد در یکی از موقعیت‌های مطلوب الهیه قرار گرفته و با طراحی مدرن، نورگیری مناسب و متریال باکیفیت، گزینه‌ای مناسب برای افرادی است که به دنبال فضایی آرام و خوش‌ساخت هستند. طراحی داخلی منظم، آشپزخانه مجهز و دسترسی مناسب به امکانات شهری از ویژگی‌های این ملک است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۱۰ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "۲۰ واحد (۲ واحدی)"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "بتنی مدرن"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ تراورتن و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "داکت اسپلیت و پکیج"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "داکت اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "تمیز و نوساز"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "۲ پارکینگ سندی"
+        }
+      ]
+    },
+    {
+      "id": "p04",
+      "title": "آپارتمان خوش‌نقشه در پاسداران",
+      "city": "tehran",
+      "cityLabel": "تهران",
+      "neighborhood": "پاسداران",
+      "type": "apartment",
+      "typeLabel": "آپارتمان",
+      "deal": "buy",
+      "dealLabel": "خرید",
+      "price": 15,
+      "rent": null,
+      "area": 120,
+      "bedrooms": 2,
+      "year": 1401,
+      "status": "ready",
+      "amenities": [
+        "elevator",
+        "parking",
+        "storage"
+      ],
+      "amenityLabels": [
+        "آسانسور",
+        "پارکینگ",
+        "انباری"
+      ],
+      "photos": 5,
+      "video": false,
+      "days": 3,
+      "score": 8,
+      "badge": "خوش‌نقشه",
+      "image": "assets/img/image_7.webp",
+      "url": "properties/p04/",
+      "listingCode": "MLK-۱۴۰۴۱۵",
+      "dateLabel": "۳ روز پیش",
+      "description": "این واحد در یکی از موقعیت‌های مطلوب پاسداران قرار گرفته و با طراحی مدرن، نورگیری مناسب و متریال باکیفیت، گزینه‌ای مناسب برای افرادی است که به دنبال فضایی آرام و خوش‌ساخت هستند. طراحی داخلی منظم، آشپزخانه مجهز و دسترسی مناسب به امکانات شهری از ویژگی‌های این ملک است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۱۱ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "۲۲ واحد (۲ واحدی)"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "بتنی مدرن"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ تراورتن و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "داکت اسپلیت و پکیج"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "داکت اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "تمیز و نوساز"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "۲ پارکینگ سندی"
+        }
+      ]
+    },
+    {
+      "id": "p05",
+      "title": "آپارتمان بازسازی‌شده در جردن",
+      "city": "tehran",
+      "cityLabel": "تهران",
+      "neighborhood": "جردن",
+      "type": "apartment",
+      "typeLabel": "آپارتمان",
+      "deal": "buy",
+      "dealLabel": "خرید",
+      "price": 22,
+      "rent": null,
+      "area": 160,
+      "bedrooms": 3,
+      "year": 1403,
+      "status": "renovated",
+      "amenities": [
+        "elevator",
+        "parking",
+        "storage",
+        "balcony",
+        "security"
+      ],
+      "amenityLabels": [
+        "آسانسور",
+        "پارکینگ",
+        "انباری",
+        "بالکن",
+        "نگهبانی"
+      ],
+      "photos": 7,
+      "video": true,
+      "days": 4,
+      "score": 8,
+      "badge": "بازسازی‌شده",
+      "image": "assets/img/image_12.webp",
+      "url": "properties/p05/",
+      "listingCode": "MLK-۱۴۰۴۲۶",
+      "dateLabel": "۴ روز پیش",
+      "description": "این واحد در یکی از موقعیت‌های مطلوب جردن قرار گرفته و با طراحی مدرن، نورگیری مناسب و متریال باکیفیت، گزینه‌ای مناسب برای افرادی است که به دنبال فضایی آرام و خوش‌ساخت هستند. طراحی داخلی منظم، آشپزخانه مجهز و دسترسی مناسب به امکانات شهری از ویژگی‌های این ملک است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۱۲ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "۲۴ واحد (۲ واحدی)"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "بتنی مدرن"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ تراورتن و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "داکت اسپلیت و پکیج"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "داکت اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "تمیز و نوساز"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "۲ پارکینگ سندی"
+        }
+      ]
+    },
+    {
+      "id": "p06",
+      "title": "آپارتمان خوش‌نقشه در نیاوران",
+      "city": "tehran",
+      "cityLabel": "تهران",
+      "neighborhood": "نیاوران",
+      "type": "apartment",
+      "typeLabel": "آپارتمان",
+      "deal": "buy",
+      "dealLabel": "خرید",
+      "price": 21,
+      "rent": null,
+      "area": 165,
+      "bedrooms": 3,
+      "year": 1399,
+      "status": "ready",
+      "amenities": [
+        "elevator",
+        "parking",
+        "storage",
+        "balcony",
+        "security"
+      ],
+      "amenityLabels": [
+        "آسانسور",
+        "پارکینگ",
+        "انباری",
+        "بالکن",
+        "نگهبانی"
+      ],
+      "photos": 6,
+      "video": true,
+      "days": 5,
+      "score": 8,
+      "badge": "",
+      "image": "assets/img/image_11.webp",
+      "url": "properties/p06/",
+      "listingCode": "MLK-۱۴۰۴۳۷",
+      "dateLabel": "۵ روز پیش",
+      "description": "این واحد در یکی از موقعیت‌های مطلوب نیاوران قرار گرفته و با طراحی مدرن، نورگیری مناسب و متریال باکیفیت، گزینه‌ای مناسب برای افرادی است که به دنبال فضایی آرام و خوش‌ساخت هستند. طراحی داخلی منظم، آشپزخانه مجهز و دسترسی مناسب به امکانات شهری از ویژگی‌های این ملک است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۸ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "۱۶ واحد (۲ واحدی)"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "بتنی مدرن"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ تراورتن و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "داکت اسپلیت و پکیج"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "داکت اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "تمیز و نوساز"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "۲ پارکینگ سندی"
+        }
+      ]
+    },
+    {
+      "id": "p07",
+      "title": "آپارتمان تک‌خواب در ونک",
+      "city": "tehran",
+      "cityLabel": "تهران",
+      "neighborhood": "ونک",
+      "type": "apartment",
+      "typeLabel": "آپارتمان",
+      "deal": "buy",
+      "dealLabel": "خرید",
+      "price": 12,
+      "rent": null,
+      "area": 95,
+      "bedrooms": 1,
+      "year": 1398,
+      "status": "ready",
+      "amenities": [
+        "elevator",
+        "parking"
+      ],
+      "amenityLabels": [
+        "آسانسور",
+        "پارکینگ"
+      ],
+      "photos": 4,
+      "video": false,
+      "days": 6,
+      "score": 6,
+      "badge": "",
+      "image": "assets/img/image_5.webp",
+      "url": "properties/p07/",
+      "listingCode": "MLK-۱۴۰۴۴۸",
+      "dateLabel": "۶ روز پیش",
+      "description": "این واحد در یکی از موقعیت‌های مطلوب ونک قرار گرفته و با طراحی مدرن، نورگیری مناسب و متریال باکیفیت، گزینه‌ای مناسب برای افرادی است که به دنبال فضایی آرام و خوش‌ساخت هستند. طراحی داخلی منظم، آشپزخانه مجهز و دسترسی مناسب به امکانات شهری از ویژگی‌های این ملک است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۹ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "۱۸ واحد (۲ واحدی)"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "بتنی مدرن"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ تراورتن و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "داکت اسپلیت و پکیج"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "داکت اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "تمیز و نوساز"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "۲ پارکینگ سندی"
+        }
+      ]
+    },
+    {
+      "id": "p08",
+      "title": "آپارتمان در شهرک غرب",
+      "city": "tehran",
+      "cityLabel": "تهران",
+      "neighborhood": "شهرک غرب",
+      "type": "apartment",
+      "typeLabel": "آپارتمان",
+      "deal": "buy",
+      "dealLabel": "خرید",
+      "price": 9,
+      "rent": null,
+      "area": 85,
+      "bedrooms": 2,
+      "year": 1397,
+      "status": "ready",
+      "amenities": [
+        "elevator",
+        "parking",
+        "storage"
+      ],
+      "amenityLabels": [
+        "آسانسور",
+        "پارکینگ",
+        "انباری"
+      ],
+      "photos": 5,
+      "video": false,
+      "days": 7,
+      "score": 6,
+      "badge": "",
+      "image": "assets/img/image_10.webp",
+      "url": "properties/p08/",
+      "listingCode": "MLK-۱۴۰۴۵۹",
+      "dateLabel": "۷ روز پیش",
+      "description": "این واحد در یکی از موقعیت‌های مطلوب شهرک غرب قرار گرفته و با طراحی مدرن، نورگیری مناسب و متریال باکیفیت، گزینه‌ای مناسب برای افرادی است که به دنبال فضایی آرام و خوش‌ساخت هستند. طراحی داخلی منظم، آشپزخانه مجهز و دسترسی مناسب به امکانات شهری از ویژگی‌های این ملک است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۱۰ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "۲۰ واحد (۲ واحدی)"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "بتنی مدرن"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ تراورتن و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "داکت اسپلیت و پکیج"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "داکت اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "تمیز و نوساز"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "۲ پارکینگ سندی"
+        }
+      ]
+    },
+    {
+      "id": "p09",
+      "title": "آپارتمان در پونک",
+      "city": "tehran",
+      "cityLabel": "تهران",
+      "neighborhood": "پونک",
+      "type": "apartment",
+      "typeLabel": "آپارتمان",
+      "deal": "buy",
+      "dealLabel": "خرید",
+      "price": 7.5,
+      "rent": null,
+      "area": 75,
+      "bedrooms": 1,
+      "year": 1396,
+      "status": "ready",
+      "amenities": [
+        "elevator",
+        "parking"
+      ],
+      "amenityLabels": [
+        "آسانسور",
+        "پارکینگ"
+      ],
+      "photos": 4,
+      "video": false,
+      "days": 8,
+      "score": 5,
+      "badge": "",
+      "image": "assets/img/image_9.webp",
+      "url": "properties/p09/",
+      "listingCode": "MLK-۱۴۰۴۷۰",
+      "dateLabel": "۸ روز پیش",
+      "description": "این واحد در یکی از موقعیت‌های مطلوب پونک قرار گرفته و با طراحی مدرن، نورگیری مناسب و متریال باکیفیت، گزینه‌ای مناسب برای افرادی است که به دنبال فضایی آرام و خوش‌ساخت هستند. طراحی داخلی منظم، آشپزخانه مجهز و دسترسی مناسب به امکانات شهری از ویژگی‌های این ملک است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۱۱ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "۲۲ واحد (۲ واحدی)"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "بتنی مدرن"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ تراورتن و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "داکت اسپلیت و پکیج"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "داکت اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "تمیز و نوساز"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "۲ پارکینگ سندی"
+        }
+      ]
+    },
+    {
+      "id": "p10",
+      "title": "آپارتمان در جنت‌آباد",
+      "city": "tehran",
+      "cityLabel": "تهران",
+      "neighborhood": "جنت‌آباد",
+      "type": "apartment",
+      "typeLabel": "آپارتمان",
+      "deal": "buy",
+      "dealLabel": "خرید",
+      "price": 6,
+      "rent": null,
+      "area": 90,
+      "bedrooms": 2,
+      "year": 1395,
+      "status": "ready",
+      "amenities": [
+        "elevator",
+        "parking"
+      ],
+      "amenityLabels": [
+        "آسانسور",
+        "پارکینگ"
+      ],
+      "photos": 5,
+      "video": false,
+      "days": 9,
+      "score": 5,
+      "badge": "",
+      "image": "assets/img/image_8.webp",
+      "url": "properties/p10/",
+      "listingCode": "MLK-۱۴۰۴۸۱",
+      "dateLabel": "۹ روز پیش",
+      "description": "این واحد در یکی از موقعیت‌های مطلوب جنت‌آباد قرار گرفته و با طراحی مدرن، نورگیری مناسب و متریال باکیفیت، گزینه‌ای مناسب برای افرادی است که به دنبال فضایی آرام و خوش‌ساخت هستند. طراحی داخلی منظم، آشپزخانه مجهز و دسترسی مناسب به امکانات شهری از ویژگی‌های این ملک است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۱۲ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "۲۴ واحد (۲ واحدی)"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "بتنی مدرن"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ تراورتن و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "داکت اسپلیت و پکیج"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "داکت اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "تمیز و نوساز"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "۲ پارکینگ سندی"
+        }
+      ]
+    },
+    {
+      "id": "p11",
+      "title": "آپارتمان در یوسف‌آباد",
+      "city": "tehran",
+      "cityLabel": "تهران",
+      "neighborhood": "یوسف‌آباد",
+      "type": "apartment",
+      "typeLabel": "آپارتمان",
+      "deal": "buy",
+      "dealLabel": "خرید",
+      "price": 11,
+      "rent": null,
+      "area": 105,
+      "bedrooms": 2,
+      "year": 1402,
+      "status": "ready",
+      "amenities": [
+        "elevator",
+        "parking",
+        "storage",
+        "balcony"
+      ],
+      "amenityLabels": [
+        "آسانسور",
+        "پارکینگ",
+        "انباری",
+        "بالکن"
+      ],
+      "photos": 6,
+      "video": false,
+      "days": 10,
+      "score": 6,
+      "badge": "",
+      "image": "assets/img/image_7.webp",
+      "url": "properties/p11/",
+      "listingCode": "MLK-۱۴۰۴۹۲",
+      "dateLabel": "۱۰ روز پیش",
+      "description": "این واحد در یکی از موقعیت‌های مطلوب یوسف‌آباد قرار گرفته و با طراحی مدرن، نورگیری مناسب و متریال باکیفیت، گزینه‌ای مناسب برای افرادی است که به دنبال فضایی آرام و خوش‌ساخت هستند. طراحی داخلی منظم، آشپزخانه مجهز و دسترسی مناسب به امکانات شهری از ویژگی‌های این ملک است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۸ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "۱۶ واحد (۲ واحدی)"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "بتنی مدرن"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ تراورتن و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "داکت اسپلیت و پکیج"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "داکت اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "تمیز و نوساز"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "۲ پارکینگ سندی"
+        }
+      ]
+    },
+    {
+      "id": "p12",
+      "title": "آپارتمان لوکس در الهیه",
+      "city": "tehran",
+      "cityLabel": "تهران",
+      "neighborhood": "الهیه",
+      "type": "apartment",
+      "typeLabel": "آپارتمان",
+      "deal": "buy",
+      "dealLabel": "خرید",
+      "price": 38,
+      "rent": null,
+      "area": 185,
+      "bedrooms": 3,
+      "year": 1401,
+      "status": "ready",
+      "amenities": [
+        "elevator",
+        "parking",
+        "storage",
+        "balcony",
+        "security",
+        "lobby",
+        "pool"
+      ],
+      "amenityLabels": [
+        "آسانسور",
+        "پارکینگ",
+        "انباری",
+        "بالکن",
+        "نگهبانی",
+        "لابی",
+        "استخر"
+      ],
+      "photos": 9,
+      "video": true,
+      "days": 11,
+      "score": 7,
+      "badge": "",
+      "image": "assets/img/image_1.webp",
+      "url": "properties/p12/",
+      "listingCode": "MLK-۱۴۰۵۰۳",
+      "dateLabel": "۱۱ روز پیش",
+      "description": "این واحد در یکی از موقعیت‌های مطلوب الهیه قرار گرفته و با طراحی مدرن، نورگیری مناسب و متریال باکیفیت، گزینه‌ای مناسب برای افرادی است که به دنبال فضایی آرام و خوش‌ساخت هستند. طراحی داخلی منظم، آشپزخانه مجهز و دسترسی مناسب به امکانات شهری از ویژگی‌های این ملک است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۹ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "۱۸ واحد (۲ واحدی)"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "بتنی مدرن"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ تراورتن و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "داکت اسپلیت و پکیج"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "داکت اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "تمیز و نوساز"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "۲ پارکینگ سندی"
+        }
+      ]
+    },
+    {
+      "id": "p13",
+      "title": "آپارتمان نوساز در سعادت‌آباد",
+      "city": "tehran",
+      "cityLabel": "تهران",
+      "neighborhood": "سعادت‌آباد",
+      "type": "apartment",
+      "typeLabel": "آپارتمان",
+      "deal": "buy",
+      "dealLabel": "خرید",
+      "price": 30,
+      "rent": null,
+      "area": 175,
+      "bedrooms": 3,
+      "year": 1404,
+      "status": "ready",
+      "amenities": [
+        "elevator",
+        "parking",
+        "storage",
+        "balcony",
+        "smart"
+      ],
+      "amenityLabels": [
+        "آسانسور",
+        "پارکینگ",
+        "انباری",
+        "بالکن",
+        "سیستم هوشمند"
+      ],
+      "photos": 8,
+      "video": true,
+      "days": 12,
+      "score": 7,
+      "badge": "نوساز",
+      "image": "assets/img/image_4.webp",
+      "url": "properties/p13/",
+      "listingCode": "MLK-۱۴۰۵۱۴",
+      "dateLabel": "۱۲ روز پیش",
+      "description": "این واحد در یکی از موقعیت‌های مطلوب سعادت‌آباد قرار گرفته و با طراحی مدرن، نورگیری مناسب و متریال باکیفیت، گزینه‌ای مناسب برای افرادی است که به دنبال فضایی آرام و خوش‌ساخت هستند. طراحی داخلی منظم، آشپزخانه مجهز و دسترسی مناسب به امکانات شهری از ویژگی‌های این ملک است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۱۰ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "۲۰ واحد (۲ واحدی)"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "بتنی مدرن"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ تراورتن و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "داکت اسپلیت و پکیج"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "داکت اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "تمیز و نوساز"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "۲ پارکینگ سندی"
+        }
+      ]
+    },
+    {
+      "id": "p14",
+      "title": "آپارتمان دوخواب در زعفرانیه",
+      "city": "tehran",
+      "cityLabel": "تهران",
+      "neighborhood": "زعفرانیه",
+      "type": "apartment",
+      "typeLabel": "آپارتمان",
+      "deal": "buy",
+      "dealLabel": "خرید",
+      "price": 26,
+      "rent": null,
+      "area": 150,
+      "bedrooms": 2,
+      "year": 1400,
+      "status": "ready",
+      "amenities": [
+        "elevator",
+        "parking",
+        "storage"
+      ],
+      "amenityLabels": [
+        "آسانسور",
+        "پارکینگ",
+        "انباری"
+      ],
+      "photos": 6,
+      "video": false,
+      "days": 13,
+      "score": 6,
+      "badge": "",
+      "image": "assets/img/image_2.webp",
+      "url": "properties/p14/",
+      "listingCode": "MLK-۱۴۰۵۲۵",
+      "dateLabel": "۱۳ روز پیش",
+      "description": "این واحد در یکی از موقعیت‌های مطلوب زعفرانیه قرار گرفته و با طراحی مدرن، نورگیری مناسب و متریال باکیفیت، گزینه‌ای مناسب برای افرادی است که به دنبال فضایی آرام و خوش‌ساخت هستند. طراحی داخلی منظم، آشپزخانه مجهز و دسترسی مناسب به امکانات شهری از ویژگی‌های این ملک است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۱۱ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "۲۲ واحد (۲ واحدی)"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "بتنی مدرن"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ تراورتن و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "داکت اسپلیت و پکیج"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "داکت اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "تمیز و نوساز"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "۲ پارکینگ سندی"
+        }
+      ]
+    },
+    {
+      "id": "p15",
+      "title": "آپارتمان سه‌خواب در سعادت‌آباد",
+      "city": "tehran",
+      "cityLabel": "تهران",
+      "neighborhood": "سعادت‌آباد",
+      "type": "apartment",
+      "typeLabel": "آپارتمان",
+      "deal": "buy",
+      "dealLabel": "خرید",
+      "price": 24,
+      "rent": null,
+      "area": 160,
+      "bedrooms": 3,
+      "year": 1403,
+      "status": "ready",
+      "amenities": [
+        "elevator",
+        "parking",
+        "storage",
+        "balcony"
+      ],
+      "amenityLabels": [
+        "آسانسور",
+        "پارکینگ",
+        "انباری",
+        "بالکن"
+      ],
+      "photos": 7,
+      "video": true,
+      "days": 14,
+      "score": 6,
+      "badge": "",
+      "image": "assets/img/image_4.webp",
+      "url": "properties/p15/",
+      "listingCode": "MLK-۱۴۰۵۳۶",
+      "dateLabel": "۱۴ روز پیش",
+      "description": "این واحد در یکی از موقعیت‌های مطلوب سعادت‌آباد قرار گرفته و با طراحی مدرن، نورگیری مناسب و متریال باکیفیت، گزینه‌ای مناسب برای افرادی است که به دنبال فضایی آرام و خوش‌ساخت هستند. طراحی داخلی منظم، آشپزخانه مجهز و دسترسی مناسب به امکانات شهری از ویژگی‌های این ملک است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۱۲ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "۲۴ واحد (۲ واحدی)"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "بتنی مدرن"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ تراورتن و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "داکت اسپلیت و پکیج"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "داکت اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "تمیز و نوساز"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "۲ پارکینگ سندی"
+        }
+      ]
+    },
+    {
+      "id": "p16",
+      "title": "آپارتمان در ونک",
+      "city": "tehran",
+      "cityLabel": "تهران",
+      "neighborhood": "ونک",
+      "type": "apartment",
+      "typeLabel": "آپارتمان",
+      "deal": "buy",
+      "dealLabel": "خرید",
+      "price": 20,
+      "rent": null,
+      "area": 130,
+      "bedrooms": 3,
+      "year": 1400,
+      "status": "ready",
+      "amenities": [
+        "elevator",
+        "parking",
+        "storage"
+      ],
+      "amenityLabels": [
+        "آسانسور",
+        "پارکینگ",
+        "انباری"
+      ],
+      "photos": 6,
+      "video": false,
+      "days": 15,
+      "score": 5,
+      "badge": "",
+      "image": "assets/img/image_5.webp",
+      "url": "properties/p16/",
+      "listingCode": "MLK-۱۴۰۵۴۷",
+      "dateLabel": "۱۵ روز پیش",
+      "description": "این واحد در یکی از موقعیت‌های مطلوب ونک قرار گرفته و با طراحی مدرن، نورگیری مناسب و متریال باکیفیت، گزینه‌ای مناسب برای افرادی است که به دنبال فضایی آرام و خوش‌ساخت هستند. طراحی داخلی منظم، آشپزخانه مجهز و دسترسی مناسب به امکانات شهری از ویژگی‌های این ملک است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۸ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "۱۶ واحد (۲ واحدی)"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "بتنی مدرن"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ تراورتن و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "داکت اسپلیت و پکیج"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "داکت اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "تمیز و نوساز"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "۲ پارکینگ سندی"
+        }
+      ]
+    },
+    {
+      "id": "p17",
+      "title": "ویلای حیاط‌دار در شهرک غرب",
+      "city": "tehran",
+      "cityLabel": "تهران",
+      "neighborhood": "شهرک غرب",
+      "type": "villa",
+      "typeLabel": "خانه و ویلا",
+      "deal": "buy",
+      "dealLabel": "خرید",
+      "price": 32,
+      "rent": null,
+      "area": 280,
+      "bedrooms": 4,
+      "year": 1402,
+      "status": "ready",
+      "amenities": [
+        "parking",
+        "storage",
+        "balcony",
+        "pool",
+        "security",
+        "lobby"
+      ],
+      "amenityLabels": [
+        "پارکینگ",
+        "انباری",
+        "بالکن",
+        "استخر",
+        "نگهبانی",
+        "لابی"
+      ],
+      "photos": 10,
+      "video": true,
+      "days": 16,
+      "score": 7,
+      "badge": "منتخب ملکینو",
+      "image": "assets/img/image_6.webp",
+      "url": "properties/p17/",
+      "listingCode": "MLK-۱۴۰۵۵۸",
+      "dateLabel": "۱۶ روز پیش",
+      "description": "این ویلا در محله شهرک غرب شهر تهران با متراژ ۲۸۰ متر قرار دارد و برای زندگی آرام در دل طبیعت یا سکونت خانوادگی مناسب است. پلان باز، نورگیری مناسب و دسترسی آسان به امکانات شهری از ویژگی‌های این ملک است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۲ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "ویلای مستقل"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "اسکلت بتنی"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "پکیج و رادیاتور"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "حیاط و محوطه اختصاصی"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "پارکینگ سرپوشیده"
+        }
+      ]
+    },
+    {
+      "id": "p18",
+      "title": "ویلای حیاط‌دار در کن",
+      "city": "tehran",
+      "cityLabel": "تهران",
+      "neighborhood": "کن",
+      "type": "villa",
+      "typeLabel": "خانه و ویلا",
+      "deal": "buy",
+      "dealLabel": "خرید",
+      "price": 14,
+      "rent": null,
+      "area": 220,
+      "bedrooms": 3,
+      "year": 1399,
+      "status": "ready",
+      "amenities": [
+        "parking",
+        "storage",
+        "balcony"
+      ],
+      "amenityLabels": [
+        "پارکینگ",
+        "انباری",
+        "بالکن"
+      ],
+      "photos": 7,
+      "video": false,
+      "days": 17,
+      "score": 5,
+      "badge": "",
+      "image": "assets/img/image_6.webp",
+      "url": "properties/p18/",
+      "listingCode": "MLK-۱۴۰۵۶۹",
+      "dateLabel": "۱۷ روز پیش",
+      "description": "این ویلا در محله کن شهر تهران با متراژ ۲۲۰ متر قرار دارد و برای زندگی آرام در دل طبیعت یا سکونت خانوادگی مناسب است. پلان باز، نورگیری مناسب و دسترسی آسان به امکانات شهری از ویژگی‌های این ملک است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۳ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "ویلای مستقل"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "اسکلت بتنی"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "پکیج و رادیاتور"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "حیاط و محوطه اختصاصی"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "پارکینگ سرپوشیده"
+        }
+      ]
+    },
+    {
+      "id": "p19",
+      "title": "واحد اداری در ونک",
+      "city": "tehran",
+      "cityLabel": "تهران",
+      "neighborhood": "ونک",
+      "type": "office",
+      "typeLabel": "دفتر کار",
+      "deal": "buy",
+      "dealLabel": "خرید",
+      "price": 12,
+      "rent": null,
+      "area": 110,
+      "bedrooms": 0,
+      "year": 1401,
+      "status": "ready",
+      "amenities": [
+        "elevator",
+        "parking",
+        "lobby"
+      ],
+      "amenityLabels": [
+        "آسانسور",
+        "پارکینگ",
+        "لابی"
+      ],
+      "photos": 5,
+      "video": false,
+      "days": 18,
+      "score": 6,
+      "badge": "",
+      "image": "assets/img/image_5.webp",
+      "url": "properties/p19/",
+      "listingCode": "MLK-۱۴۰۵۸۰",
+      "dateLabel": "۱۸ روز پیش",
+      "description": "این واحد اداری در محله ونک شهر تهران با متراژ ۱۱۰ متر قرار دارد و برای دفتر کار، شرکت‌های نوپا یا شعبه سازمانی مناسب است. دسترسی آسان به معابر اصلی و امکانات اداری ساختمان از ویژگی‌های این ملک است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۶ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "۱۲ واحد (۲ واحدی)"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "بتنی مدرن"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ تراورتن و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "داکت اسپلیت و پکیج"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "داکت اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "تمیز و نوساز"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "۲ پارکینگ سندی"
+        }
+      ]
+    },
+    {
+      "id": "p20",
+      "title": "دفتر کار در سعادت‌آباد",
+      "city": "tehran",
+      "cityLabel": "تهران",
+      "neighborhood": "سعادت‌آباد",
+      "type": "office",
+      "typeLabel": "دفتر کار",
+      "deal": "buy",
+      "dealLabel": "خرید",
+      "price": 16,
+      "rent": null,
+      "area": 95,
+      "bedrooms": 0,
+      "year": 1400,
+      "status": "ready",
+      "amenities": [
+        "elevator",
+        "parking",
+        "lobby",
+        "security"
+      ],
+      "amenityLabels": [
+        "آسانسور",
+        "پارکینگ",
+        "لابی",
+        "نگهبانی"
+      ],
+      "photos": 6,
+      "video": true,
+      "days": 19,
+      "score": 5,
+      "badge": "",
+      "image": "assets/img/image_10.webp",
+      "url": "properties/p20/",
+      "listingCode": "MLK-۱۴۰۵۹۱",
+      "dateLabel": "۱۹ روز پیش",
+      "description": "این واحد اداری در محله سعادت‌آباد شهر تهران با متراژ ۹۵ متر قرار دارد و برای دفتر کار، شرکت‌های نوپا یا شعبه سازمانی مناسب است. دسترسی آسان به معابر اصلی و امکانات اداری ساختمان از ویژگی‌های این ملک است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۷ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "۱۴ واحد (۲ واحدی)"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "بتنی مدرن"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ تراورتن و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "داکت اسپلیت و پکیج"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "داکت اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "تمیز و نوساز"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "۲ پارکینگ سندی"
+        }
+      ]
+    },
+    {
+      "id": "p21",
+      "title": "مغازه تجاری در جردن",
+      "city": "tehran",
+      "cityLabel": "تهران",
+      "neighborhood": "جردن",
+      "type": "shop",
+      "typeLabel": "مغازه",
+      "deal": "buy",
+      "dealLabel": "خرید",
+      "price": 25,
+      "rent": null,
+      "area": 65,
+      "bedrooms": 0,
+      "year": 1402,
+      "status": "ready",
+      "amenities": [
+        "storage"
+      ],
+      "amenityLabels": [
+        "انباری"
+      ],
+      "photos": 5,
+      "video": false,
+      "days": 6,
+      "score": 6,
+      "badge": "تجاری",
+      "image": "assets/img/image_12.webp",
+      "url": "properties/p21/",
+      "listingCode": "MLK-۱۴۰۶۰۲",
+      "dateLabel": "۶ روز پیش",
+      "description": "این واحد تجاری در محله جردن شهر تهران با مساحت ۶۵ متر قرار دارد و برای کسب‌وکارهای خرده‌فروشی، فروشگاهی یا خدماتی مناسب است. تردد مناسب و دسترسی آسان به مشتری از مزایای آن است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۳ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "۶ واحد (۲ واحدی)"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "بتنی مدرن"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ تراورتن و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "داکت اسپلیت و پکیج"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "داکت اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "تمیز و نوساز"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "۲ پارکینگ سندی"
+        }
+      ]
+    },
+    {
+      "id": "p22",
+      "title": "مغازه تجاری در نارمک",
+      "city": "tehran",
+      "cityLabel": "تهران",
+      "neighborhood": "نارمک",
+      "type": "shop",
+      "typeLabel": "مغازه",
+      "deal": "buy",
+      "dealLabel": "خرید",
+      "price": 8,
+      "rent": null,
+      "area": 45,
+      "bedrooms": 0,
+      "year": 1394,
+      "status": "ready",
+      "amenities": [
+        "storage"
+      ],
+      "amenityLabels": [
+        "انباری"
+      ],
+      "photos": 4,
+      "video": false,
+      "days": 20,
+      "score": 4,
+      "badge": "",
+      "image": "assets/img/image_8.webp",
+      "url": "properties/p22/",
+      "listingCode": "MLK-۱۴۰۶۱۳",
+      "dateLabel": "۲۰ روز پیش",
+      "description": "این واحد تجاری در محله نارمک شهر تهران با مساحت ۴۵ متر قرار دارد و برای کسب‌وکارهای خرده‌فروشی، فروشگاهی یا خدماتی مناسب است. تردد مناسب و دسترسی آسان به مشتری از مزایای آن است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۱ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "۲ واحد (۲ واحدی)"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "بتنی مدرن"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ تراورتن و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "داکت اسپلیت و پکیج"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "داکت اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "تمیز و نوساز"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "۲ پارکینگ سندی"
+        }
+      ]
+    },
+    {
+      "id": "p23",
+      "title": "واحد تجاری در پاسداران",
+      "city": "tehran",
+      "cityLabel": "تهران",
+      "neighborhood": "پاسداران",
+      "type": "commercial",
+      "typeLabel": "واحد تجاری",
+      "deal": "buy",
+      "dealLabel": "خرید",
+      "price": 30,
+      "rent": null,
+      "area": 120,
+      "bedrooms": 0,
+      "year": 1401,
+      "status": "ready",
+      "amenities": [
+        "elevator",
+        "parking",
+        "lobby",
+        "security"
+      ],
+      "amenityLabels": [
+        "آسانسور",
+        "پارکینگ",
+        "لابی",
+        "نگهبانی"
+      ],
+      "photos": 6,
+      "video": false,
+      "days": 21,
+      "score": 5,
+      "badge": "",
+      "image": "assets/img/image_7.webp",
+      "url": "properties/p23/",
+      "listingCode": "MLK-۱۴۰۶۲۴",
+      "dateLabel": "۲۱ روز پیش",
+      "description": "این واحد تجاری در محله پاسداران شهر تهران با مساحت ۱۲۰ متر قرار دارد و برای کسب‌وکارهای خرده‌فروشی، فروشگاهی یا خدماتی مناسب است. تردد مناسب و دسترسی آسان به مشتری از مزایای آن است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۴ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "۸ واحد (۲ واحدی)"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "بتنی مدرن"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ تراورتن و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "داکت اسپلیت و پکیج"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "داکت اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "تمیز و نوساز"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "۲ پارکینگ سندی"
+        }
+      ]
+    },
+    {
+      "id": "p24",
+      "title": "انبار در شهرک غرب",
+      "city": "tehran",
+      "cityLabel": "تهران",
+      "neighborhood": "شهرک غرب",
+      "type": "warehouse",
+      "typeLabel": "انبار",
+      "deal": "buy",
+      "dealLabel": "خرید",
+      "price": 9,
+      "rent": null,
+      "area": 200,
+      "bedrooms": 0,
+      "year": 1396,
+      "status": "ready",
+      "amenities": [
+        "parking"
+      ],
+      "amenityLabels": [
+        "پارکینگ"
+      ],
+      "photos": 4,
+      "video": false,
+      "days": 22,
+      "score": 3,
+      "badge": "",
+      "image": "assets/img/image_8.webp",
+      "url": "properties/p24/",
+      "listingCode": "MLK-۱۴۰۶۳۵",
+      "dateLabel": "۲۲ روز پیش",
+      "description": "این انبار در محله شهرک غرب شهر تهران با مساحت ۲۰۰ متر قرار دارد و برای نگهداری کالا و تجهیزات مناسب است. دسترسی آسان به جاده‌های اصلی و امکان بارگیری سریع از مزایای آن است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۱ طبقه"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "فلزی"
+        },
+        {
+          "label": "دسترسی",
+          "value": "دسترسی مناسب برای بارگیری"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "فضای اختصاصی"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "بدون پارکینگ"
+        }
+      ]
+    },
+    {
+      "id": "p25",
+      "title": "زمین کلنگی در نارمک",
+      "city": "tehran",
+      "cityLabel": "تهران",
+      "neighborhood": "نارمک",
+      "type": "land",
+      "typeLabel": "زمین و کلنگی",
+      "deal": "buy",
+      "dealLabel": "خرید",
+      "price": 10,
+      "rent": null,
+      "area": 150,
+      "bedrooms": 0,
+      "year": 0,
+      "status": "unfinished",
+      "amenities": [],
+      "amenityLabels": [],
+      "photos": 3,
+      "video": false,
+      "days": 23,
+      "score": 3,
+      "badge": "",
+      "image": "assets/img/image_9.webp",
+      "url": "properties/p25/",
+      "listingCode": "MLK-۱۴۰۶۴۶",
+      "dateLabel": "۲۳ روز پیش",
+      "description": "این زمین در محله نارمک شهر تهران با مساحت ۱۵۰ متر قرار دارد و برای ساخت‌وساز یا سرمایه‌گذاری بلندمدت مناسب است. دسترسی مناسب به خیابان‌های اصلی و امکانات شهری از مزایای آن است.",
+      "building": [
+        {
+          "label": "کاربری",
+          "value": "مسکونی و تجاری"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "ساخت‌وساز جدید"
+        },
+        {
+          "label": "دسترسی",
+          "value": "خیابان اصلی"
+        },
+        {
+          "label": "حداکثر طبقات مجاز",
+          "value": "۴ طبقه"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "زمین خالی"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "بر اساس طرح ساختمان"
+        }
+      ]
+    },
+    {
+      "id": "p26",
+      "title": "آپارتمان ۱۱۰ متری در ونک",
+      "city": "tehran",
+      "cityLabel": "تهران",
+      "neighborhood": "ونک",
+      "type": "apartment",
+      "typeLabel": "آپارتمان",
+      "deal": "rent",
+      "dealLabel": "رهن و اجاره",
+      "price": 2,
+      "rent": 25,
+      "area": 110,
+      "bedrooms": 2,
+      "year": 1400,
+      "status": "ready",
+      "amenities": [
+        "elevator",
+        "parking",
+        "storage"
+      ],
+      "amenityLabels": [
+        "آسانسور",
+        "پارکینگ",
+        "انباری"
+      ],
+      "photos": 6,
+      "video": false,
+      "days": 5,
+      "score": 6,
+      "badge": "",
+      "image": "assets/img/image_5.webp",
+      "url": "properties/p26/",
+      "listingCode": "MLK-۱۴۰۶۵۷",
+      "dateLabel": "۵ روز پیش",
+      "description": "این واحد در یکی از موقعیت‌های مطلوب ونک قرار گرفته و با طراحی مدرن، نورگیری مناسب و متریال باکیفیت، گزینه‌ای مناسب برای افرادی است که به دنبال فضایی آرام و خوش‌ساخت هستند. طراحی داخلی منظم، آشپزخانه مجهز و دسترسی مناسب به امکانات شهری از ویژگی‌های این ملک است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۸ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "۱۶ واحد (۲ واحدی)"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "بتنی مدرن"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ تراورتن و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "داکت اسپلیت و پکیج"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "داکت اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "تمیز و نوساز"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "۲ پارکینگ سندی"
+        }
+      ]
+    },
+    {
+      "id": "p27",
+      "title": "آپارتمان نوساز در سعادت‌آباد",
+      "city": "tehran",
+      "cityLabel": "تهران",
+      "neighborhood": "سعادت‌آباد",
+      "type": "apartment",
+      "typeLabel": "آپارتمان",
+      "deal": "rent",
+      "dealLabel": "رهن و اجاره",
+      "price": 3,
+      "rent": 40,
+      "area": 130,
+      "bedrooms": 2,
+      "year": 1403,
+      "status": "ready",
+      "amenities": [
+        "elevator",
+        "parking",
+        "storage",
+        "balcony"
+      ],
+      "amenityLabels": [
+        "آسانسور",
+        "پارکینگ",
+        "انباری",
+        "بالکن"
+      ],
+      "photos": 7,
+      "video": true,
+      "days": 8,
+      "score": 6,
+      "badge": "نوساز",
+      "image": "assets/img/image_4.webp",
+      "url": "properties/p27/",
+      "listingCode": "MLK-۱۴۰۶۶۸",
+      "dateLabel": "۸ روز پیش",
+      "description": "این واحد در یکی از موقعیت‌های مطلوب سعادت‌آباد قرار گرفته و با طراحی مدرن، نورگیری مناسب و متریال باکیفیت، گزینه‌ای مناسب برای افرادی است که به دنبال فضایی آرام و خوش‌ساخت هستند. طراحی داخلی منظم، آشپزخانه مجهز و دسترسی مناسب به امکانات شهری از ویژگی‌های این ملک است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۹ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "۱۸ واحد (۲ واحدی)"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "بتنی مدرن"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ تراورتن و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "داکت اسپلیت و پکیج"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "داکت اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "تمیز و نوساز"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "۲ پارکینگ سندی"
+        }
+      ]
+    },
+    {
+      "id": "p28",
+      "title": "آپارتمان دوخواب در پاسداران",
+      "city": "tehran",
+      "cityLabel": "تهران",
+      "neighborhood": "پاسداران",
+      "type": "apartment",
+      "typeLabel": "آپارتمان",
+      "deal": "rent",
+      "dealLabel": "رهن و اجاره",
+      "price": 1.5,
+      "rent": 22,
+      "area": 85,
+      "bedrooms": 2,
+      "year": 1398,
+      "status": "ready",
+      "amenities": [
+        "elevator",
+        "parking"
+      ],
+      "amenityLabels": [
+        "آسانسور",
+        "پارکینگ"
+      ],
+      "photos": 5,
+      "video": false,
+      "days": 10,
+      "score": 5,
+      "badge": "",
+      "image": "assets/img/image_7.webp",
+      "url": "properties/p28/",
+      "listingCode": "MLK-۱۴۰۶۷۹",
+      "dateLabel": "۱۰ روز پیش",
+      "description": "این واحد در یکی از موقعیت‌های مطلوب پاسداران قرار گرفته و با طراحی مدرن، نورگیری مناسب و متریال باکیفیت، گزینه‌ای مناسب برای افرادی است که به دنبال فضایی آرام و خوش‌ساخت هستند. طراحی داخلی منظم، آشپزخانه مجهز و دسترسی مناسب به امکانات شهری از ویژگی‌های این ملک است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۱۰ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "۲۰ واحد (۲ واحدی)"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "بتنی مدرن"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ تراورتن و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "داکت اسپلیت و پکیج"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "داکت اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "تمیز و نوساز"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "۲ پارکینگ سندی"
+        }
+      ]
+    },
+    {
+      "id": "p29",
+      "title": "آپارتمان تک‌خواب در یوسف‌آباد",
+      "city": "tehran",
+      "cityLabel": "تهران",
+      "neighborhood": "یوسف‌آباد",
+      "type": "apartment",
+      "typeLabel": "آپارتمان",
+      "deal": "rent",
+      "dealLabel": "رهن و اجاره",
+      "price": 0.8,
+      "rent": 14,
+      "area": 55,
+      "bedrooms": 1,
+      "year": 1399,
+      "status": "ready",
+      "amenities": [
+        "elevator",
+        "parking"
+      ],
+      "amenityLabels": [
+        "آسانسور",
+        "پارکینگ"
+      ],
+      "photos": 4,
+      "video": false,
+      "days": 12,
+      "score": 4,
+      "badge": "",
+      "image": "assets/img/image_9.webp",
+      "url": "properties/p29/",
+      "listingCode": "MLK-۱۴۰۶۹۰",
+      "dateLabel": "۱۲ روز پیش",
+      "description": "این واحد در یکی از موقعیت‌های مطلوب یوسف‌آباد قرار گرفته و با طراحی مدرن، نورگیری مناسب و متریال باکیفیت، گزینه‌ای مناسب برای افرادی است که به دنبال فضایی آرام و خوش‌ساخت هستند. طراحی داخلی منظم، آشپزخانه مجهز و دسترسی مناسب به امکانات شهری از ویژگی‌های این ملک است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۱۱ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "۲۲ واحد (۲ واحدی)"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "بتنی مدرن"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ تراورتن و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "داکت اسپلیت و پکیج"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "داکت اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "تمیز و نوساز"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "۲ پارکینگ سندی"
+        }
+      ]
+    },
+    {
+      "id": "p30",
+      "title": "آپارتمان سه‌خواب در شهرک غرب",
+      "city": "tehran",
+      "cityLabel": "تهران",
+      "neighborhood": "شهرک غرب",
+      "type": "apartment",
+      "typeLabel": "آپارتمان",
+      "deal": "rent",
+      "dealLabel": "رهن و اجاره",
+      "price": 2.5,
+      "rent": 35,
+      "area": 120,
+      "bedrooms": 3,
+      "year": 1402,
+      "status": "ready",
+      "amenities": [
+        "elevator",
+        "parking",
+        "storage",
+        "security"
+      ],
+      "amenityLabels": [
+        "آسانسور",
+        "پارکینگ",
+        "انباری",
+        "نگهبانی"
+      ],
+      "photos": 6,
+      "video": true,
+      "days": 14,
+      "score": 5,
+      "badge": "",
+      "image": "assets/img/image_10.webp",
+      "url": "properties/p30/",
+      "listingCode": "MLK-۱۴۰۷۰۱",
+      "dateLabel": "۱۴ روز پیش",
+      "description": "این واحد در یکی از موقعیت‌های مطلوب شهرک غرب قرار گرفته و با طراحی مدرن، نورگیری مناسب و متریال باکیفیت، گزینه‌ای مناسب برای افرادی است که به دنبال فضایی آرام و خوش‌ساخت هستند. طراحی داخلی منظم، آشپزخانه مجهز و دسترسی مناسب به امکانات شهری از ویژگی‌های این ملک است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۱۲ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "۲۴ واحد (۲ واحدی)"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "بتنی مدرن"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ تراورتن و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "داکت اسپلیت و پکیج"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "داکت اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "تمیز و نوساز"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "۲ پارکینگ سندی"
+        }
+      ]
+    },
+    {
+      "id": "p31",
+      "title": "پیش‌فروش پروژه در سعادت‌آباد",
+      "city": "tehran",
+      "cityLabel": "تهران",
+      "neighborhood": "سعادت‌آباد",
+      "type": "apartment",
+      "typeLabel": "آپارتمان",
+      "deal": "presale",
+      "dealLabel": "پیش‌فروش",
+      "price": 30,
+      "rent": null,
+      "area": 150,
+      "bedrooms": 3,
+      "year": 1405,
+      "status": "building",
+      "amenities": [
+        "elevator",
+        "parking",
+        "lobby",
+        "security",
+        "pool"
+      ],
+      "amenityLabels": [
+        "آسانسور",
+        "پارکینگ",
+        "لابی",
+        "نگهبانی",
+        "استخر"
+      ],
+      "photos": 6,
+      "video": true,
+      "days": 7,
+      "score": 7,
+      "badge": "پیش‌فروش",
+      "image": "assets/img/image_4.webp",
+      "url": "properties/p31/",
+      "listingCode": "MLK-۱۴۰۷۱۲",
+      "dateLabel": "۷ روز پیش",
+      "description": "این واحد در یکی از موقعیت‌های مطلوب سعادت‌آباد قرار گرفته و با طراحی مدرن، نورگیری مناسب و متریال باکیفیت، گزینه‌ای مناسب برای افرادی است که به دنبال فضایی آرام و خوش‌ساخت هستند. طراحی داخلی منظم، آشپزخانه مجهز و دسترسی مناسب به امکانات شهری از ویژگی‌های این ملک است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۸ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "۱۶ واحد (۲ واحدی)"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "بتنی مدرن"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ تراورتن و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "داکت اسپلیت و پکیج"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "داکت اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "تمیز و نوساز"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "۲ پارکینگ سندی"
+        }
+      ]
+    },
+    {
+      "id": "p32",
+      "title": "پیش‌فروش واحد اداری در ونک",
+      "city": "tehran",
+      "cityLabel": "تهران",
+      "neighborhood": "ونک",
+      "type": "office",
+      "typeLabel": "دفتر کار",
+      "deal": "presale",
+      "dealLabel": "پیش‌فروش",
+      "price": 18,
+      "rent": null,
+      "area": 90,
+      "bedrooms": 0,
+      "year": 1405,
+      "status": "building",
+      "amenities": [
+        "elevator",
+        "parking",
+        "lobby"
+      ],
+      "amenityLabels": [
+        "آسانسور",
+        "پارکینگ",
+        "لابی"
+      ],
+      "photos": 4,
+      "video": false,
+      "days": 11,
+      "score": 5,
+      "badge": "پیش‌فروش",
+      "image": "assets/img/image_5.webp",
+      "url": "properties/p32/",
+      "listingCode": "MLK-۱۴۰۷۲۳",
+      "dateLabel": "۱۱ روز پیش",
+      "description": "این واحد اداری در محله ونک شهر تهران با متراژ ۹۰ متر قرار دارد و برای دفتر کار، شرکت‌های نوپا یا شعبه سازمانی مناسب است. دسترسی آسان به معابر اصلی و امکانات اداری ساختمان از ویژگی‌های این ملک است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۱۱ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "۲۲ واحد (۲ واحدی)"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "بتنی مدرن"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ تراورتن و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "داکت اسپلیت و پکیج"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "داکت اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "تمیز و نوساز"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "۲ پارکینگ سندی"
+        }
+      ]
+    },
+    {
+      "id": "p33",
+      "title": "مشارکت در ساخت زمین در نارمک",
+      "city": "tehran",
+      "cityLabel": "تهران",
+      "neighborhood": "نارمک",
+      "type": "land",
+      "typeLabel": "زمین و کلنگی",
+      "deal": "partnership",
+      "dealLabel": "مشارکت در ساخت",
+      "price": 12,
+      "rent": null,
+      "area": 200,
+      "bedrooms": 0,
+      "year": 0,
+      "status": "building",
+      "amenities": [],
+      "amenityLabels": [],
+      "photos": 3,
+      "video": false,
+      "days": 13,
+      "score": 4,
+      "badge": "مشارکت",
+      "image": "assets/img/image_8.webp",
+      "url": "properties/p33/",
+      "listingCode": "MLK-۱۴۰۷۳۴",
+      "dateLabel": "۱۳ روز پیش",
+      "description": "این زمین در محله نارمک شهر تهران با مساحت ۲۰۰ متر قرار دارد و برای ساخت‌وساز یا سرمایه‌گذاری بلندمدت مناسب است. دسترسی مناسب به خیابان‌های اصلی و امکانات شهری از مزایای آن است.",
+      "building": [
+        {
+          "label": "کاربری",
+          "value": "مسکونی و تجاری"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "ساخت‌وساز جدید"
+        },
+        {
+          "label": "دسترسی",
+          "value": "خیابان اصلی"
+        },
+        {
+          "label": "حداکثر طبقات مجاز",
+          "value": "۴ طبقه"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "زمین خالی"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "بر اساس طرح ساختمان"
+        }
+      ]
+    },
+    {
+      "id": "p34",
+      "title": "مشارکت در ساخت پروژه در شهرک غرب",
+      "city": "tehran",
+      "cityLabel": "تهران",
+      "neighborhood": "شهرک غرب",
+      "type": "apartment",
+      "typeLabel": "آپارتمان",
+      "deal": "partnership",
+      "dealLabel": "مشارکت در ساخت",
+      "price": 20,
+      "rent": null,
+      "area": 180,
+      "bedrooms": 3,
+      "year": 1405,
+      "status": "building",
+      "amenities": [
+        "elevator",
+        "parking",
+        "lobby",
+        "security"
+      ],
+      "amenityLabels": [
+        "آسانسور",
+        "پارکینگ",
+        "لابی",
+        "نگهبانی"
+      ],
+      "photos": 5,
+      "video": false,
+      "days": 16,
+      "score": 4,
+      "badge": "مشارکت",
+      "image": "assets/img/image_10.webp",
+      "url": "properties/p34/",
+      "listingCode": "MLK-۱۴۰۷۴۵",
+      "dateLabel": "۱۶ روز پیش",
+      "description": "این واحد در یکی از موقعیت‌های مطلوب شهرک غرب قرار گرفته و با طراحی مدرن، نورگیری مناسب و متریال باکیفیت، گزینه‌ای مناسب برای افرادی است که به دنبال فضایی آرام و خوش‌ساخت هستند. طراحی داخلی منظم، آشپزخانه مجهز و دسترسی مناسب به امکانات شهری از ویژگی‌های این ملک است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۱۱ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "۲۲ واحد (۲ واحدی)"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "بتنی مدرن"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ تراورتن و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "داکت اسپلیت و پکیج"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "داکت اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "تمیز و نوساز"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "۲ پارکینگ سندی"
+        }
+      ]
+    },
+    {
+      "id": "p35",
+      "title": "آپارتمان در عظیمیه",
+      "city": "karaj",
+      "cityLabel": "کرج",
+      "neighborhood": "عظیمیه",
+      "type": "apartment",
+      "typeLabel": "آپارتمان",
+      "deal": "buy",
+      "dealLabel": "خرید",
+      "price": 8.5,
+      "rent": null,
+      "area": 120,
+      "bedrooms": 2,
+      "year": 1402,
+      "status": "ready",
+      "amenities": [
+        "elevator",
+        "parking",
+        "storage"
+      ],
+      "amenityLabels": [
+        "آسانسور",
+        "پارکینگ",
+        "انباری"
+      ],
+      "photos": 6,
+      "video": false,
+      "days": 9,
+      "score": 6,
+      "badge": "",
+      "image": "assets/img/image_3.webp",
+      "url": "properties/p35/",
+      "listingCode": "MLK-۱۴۰۷۵۶",
+      "dateLabel": "۹ روز پیش",
+      "description": "این واحد در یکی از موقعیت‌های مطلوب عظیمیه قرار گرفته و با طراحی مدرن، نورگیری مناسب و متریال باکیفیت، گزینه‌ای مناسب برای افرادی است که به دنبال فضایی آرام و خوش‌ساخت هستند. طراحی داخلی منظم، آشپزخانه مجهز و دسترسی مناسب به امکانات شهری از ویژگی‌های این ملک است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۱۲ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "۲۴ واحد (۲ واحدی)"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "بتنی مدرن"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ تراورتن و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "داکت اسپلیت و پکیج"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "داکت اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "تمیز و نوساز"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "۲ پارکینگ سندی"
+        }
+      ]
+    },
+    {
+      "id": "p36",
+      "title": "ویلای لوکس در کردان",
+      "city": "karaj",
+      "cityLabel": "کرج",
+      "neighborhood": "کردان",
+      "type": "villa",
+      "typeLabel": "خانه و ویلا",
+      "deal": "buy",
+      "dealLabel": "خرید",
+      "price": 18,
+      "rent": null,
+      "area": 350,
+      "bedrooms": 5,
+      "year": 1402,
+      "status": "ready",
+      "amenities": [
+        "parking",
+        "pool",
+        "balcony",
+        "security"
+      ],
+      "amenityLabels": [
+        "پارکینگ",
+        "استخر",
+        "بالکن",
+        "نگهبانی"
+      ],
+      "photos": 9,
+      "video": true,
+      "days": 3,
+      "score": 8,
+      "badge": "منتخب ملکینو",
+      "image": "assets/img/image_3.webp",
+      "url": "properties/p36/",
+      "listingCode": "MLK-۱۴۰۷۶۷",
+      "dateLabel": "۳ روز پیش",
+      "description": "این ویلا در محله کردان شهر کرج با متراژ ۳۵۰ متر قرار دارد و برای زندگی آرام در دل طبیعت یا سکونت خانوادگی مناسب است. پلان باز، نورگیری مناسب و دسترسی آسان به امکانات شهری از ویژگی‌های این ملک است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۳ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "ویلای مستقل"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "اسکلت بتنی"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "پکیج و رادیاتور"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "حیاط و محوطه اختصاصی"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "پارکینگ سرپوشیده"
+        }
+      ]
+    },
+    {
+      "id": "p37",
+      "title": "آپارتمان در مهرشهر",
+      "city": "karaj",
+      "cityLabel": "کرج",
+      "neighborhood": "مهرشهر",
+      "type": "apartment",
+      "typeLabel": "آپارتمان",
+      "deal": "buy",
+      "dealLabel": "خرید",
+      "price": 4,
+      "rent": null,
+      "area": 85,
+      "bedrooms": 2,
+      "year": 1398,
+      "status": "ready",
+      "amenities": [
+        "elevator",
+        "parking"
+      ],
+      "amenityLabels": [
+        "آسانسور",
+        "پارکینگ"
+      ],
+      "photos": 5,
+      "video": false,
+      "days": 15,
+      "score": 4,
+      "badge": "",
+      "image": "assets/img/image_8.webp",
+      "url": "properties/p37/",
+      "listingCode": "MLK-۱۴۰۷۷۸",
+      "dateLabel": "۱۵ روز پیش",
+      "description": "این واحد در یکی از موقعیت‌های مطلوب مهرشهر قرار گرفته و با طراحی مدرن، نورگیری مناسب و متریال باکیفیت، گزینه‌ای مناسب برای افرادی است که به دنبال فضایی آرام و خوش‌ساخت هستند. طراحی داخلی منظم، آشپزخانه مجهز و دسترسی مناسب به امکانات شهری از ویژگی‌های این ملک است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۹ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "۱۸ واحد (۲ واحدی)"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "بتنی مدرن"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ تراورتن و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "داکت اسپلیت و پکیج"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "داکت اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "تمیز و نوساز"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "۲ پارکینگ سندی"
+        }
+      ]
+    },
+    {
+      "id": "p38",
+      "title": "آپارتمان در گوهردشت",
+      "city": "karaj",
+      "cityLabel": "کرج",
+      "neighborhood": "گوهردشت",
+      "type": "apartment",
+      "typeLabel": "آپارتمان",
+      "deal": "rent",
+      "dealLabel": "رهن و اجاره",
+      "price": 0.5,
+      "rent": 8,
+      "area": 75,
+      "bedrooms": 2,
+      "year": 1396,
+      "status": "ready",
+      "amenities": [
+        "elevator",
+        "parking"
+      ],
+      "amenityLabels": [
+        "آسانسور",
+        "پارکینگ"
+      ],
+      "photos": 4,
+      "video": false,
+      "days": 18,
+      "score": 3,
+      "badge": "",
+      "image": "assets/img/image_8.webp",
+      "url": "properties/p38/",
+      "listingCode": "MLK-۱۴۰۷۸۹",
+      "dateLabel": "۱۸ روز پیش",
+      "description": "این واحد در یکی از موقعیت‌های مطلوب گوهردشت قرار گرفته و با طراحی مدرن، نورگیری مناسب و متریال باکیفیت، گزینه‌ای مناسب برای افرادی است که به دنبال فضایی آرام و خوش‌ساخت هستند. طراحی داخلی منظم، آشپزخانه مجهز و دسترسی مناسب به امکانات شهری از ویژگی‌های این ملک است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۱۰ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "۲۰ واحد (۲ واحدی)"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "بتنی مدرن"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ تراورتن و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "داکت اسپلیت و پکیج"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "داکت اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "تمیز و نوساز"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "۲ پارکینگ سندی"
+        }
+      ]
+    },
+    {
+      "id": "p39",
+      "title": "آپارتمان در وکیل‌آباد",
+      "city": "mashhad",
+      "cityLabel": "مشهد",
+      "neighborhood": "وکیل‌آباد",
+      "type": "apartment",
+      "typeLabel": "آپارتمان",
+      "deal": "buy",
+      "dealLabel": "خرید",
+      "price": 6,
+      "rent": null,
+      "area": 110,
+      "bedrooms": 2,
+      "year": 1403,
+      "status": "ready",
+      "amenities": [
+        "elevator",
+        "parking",
+        "storage"
+      ],
+      "amenityLabels": [
+        "آسانسور",
+        "پارکینگ",
+        "انباری"
+      ],
+      "photos": 6,
+      "video": false,
+      "days": 10,
+      "score": 5,
+      "badge": "",
+      "image": "assets/img/image_4.webp",
+      "url": "properties/p39/",
+      "listingCode": "MLK-۱۴۰۸۰۰",
+      "dateLabel": "۱۰ روز پیش",
+      "description": "این واحد در یکی از موقعیت‌های مطلوب وکیل‌آباد قرار گرفته و با طراحی مدرن، نورگیری مناسب و متریال باکیفیت، گزینه‌ای مناسب برای افرادی است که به دنبال فضایی آرام و خوش‌ساخت هستند. طراحی داخلی منظم، آشپزخانه مجهز و دسترسی مناسب به امکانات شهری از ویژگی‌های این ملک است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۱۱ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "۲۲ واحد (۲ واحدی)"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "بتنی مدرن"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ تراورتن و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "داکت اسپلیت و پکیج"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "داکت اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "تمیز و نوساز"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "۲ پارکینگ سندی"
+        }
+      ]
+    },
+    {
+      "id": "p40",
+      "title": "آپارتمان در هاشمیه",
+      "city": "mashhad",
+      "cityLabel": "مشهد",
+      "neighborhood": "هاشمیه",
+      "type": "apartment",
+      "typeLabel": "آپارتمان",
+      "deal": "buy",
+      "dealLabel": "خرید",
+      "price": 9,
+      "rent": null,
+      "area": 140,
+      "bedrooms": 3,
+      "year": 1402,
+      "status": "ready",
+      "amenities": [
+        "elevator",
+        "parking",
+        "storage",
+        "balcony"
+      ],
+      "amenityLabels": [
+        "آسانسور",
+        "پارکینگ",
+        "انباری",
+        "بالکن"
+      ],
+      "photos": 7,
+      "video": true,
+      "days": 13,
+      "score": 5,
+      "badge": "",
+      "image": "assets/img/image_10.webp",
+      "url": "properties/p40/",
+      "listingCode": "MLK-۱۴۰۸۱۱",
+      "dateLabel": "۱۳ روز پیش",
+      "description": "این واحد در یکی از موقعیت‌های مطلوب هاشمیه قرار گرفته و با طراحی مدرن، نورگیری مناسب و متریال باکیفیت، گزینه‌ای مناسب برای افرادی است که به دنبال فضایی آرام و خوش‌ساخت هستند. طراحی داخلی منظم، آشپزخانه مجهز و دسترسی مناسب به امکانات شهری از ویژگی‌های این ملک است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۱۲ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "۲۴ واحد (۲ واحدی)"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "بتنی مدرن"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ تراورتن و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "داکت اسپلیت و پکیج"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "داکت اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "تمیز و نوساز"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "۲ پارکینگ سندی"
+        }
+      ]
+    },
+    {
+      "id": "p41",
+      "title": "دفتر کار در بلوار وکیل‌آباد",
+      "city": "mashhad",
+      "cityLabel": "مشهد",
+      "neighborhood": "وکیل‌آباد",
+      "type": "office",
+      "typeLabel": "دفتر کار",
+      "deal": "buy",
+      "dealLabel": "خرید",
+      "price": 5,
+      "rent": null,
+      "area": 80,
+      "bedrooms": 0,
+      "year": 1400,
+      "status": "ready",
+      "amenities": [
+        "elevator",
+        "parking",
+        "lobby"
+      ],
+      "amenityLabels": [
+        "آسانسور",
+        "پارکینگ",
+        "لابی"
+      ],
+      "photos": 4,
+      "video": false,
+      "days": 17,
+      "score": 4,
+      "badge": "",
+      "image": "assets/img/image_5.webp",
+      "url": "properties/p41/",
+      "listingCode": "MLK-۱۴۰۸۲۲",
+      "dateLabel": "۱۷ روز پیش",
+      "description": "این واحد اداری در محله وکیل‌آباد شهر مشهد با متراژ ۸۰ متر قرار دارد و برای دفتر کار، شرکت‌های نوپا یا شعبه سازمانی مناسب است. دسترسی آسان به معابر اصلی و امکانات اداری ساختمان از ویژگی‌های این ملک است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۴ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "۸ واحد (۲ واحدی)"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "بتنی مدرن"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ تراورتن و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "داکت اسپلیت و پکیج"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "داکت اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "تمیز و نوساز"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "۲ پارکینگ سندی"
+        }
+      ]
+    },
+    {
+      "id": "p42",
+      "title": "مغازه تجاری در احمدآباد",
+      "city": "mashhad",
+      "cityLabel": "مشهد",
+      "neighborhood": "احمدآباد",
+      "type": "shop",
+      "typeLabel": "مغازه",
+      "deal": "buy",
+      "dealLabel": "خرید",
+      "price": 12,
+      "rent": null,
+      "area": 90,
+      "bedrooms": 0,
+      "year": 1401,
+      "status": "ready",
+      "amenities": [
+        "storage"
+      ],
+      "amenityLabels": [
+        "انباری"
+      ],
+      "photos": 5,
+      "video": false,
+      "days": 19,
+      "score": 4,
+      "badge": "",
+      "image": "assets/img/image_12.webp",
+      "url": "properties/p42/",
+      "listingCode": "MLK-۱۴۰۸۳۳",
+      "dateLabel": "۱۹ روز پیش",
+      "description": "این واحد تجاری در محله احمدآباد شهر مشهد با مساحت ۹۰ متر قرار دارد و برای کسب‌وکارهای خرده‌فروشی، فروشگاهی یا خدماتی مناسب است. تردد مناسب و دسترسی آسان به مشتری از مزایای آن است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۳ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "۶ واحد (۲ واحدی)"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "بتنی مدرن"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ تراورتن و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "داکت اسپلیت و پکیج"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "داکت اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "تمیز و نوساز"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "۲ پارکینگ سندی"
+        }
+      ]
+    },
+    {
+      "id": "p43",
+      "title": "آپارتمان در مرداویج",
+      "city": "isfahan",
+      "cityLabel": "اصفهان",
+      "neighborhood": "مرداویج",
+      "type": "apartment",
+      "typeLabel": "آپارتمان",
+      "deal": "buy",
+      "dealLabel": "خرید",
+      "price": 7,
+      "rent": null,
+      "area": 120,
+      "bedrooms": 2,
+      "year": 1403,
+      "status": "ready",
+      "amenities": [
+        "elevator",
+        "parking",
+        "storage"
+      ],
+      "amenityLabels": [
+        "آسانسور",
+        "پارکینگ",
+        "انباری"
+      ],
+      "photos": 6,
+      "video": false,
+      "days": 11,
+      "score": 5,
+      "badge": "",
+      "image": "assets/img/image_10.webp",
+      "url": "properties/p43/",
+      "listingCode": "MLK-۱۴۰۸۴۴",
+      "dateLabel": "۱۱ روز پیش",
+      "description": "این واحد در یکی از موقعیت‌های مطلوب مرداویج قرار گرفته و با طراحی مدرن، نورگیری مناسب و متریال باکیفیت، گزینه‌ای مناسب برای افرادی است که به دنبال فضایی آرام و خوش‌ساخت هستند. طراحی داخلی منظم، آشپزخانه مجهز و دسترسی مناسب به امکانات شهری از ویژگی‌های این ملک است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۱۰ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "۲۰ واحد (۲ واحدی)"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "بتنی مدرن"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ تراورتن و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "داکت اسپلیت و پکیج"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "داکت اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "تمیز و نوساز"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "۲ پارکینگ سندی"
+        }
+      ]
+    },
+    {
+      "id": "p44",
+      "title": "ویلای حیاط‌دار در ناژوان",
+      "city": "isfahan",
+      "cityLabel": "اصفهان",
+      "neighborhood": "ناژوان",
+      "type": "villa",
+      "typeLabel": "خانه و ویلا",
+      "deal": "buy",
+      "dealLabel": "خرید",
+      "price": 15,
+      "rent": null,
+      "area": 300,
+      "bedrooms": 5,
+      "year": 1402,
+      "status": "ready",
+      "amenities": [
+        "parking",
+        "pool",
+        "balcony",
+        "storage",
+        "security"
+      ],
+      "amenityLabels": [
+        "پارکینگ",
+        "استخر",
+        "بالکن",
+        "انباری",
+        "نگهبانی"
+      ],
+      "photos": 8,
+      "video": true,
+      "days": 6,
+      "score": 6,
+      "badge": "منتخب ملکینو",
+      "image": "assets/img/image_6.webp",
+      "url": "properties/p44/",
+      "listingCode": "MLK-۱۴۰۸۵۵",
+      "dateLabel": "۶ روز پیش",
+      "description": "این ویلا در محله ناژوان شهر اصفهان با متراژ ۳۰۰ متر قرار دارد و برای زندگی آرام در دل طبیعت یا سکونت خانوادگی مناسب است. پلان باز، نورگیری مناسب و دسترسی آسان به امکانات شهری از ویژگی‌های این ملک است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۳ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "ویلای مستقل"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "اسکلت بتنی"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "پکیج و رادیاتور"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "حیاط و محوطه اختصاصی"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "پارکینگ سرپوشیده"
+        }
+      ]
+    },
+    {
+      "id": "p45",
+      "title": "مغازه تجاری در چهارباغ",
+      "city": "isfahan",
+      "cityLabel": "اصفهان",
+      "neighborhood": "چهارباغ",
+      "type": "shop",
+      "typeLabel": "مغازه",
+      "deal": "buy",
+      "dealLabel": "خرید",
+      "price": 11,
+      "rent": null,
+      "area": 70,
+      "bedrooms": 0,
+      "year": 1399,
+      "status": "ready",
+      "amenities": [
+        "storage"
+      ],
+      "amenityLabels": [
+        "انباری"
+      ],
+      "photos": 4,
+      "video": false,
+      "days": 20,
+      "score": 4,
+      "badge": "",
+      "image": "assets/img/image_12.webp",
+      "url": "properties/p45/",
+      "listingCode": "MLK-۱۴۰۸۶۶",
+      "dateLabel": "۲۰ روز پیش",
+      "description": "این واحد تجاری در محله چهارباغ شهر اصفهان با مساحت ۷۰ متر قرار دارد و برای کسب‌وکارهای خرده‌فروشی، فروشگاهی یا خدماتی مناسب است. تردد مناسب و دسترسی آسان به مشتری از مزایای آن است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۳ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "۶ واحد (۲ واحدی)"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "بتنی مدرن"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ تراورتن و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "داکت اسپلیت و پکیج"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "داکت اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "تمیز و نوساز"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "۲ پارکینگ سندی"
+        }
+      ]
+    },
+    {
+      "id": "p46",
+      "title": "آپارتمان در فرهنگ‌شهر",
+      "city": "shiraz",
+      "cityLabel": "شیراز",
+      "neighborhood": "فرهنگ‌شهر",
+      "type": "apartment",
+      "typeLabel": "آپارتمان",
+      "deal": "buy",
+      "dealLabel": "خرید",
+      "price": 5,
+      "rent": null,
+      "area": 100,
+      "bedrooms": 2,
+      "year": 1403,
+      "status": "ready",
+      "amenities": [
+        "elevator",
+        "parking"
+      ],
+      "amenityLabels": [
+        "آسانسور",
+        "پارکینگ"
+      ],
+      "photos": 5,
+      "video": false,
+      "days": 12,
+      "score": 4,
+      "badge": "",
+      "image": "assets/img/image_9.webp",
+      "url": "properties/p46/",
+      "listingCode": "MLK-۱۴۰۸۷۷",
+      "dateLabel": "۱۲ روز پیش",
+      "description": "این واحد در یکی از موقعیت‌های مطلوب فرهنگ‌شهر قرار گرفته و با طراحی مدرن، نورگیری مناسب و متریال باکیفیت، گزینه‌ای مناسب برای افرادی است که به دنبال فضایی آرام و خوش‌ساخت هستند. طراحی داخلی منظم، آشپزخانه مجهز و دسترسی مناسب به امکانات شهری از ویژگی‌های این ملک است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۸ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "۱۶ واحد (۲ واحدی)"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "بتنی مدرن"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ تراورتن و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "داکت اسپلیت و پکیج"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "داکت اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "تمیز و نوساز"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "۲ پارکینگ سندی"
+        }
+      ]
+    },
+    {
+      "id": "p47",
+      "title": "آپارتمان در معالی‌آباد",
+      "city": "shiraz",
+      "cityLabel": "شیراز",
+      "neighborhood": "معالی‌آباد",
+      "type": "apartment",
+      "typeLabel": "آپارتمان",
+      "deal": "buy",
+      "dealLabel": "خرید",
+      "price": 8,
+      "rent": null,
+      "area": 130,
+      "bedrooms": 3,
+      "year": 1402,
+      "status": "ready",
+      "amenities": [
+        "elevator",
+        "parking",
+        "storage",
+        "balcony"
+      ],
+      "amenityLabels": [
+        "آسانسور",
+        "پارکینگ",
+        "انباری",
+        "بالکن"
+      ],
+      "photos": 7,
+      "video": true,
+      "days": 14,
+      "score": 5,
+      "badge": "",
+      "image": "assets/img/image_9.webp",
+      "url": "properties/p47/",
+      "listingCode": "MLK-۱۴۰۸۸۸",
+      "dateLabel": "۱۴ روز پیش",
+      "description": "این واحد در یکی از موقعیت‌های مطلوب معالی‌آباد قرار گرفته و با طراحی مدرن، نورگیری مناسب و متریال باکیفیت، گزینه‌ای مناسب برای افرادی است که به دنبال فضایی آرام و خوش‌ساخت هستند. طراحی داخلی منظم، آشپزخانه مجهز و دسترسی مناسب به امکانات شهری از ویژگی‌های این ملک است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۹ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "۱۸ واحد (۲ واحدی)"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "بتنی مدرن"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ تراورتن و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "داکت اسپلیت و پکیج"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "داکت اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "تمیز و نوساز"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "۲ پارکینگ سندی"
+        }
+      ]
+    },
+    {
+      "id": "p48",
+      "title": "ویلای حیاط‌دار در صدرا",
+      "city": "shiraz",
+      "cityLabel": "شیراز",
+      "neighborhood": "صدرا",
+      "type": "villa",
+      "typeLabel": "خانه و ویلا",
+      "deal": "buy",
+      "dealLabel": "خرید",
+      "price": 9,
+      "rent": null,
+      "area": 240,
+      "bedrooms": 3,
+      "year": 1400,
+      "status": "ready",
+      "amenities": [
+        "parking",
+        "balcony",
+        "storage"
+      ],
+      "amenityLabels": [
+        "پارکینگ",
+        "بالکن",
+        "انباری"
+      ],
+      "photos": 6,
+      "video": false,
+      "days": 21,
+      "score": 4,
+      "badge": "",
+      "image": "assets/img/image_6.webp",
+      "url": "properties/p48/",
+      "listingCode": "MLK-۱۴۰۸۹۹",
+      "dateLabel": "۲۱ روز پیش",
+      "description": "این ویلا در محله صدرا شهر شیراز با متراژ ۲۴۰ متر قرار دارد و برای زندگی آرام در دل طبیعت یا سکونت خانوادگی مناسب است. پلان باز، نورگیری مناسب و دسترسی آسان به امکانات شهری از ویژگی‌های این ملک است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۳ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "ویلای مستقل"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "اسکلت بتنی"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "پکیج و رادیاتور"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "حیاط و محوطه اختصاصی"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "پارکینگ سرپوشیده"
+        }
+      ]
+    },
+    {
+      "id": "p49",
+      "title": "سوله و انبار در آفتاب",
+      "city": "tehran",
+      "cityLabel": "تهران",
+      "neighborhood": "آفتاب",
+      "type": "other",
+      "typeLabel": "سایر",
+      "deal": "buy",
+      "dealLabel": "خرید",
+      "price": 7,
+      "rent": null,
+      "area": 320,
+      "bedrooms": 0,
+      "year": 1395,
+      "status": "ready",
+      "amenities": [
+        "parking"
+      ],
+      "amenityLabels": [
+        "پارکینگ"
+      ],
+      "photos": 4,
+      "video": false,
+      "days": 24,
+      "score": 3,
+      "badge": "",
+      "image": "assets/img/image_8.webp",
+      "url": "properties/p49/",
+      "listingCode": "MLK-۱۴۰۹۱۰",
+      "dateLabel": "۲۴ روز پیش",
+      "description": "این ملک در محله آفتاب شهر تهران با متراژ ۳۲۰ متر قرار دارد و برای کاربردهای متنوع قابل استفاده است. موقعیت مکانی مناسب و دسترسی آسان به امکانات شهری از ویژگی‌های این ملک است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۱ طبقه"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "فلزی"
+        },
+        {
+          "label": "دسترسی",
+          "value": "دسترسی مناسب برای بارگیری"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "فضای اختصاصی"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "بدون پارکینگ"
+        }
+      ]
+    },
+    {
+      "id": "p50",
+      "title": "ویلای دوبلکس در نوشهر",
+      "city": "north",
+      "cityLabel": "شمال کشور",
+      "neighborhood": "نوشهر",
+      "type": "villa",
+      "typeLabel": "خانه و ویلا",
+      "deal": "buy",
+      "dealLabel": "خرید",
+      "price": 14.5,
+      "rent": null,
+      "area": 280,
+      "bedrooms": 4,
+      "year": 1403,
+      "status": "ready",
+      "amenities": [
+        "parking",
+        "balcony",
+        "pool"
+      ],
+      "amenityLabels": [
+        "پارکینگ",
+        "بالکن",
+        "استخر"
+      ],
+      "photos": 7,
+      "video": false,
+      "days": 2,
+      "score": 7,
+      "badge": "ویلا • نوساز",
+      "image": "assets/img/image_6.webp",
+      "url": "properties/p50/",
+      "listingCode": "MLK-۱۴۰۹۲۱",
+      "dateLabel": "۲ روز پیش",
+      "description": "این ویلا در محله نوشهر شهر شمال کشور با متراژ ۲۸۰ متر قرار دارد و برای زندگی آرام در دل طبیعت یا سکونت خانوادگی مناسب است. پلان باز، نورگیری مناسب و دسترسی آسان به امکانات شهری از ویژگی‌های این ملک است.",
+      "building": [
+        {
+          "label": "تعداد طبقات",
+          "value": "۳ طبقه"
+        },
+        {
+          "label": "تعداد واحدها",
+          "value": "ویلای مستقل"
+        },
+        {
+          "label": "نوع سازه",
+          "value": "اسکلت بتنی"
+        },
+        {
+          "label": "نمای ساختمان",
+          "value": "سنگ و چوب"
+        },
+        {
+          "label": "سیستم گرمایش",
+          "value": "پکیج و رادیاتور"
+        },
+        {
+          "label": "سیستم سرمایش",
+          "value": "اسپلیت"
+        },
+        {
+          "label": "وضعیت مشاعات",
+          "value": "حیاط و محوطه اختصاصی"
+        },
+        {
+          "label": "وضعیت پارکینگ",
+          "value": "پارکینگ سرپوشیده"
+        }
+      ]
+    }
+  ]
+}

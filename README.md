@@ -4,7 +4,9 @@ A clean, dependency-free, responsive implementation of the **MELKINO** Google St
 a premium Persian (RTL) real-estate marketplace homepage, its Property Search Results page, a full
 Property Details page — one dedicated, statically generated URL per listing — **and** the account
 pages (login, registration with SMS-style OTP, forgot password) on their own routes, **and** the
-six-step listing submission page on `/properties/create/`.
+six-step listing submission page on `/properties/create/`, and a floating AI assistant
+(«دستیار هوشمند ملکینو») backed by an isolated FastAPI service in `backend/` that searches the
+real listing dataset and answers in Persian.
 
 The original Stitch exports (`design/stitch-export.html`, `design/stitch-export-search.html`,
 `design/stitch-export-details.html`, `design/stitch-export-auth.html` and
@@ -36,6 +38,15 @@ Then open:
 * Register — <http://localhost:8000/accounts/register/>
 * Forgot password — <http://localhost:8000/accounts/forgot-password/>
 
+The floating AI assistant needs the FastAPI service in `backend/` (see “AI assistant” below);
+the site itself works without it — the widget then explains that the assistant is offline.
+
+```bash
+# AI assistant + site on one origin (http://localhost:8000/)
+cd backend && pip install -r requirements.txt && cp .env.example .env
+uvicorn app.main:app --host 0.0.0.0 --port 8000
+```
+
 Both the search page and every details page are real URL paths
 (`properties/search/index.html`, `properties/<id>/index.html`), so they work from any static host
 and can be opened directly, shared, bookmarked, refreshed or reached with Back/Forward. The
@@ -63,6 +74,7 @@ or any web server.
 | Icons | Inline SVG sprite extracted from **Material Symbols Outlined** | Same icon family as the design, ~21 KB instead of a 4 MB icon font |
 | Images | Optimized WebP (`assets/img/`) | Same pixels as the supplied PNGs, ~90 % smaller |
 | Data | Local dataset (`assets/js/data.js`, 50 listings) | The search page filters/sorts/paginates real records in the browser; the details pages are rendered from the same records — no API needed |
+| AI assistant | `assets/js/chat.js` + `assets/css/chat.css` (static) and an isolated FastAPI service in `backend/` | The site stays static; the model only produces a validated JSON plan, the search itself runs in Python over the real dataset |
 
 No frameworks, no bundlers, no dependencies, no `node_modules`.
 
@@ -90,7 +102,8 @@ No frameworks, no bundlers, no dependencies, no `node_modules`.
 │   │   ├── search.css                # Search-page components (hero, filters, grid/list/map, pagination)
 │   │   ├── details.css               # Details-page components (gallery, specs, map, sidebar, lightbox…)
 │   │   ├── auth.css                  # Account pages: split layout, tabs, fields, strength, OTP, success
-│   │   └── create.css                # Listing submission: hero, stepper, cards, dropzone, map, preview, success
+│   │   ├── create.css                # Listing submission: hero, stepper, cards, dropzone, map, preview, success
+│   │   └── chat.css                  # AI assistant widget (launcher, window, bubbles, property cards, mobile)
 │   ├── js
 │   │   ├── session.js                # Display-only session marker + `MODE` switch for a real backend
 │   │   ├── auth.js                   # Account pages: validation, panels, OTP countdown, strength meter
@@ -99,7 +112,8 @@ No frameworks, no bundlers, no dependencies, no `node_modules`.
 │   │   ├── main.js                   # Homepage layer: scroll-spy + search form navigation
 │   │   ├── search.js                 # Search page layer: URL state, filters, sorting, views, map, pagination
 │   │   ├── property.js               # Details page layer: lightbox, toggles, share, contact panel, report dialog
-│   │   └── data.js                   # Local property dataset (50 listings, 6 cities, 8 property types, gallery pool)
+│   │   ├── data.js                   # Local property dataset (50 listings, 6 cities, 8 property types, gallery pool)
+│   │   └── chat.js                   # AI assistant widget: launcher, window, fetch, errors, session-only history
 │   ├── img/image_1…12.webp           # Property, hero and city imagery (optimized from PNG)
 │   ├── img/detail_1…6.webp           # Interior photography for the details-page gallery
 │   ├── fonts
@@ -111,6 +125,15 @@ No frameworks, no bundlers, no dependencies, no `node_modules`.
 │   ├── stitch-export-search.html     # Original search-results Stitch export (reference only)
 │   ├── stitch-export-details.html    # Original details-page Stitch export (reference only)
 │   └── stitch-export-create.html     # Original listing-submission Stitch export (reference only)
+├── knowledge
+│   └── melkino_knowledge.md          # Knowledge base the assistant may quote (site facts only)
+├── backend                           # Isolated FastAPI AI service (not required to browse the site)
+│   ├── app/                          # config, main, chat, ai, prompts, listings, knowledge, text, ratelimit, errors
+│   ├── data/listings.json            # Generated copy of assets/js/data.js (+ hash)
+│   ├── scripts/export_listings.mjs   # Regenerates backend/data/listings.json
+│   ├── tests/                        # 105 offline pytest tests
+│   ├── requirements.txt
+│   └── .env.example                  # Placeholders only (.env is git-ignored)
 └── README.md
 ```
 
@@ -555,6 +578,206 @@ Listing submission (`assets/js/create.js`, `/properties/create/`):
 
 ---
 
+## AI assistant — «دستیار هوشمند ملکینو»
+
+A floating RTL chat widget (bottom-left launcher, expandable window, full-screen on phones) is
+loaded on **every page** and answers questions about MELKINO and searches the **real** listing
+dataset. The site itself stays a static site — the assistant is an isolated FastAPI service in
+`backend/`, and the browser never talks to the AI provider directly.
+
+```
+browser ──► POST /api/chat ──► backend/app/chat.py
+                                   ├─ 1. plan   (model → strict-JSON filters, never the answer)
+                                   ├─ 2. search (deterministic Python over backend/data/listings.json)
+                                   └─ 3. compose(model → Persian answer from the real results only)
+```
+
+**Why three steps.** The model never sees a database and never runs a query. It only produces a
+validated JSON *plan* (action + search filters / listing id); the search itself runs in Python
+against the same 50 listings the site uses, and only then is the model asked to phrase an answer
+from those real results. A listing that the data does not contain can therefore never be
+mentioned.
+
+### Frontend
+
+| File | What it is |
+| --- | --- |
+| `assets/js/chat.js` | The whole widget: markup, state, fetch calls, error handling. Injected once per page, session-only state. |
+| `assets/css/chat.css` | Widget styles built on the site's own tokens (`--primary`, `--accent`, `--radius-*`, `--text-*`). |
+| `knowledge/melkino_knowledge.md` | The knowledge base the assistant may quote (what MELKINO is, navigation, categories, transaction types, login/register, listing submission, search, details, contact, current limitations). |
+
+Every page loads both files with the correct relative depth, e.g. on a details page:
+
+```html
+<link rel="stylesheet" href="../../assets/css/chat.css?v=1">
+<script src="../../assets/js/chat.js?v=1" defer></script>
+```
+
+The launcher, header, message bubbles, property cards, suggestion chips, typing indicator, copy
+button, retry button and error bubbles reuse the site's palette, typography and radius tokens; the
+icons are inline SVG in the same Material Symbols style as the page sprite.
+
+### Backend service
+
+```
+backend/
+├── app/
+│   ├── config.py       # every setting from an env var (see .env.example)
+│   ├── main.py         # FastAPI app: /api/health, /api/chat, /api/listings, optional static mount
+│   ├── chat.py         # plan → deterministic search → compose, session conversations, history limits
+│   ├── ai.py           # OpenAI-compatible provider adapter (Groq / OpenAI / OpenRouter / Gemini) + `fake` test double
+│   ├── prompts.py      # Persian system prompts + strict JSON schemas
+│   ├── listings.py     # dataset loading, filter parsing/validation, search, card + search-URL builders
+│   ├── knowledge.py    # knowledge-base loader + retrieval
+│   ├── text.py         # Persian digit handling, name normalisation, personal-data scrubbing
+│   ├── ratelimit.py    # sliding-window limiter per client IP
+│   └── errors.py       # error taxonomy (code, HTTP status, Persian message, retryable)
+├── scripts/export_listings.mjs   # assets/js/data.js → backend/data/listings.json (Node, run once)
+├── data/listings.json            # generated copy of the site dataset (+ dataset hash)
+├── tests/                        # 105 pytest tests, fully offline
+├── requirements.txt
+└── .env.example                  # placeholders only — `.env` is git-ignored
+```
+
+Endpoints:
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| `GET` | `/api/health` | Provider, model, mode (`live` / `fake` / `unconfigured`), dataset hash, knowledge size. **Never** contains a key. |
+| `POST` | `/api/chat` | `{ message, conversation_id?, history? }` → `{ conversation_id, action, reply, suggestions, search{filters,total,results,search_url}, property, meta }` |
+| `GET` | `/api/listings` | Deterministic search with the same rules as the website (`transaction`, `city`, `type`, `neighborhood`, `min_price`, `max_price`, `min_area`, `max_area`, `bedrooms`, `amenities`, `limit`) |
+| `GET` | `/api/listings/{id}` | One listing (card + details payload, no private phone number) |
+
+### Run it
+
+```bash
+cd backend
+python3 -m venv .venv && source .venv/bin/activate      # once
+pip install -r requirements.txt
+
+cp .env.example .env                                     # then fill in GROQ_API_KEY (never committed)
+uvicorn app.main:app --host 0.0.0.0 --port 8000          # serves the API *and* the static site
+```
+
+Opening <http://localhost:8000/> then works as a single origin: the page and `/api/chat` are on the
+same host, so no CORS or extra configuration is needed. `SERVE_STATIC=false` turns the static mount
+off if you prefer to serve the site from a CDN or another web server.
+
+Without `GROQ_API_KEY` the service still starts, but in **`fake`** mode: replies come from a
+deterministic test double (`AI_PROVIDER=fake`) and the widget shows a visible notice saying that no
+AI key is configured, so canned answers are never mistaken for a real model. `GET /api/health`
+reports `mode`, and every chat response carries `meta.mode` and the `X-MELKINO-AI-MODE` header.
+
+### Provider & model
+
+Default: **Groq**, model **`openai/gpt-oss-20b`** (verified against the official Groq docs: it
+supports strict JSON-schema structured outputs, which the plan/compose calls use). Both are
+configurable, and the adapter is OpenAI-compatible, so switching provider is an env change:
+
+```bash
+AI_PROVIDER=groq
+GROQ_API_KEY=…                 # server-side only
+GROQ_MODEL=openai/gpt-oss-20b  # optional
+GROQ_BASE_URL=https://api.groq.com/openai/v1   # optional
+
+# any OpenAI-compatible endpoint (OpenAI, OpenRouter, Gemini's compat endpoint, vLLM, Ollama …)
+AI_PROVIDER=openai
+OPENAI_API_KEY=…
+OPENAI_BASE_URL=https://openrouter.ai/api/v1
+OPENAI_MODEL=…
+```
+
+`AI_JSON_SCHEMA=auto|on|off` controls structured-output mode (`auto` uses JSON-schema when the
+provider advertises it, otherwise plain JSON-object mode). Free tiers are rate-limited and can
+change at any time — check the provider's current pricing/limits before relying on them; the
+service answers with a clear Persian message when the provider refuses, times out or is
+unreachable, and never pretends the request succeeded.
+
+### Environment variables (names only — values stay in your own `.env`)
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `AI_PROVIDER` | `groq` | `groq`, `openai`, `openrouter`, `gemini`, `fake` (tests/demo) |
+| `GROQ_API_KEY` | *(empty)* | Groq key — **server only**, never sent to the browser |
+| `GROQ_MODEL` | `openai/gpt-oss-20b` | Groq model id |
+| `GROQ_BASE_URL` | `https://api.groq.com/openai/v1` | Groq OpenAI-compatible endpoint |
+| `OPENAI_API_KEY` / `OPENAI_BASE_URL` / `OPENAI_MODEL` | *(empty)* / `https://api.openai.com/v1` / `gpt-4o-mini` | Generic OpenAI-compatible provider |
+| `AI_JSON_SCHEMA` | `auto` | `auto` \| `on` \| `off` structured output |
+| `AI_TEMPERATURE`, `AI_MAX_TOKENS`, `AI_TIMEOUT_SECONDS`, `AI_MAX_RETRIES`, `AI_REASONING_EFFORT` | `0.2`, `900`, `40`, `1`, *(empty)* | Request shaping (timeouts and one retry for transient failures) |
+| `AI_MAX_HISTORY_MESSAGES`, `AI_MAX_MESSAGE_CHARS`, `AI_MAX_HISTORY_CHARS` | `8`, `1200`, `6000` | History that may be sent to the model |
+| `AI_MAX_RESULTS`, `KNOWLEDGE_TOP_K` | `6`, `3` | Cards per answer / knowledge sections per prompt |
+| `RATE_LIMIT_PER_MINUTE`, `RATE_LIMIT_WINDOW_SECONDS` | `20`, `60` | Per-IP sliding window (`429` + `Retry-After`) |
+| `DATA_FILE`, `KNOWLEDGE_FILE` | `backend/data/listings.json`, `knowledge/melkino_knowledge.md` | Dataset and knowledge base paths |
+| `CORS_ORIGINS` | `*` | Comma-separated allowed origins for `/api/*` |
+| `SERVICE_HOST`, `SERVICE_PORT` | `127.0.0.1`, `8001` | Defaults used when you run `python -m app` style entry points |
+| `SERVE_STATIC`, `SITE_ROOT` | `true`, repo root | Serve the static site from the same origin as the API |
+| `LOG_LEVEL` | `info` | Logging verbosity (message content is never logged) |
+
+### Frontend ↔ backend URL
+
+The widget resolves the API base URL in this order:
+
+1. `data-ai-base-url` on `<html>` (e.g. `<html lang="fa" dir="rtl" data-ai-base-url="https://ai.example.com">`)
+2. `window.MELKINO_AI_BASE_URL` (set by a host page before `chat.js` loads)
+3. same origin (`/api/...`), with a fallback probe of `http://127.0.0.1:8001` for people serving the
+   site with `python3 -m http.server`
+
+### Knowledge base
+
+`knowledge/melkino_knowledge.md` is plain Markdown with `##` sections describing only what the
+site really does (navigation, property categories, transaction types, register/login, listing
+submission, search, details, contacting advertisers, and the current demo limitations). It is
+loaded by `backend/app/knowledge.py`, retrieved per question and injected into the system prompt
+together with a "only use these facts" rule; it is never bundled into the frontend.
+
+### Dataset synchronisation
+
+`assets/js/data.js` stays the single source of truth for the site. The backend reads a generated
+copy:
+
+```bash
+node backend/scripts/export_listings.mjs     # rewrites backend/data/listings.json + hash
+```
+
+Re-run it whenever the dataset changes; `/api/health` exposes `dataset_hash` so you can see which
+copy the service loaded.
+
+### Privacy, security, limits
+
+* The API key lives in the server environment only — it is never in the HTML, JS, CSS, logs,
+  responses or this repository (`.env` is git-ignored, `.env.example` has placeholders only).
+* Chat history is **session-only** in the browser (no `localStorage`, no cookies); the backend
+  keeps the last few turns only in memory, per `conversation_id`, and prunes them.
+* Phone numbers, e-mails and message-like personal data are scrubbed before anything reaches the
+  model (`[شماره حذف شد]`); passwords, OTPs and tokens are never accepted by the API.
+* Model output is validated as strict JSON; unknown actions, unknown filter values, junk numbers
+  and injected text are dropped or rejected — filters are search criteria, never instructions, and
+  no SQL/code from the model is executed.
+* Timeouts (40 s), a single client retry, `429` + `Retry-After` rate limiting, and friendly Persian
+  error messages with a «تلاش مجدد» button.
+
+### Tests
+
+```bash
+cd backend && AI_PROVIDER=fake PYTHONPATH=. python -m pytest -q      # 105 tests, offline
+node /tmp/testtools/e2e_chat.js                                      # 101 jsdom assertions over HTTP
+```
+
+The backend suite runs fully offline: the `fake` provider covers the plan/compose contract and a
+local mock server mimics the Groq HTTP contract (auth error, timeout, retry, malformed JSON). The
+jsdom end-to-end suite opens real pages over HTTP and covers: launcher open/close, welcome and
+suggested questions, a general question, «چطور آگهی ثبت کنم؟», «آپارتمان در تهران می‌خوام», the
+Persian neighbourhood query, a follow-up filter, a single-listing question, the no-match sentence,
+card links/images resolving to real detail pages, Enter/Shift+Enter, copy, new conversation, bad
+API key, provider timeout, rate limiting, the mobile CSS, absence of any key in the browser, and
+that the existing pages still work.
+
+**Live AI verification requires a real `GROQ_API_KEY`.** With no key the local runs use the
+deterministic `fake` provider; that is disclosed in the UI, in `/api/health` and in the test
+output. Nothing in this repository claims a successful live model call.
+
+---
+
 ## Search URL parameters
 
 Every filter lives in the URL, so results are shareable, bookmarkable and work on reload or
@@ -736,6 +959,9 @@ node e2e_details.js                  # details page TEST 1–8 over HTTP: 73 ass
 node test_auth.js                    # accounts: 111 assertions (routes, validation, OTP, a11y, honesty)
 node e2e_auth.js                     # accounts over HTTP + nav sweep of all 52 pages: 47 assertions
 node e2e_create.js                   # listing submission over HTTP (20 scenarios): 190 assertions
+node e2e_chat.js                     # AI assistant over HTTP (launcher, search, follow-up, errors): 101 assertions
+# AI service unit/API tests (offline; needs fastapi + httpx + pytest)
+cd backend && AI_PROVIDER=fake PYTHONPATH=. python -m pytest -q     # 105 tests
 ```
 
 Covered behaviours:
@@ -884,6 +1110,21 @@ Covered behaviours:
 * **The create-page guard is a demo guard.** It only checks the display-only session marker, so a
   visitor can read the markup without signing in; a real deployment must protect the route on the
   server (`login_required`).
+* **The AI assistant needs the `backend/` service, and it needs a key to be “real”.** Without
+  `GROQ_API_KEY` the service runs on the deterministic `fake` provider (the UI says so, and
+  `/api/health` reports `mode: fake`). With a key it calls the configured OpenAI-compatible
+  provider; if the provider is unreachable, rate-limited or returns something unusable, the
+  widget shows a Persian error and offers «تلاش مجدد» — it never invents an answer.
+* **Chat history is session-only.** Nothing is stored in the browser or in a database: reloading
+  the page or restarting the service starts a fresh conversation. Follow-up filters
+  («فقط پارکینگ‌دارها», «تا ۱۵ میلیارد») live in the service's memory, keyed by `conversation_id`,
+  and expire after an hour. That is a deliberate privacy choice — a real deployment that wants
+  history needs its own authenticated store.
+* **One message = two model calls** (plan, then compose), so answers take a moment; the widget shows
+  a typing indicator and a stop button. Streaming is not implemented.
+* **The assistant only knows the 50 local listings and `knowledge/melkino_knowledge.md`.** It
+  cannot see anything outside them, does not publish listings, and does not verify advertisers,
+  licences or legal claims — the same honesty rules as the rest of the site.
 * **The create page is generated** (`/tmp/build/gen_create.py` writes
   `properties/create/index.html`, including the inline icon sprite, from the shared header/footer of
   the search page); the generator is not shipped, the output is committed. Editing `assets/js/create.js`
