@@ -1,0 +1,1 @@
+"""MELKINO AI service package."""
